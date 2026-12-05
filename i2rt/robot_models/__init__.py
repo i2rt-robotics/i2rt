@@ -72,6 +72,12 @@ ARM_BIG_YAM_XML_PATH = _arm_xml_path("big_yam", 1)
 GRIPPER_CRANK_4310_PATH = os.path.join(_ROBOT_MODELS_ROOT, "gripper/crank_4310/crank_4310.xml")
 GRIPPER_LINEAR_3507_PATH = os.path.join(_ROBOT_MODELS_ROOT, "gripper/linear_3507/linear_3507.xml")
 GRIPPER_LINEAR_4310_PATH = os.path.join(_ROBOT_MODELS_ROOT, "gripper/linear_4310/linear_4310.xml")
+GRIPPER_LINEAR_4310_TACTILE_PATH = os.path.join(
+    _ROBOT_MODELS_ROOT, "gripper/linear_4310_tactile/linear_4310_tactile.xml"
+)
+GRIPPER_LINEAR_4310_TACTILE_HKVL56C_PATH = os.path.join(
+    _ROBOT_MODELS_ROOT, "gripper/linear_4310_tactile_hkvl56c/linear_4310_tactile_hkvl56c.xml"
+)
 GRIPPER_TEACHING_HANDLE_V1_PATH = os.path.join(
     _ROBOT_MODELS_ROOT, "gripper/yam_teaching_handle/v1/yam_teaching_handle.xml"
 )
