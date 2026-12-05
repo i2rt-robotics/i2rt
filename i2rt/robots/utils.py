@@ -245,7 +245,6 @@ from i2rt.robot_models import (
     GRIPPER_LINEAR_3507_PATH,
     GRIPPER_LINEAR_4310_HKVL56C_PATH,
     GRIPPER_LINEAR_4310_PATH,
-    GRIPPER_LINEAR_4310_PLATE_PATH,
     GRIPPER_NO_GRIPPER_PATH,
     GRIPPER_TEACHING_HANDLE_V1_PATH,
     GRIPPER_TEACHING_HANDLE_V2_PATH,
@@ -599,7 +598,6 @@ class GripperType(enum.Enum):
     LINEAR_3507 = "linear_3507"  # a 3507 motor with a linear actuator
     LINEAR_4310 = "linear_4310"  # a 4310 motor with a linear actuator
     LINEAR_4310_HKVL56C = "linear_4310_hkvl56c"  # linear_4310 on a HKVL-56C six-axis force/torque sensor
-    LINEAR_4310_PLATE = "linear_4310_plate"  # linear_4310 on an adapter plate, with wider jaw pads
     FLEXIBLE_4310 = "flexible_4310"  # a 4310 motor with flexible soft tips
 
     # technically not a gripper
@@ -653,7 +651,6 @@ class GripperType(enum.Enum):
             GripperType.LINEAR_3507: GRIPPER_LINEAR_3507_PATH,
             GripperType.LINEAR_4310: GRIPPER_LINEAR_4310_PATH,
             GripperType.LINEAR_4310_HKVL56C: GRIPPER_LINEAR_4310_HKVL56C_PATH,
-            GripperType.LINEAR_4310_PLATE: GRIPPER_LINEAR_4310_PLATE_PATH,
             GripperType.FLEXIBLE_4310: GRIPPER_FLEXIBLE_4310_PATH,
             GripperType.YAM_TEACHING_HANDLE_V1: GRIPPER_TEACHING_HANDLE_V1_PATH,
             GripperType.YAM_TEACHING_HANDLE_V2: GRIPPER_TEACHING_HANDLE_V2_PATH,

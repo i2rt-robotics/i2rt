@@ -125,9 +125,9 @@ entry in the `_ARM_VARIANTS` map. The two enums are the entry points:
 
 Arm variants: `yam`, `yam_pro`, `yam_ultra`, `yam_ultra_2`, `big_yam`, `yam_7dof_left`, `yam_7dof_right`
 (`yam_ultra_2` is the only shipped revision beyond v1). Grippers: `crank_4310`, `linear_3507`, `linear_4310`,
-`linear_4310_hkvl56c`, `linear_4310_plate`, `flexible_4310`, plus the non-gripper `yam_teaching_handle_v1`,
-`yam_teaching_handle_v2` and `no_gripper` (`GripperType.is_teaching_handle` covers both handles, which are two
-revisions of one handle modelled under `robot_models/gripper/yam_teaching_handle/v<N>/`). `ArmType.NO_ARM` gives a
+`linear_4310_hkvl56c`, `flexible_4310`, plus the non-gripper `yam_teaching_handle_v1`, `yam_teaching_handle_v2`
+and `no_gripper` (`GripperType.is_teaching_handle` covers both handles, which are two revisions of one handle
+modelled under `robot_models/gripper/yam_teaching_handle/v<N>/`). `ArmType.NO_ARM` gives a
 gripper-only robot, built by `_get_gripper_only_robot`. A teaching handle there is **not** a
 one-motor gripper: it has no motor at all, so it forks to `_get_teaching_handle_robot` and the
 `TeachingHandleRobot` / `MotorlessCanChain` pair in

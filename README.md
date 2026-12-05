@@ -72,11 +72,10 @@ joint-origin translation norms — a measure of the kinematic chain, not of reac
 model README tabulates full masses, COMs, inertias, joint frames, DH parameters, and screw axes.
 
 Whichever end effector you select adds its own mass at the flange, and gravity compensation sees
-it: `linear_4310_hkvl56c` 0.867 kg, `linear_4310_plate` 0.700 kg, `flexible_4310` 0.697 kg,
-`linear_4310` 0.695 kg, `crank_4310` 0.600 kg, `linear_3507` 0.445 kg, `yam_teaching_handle_v1`
-0.258 kg, and `yam_teaching_handle_v2` 0.244 kg (`no_gripper` is a bare mount and adds nothing).
-Each teaching handle has a model README of its own
-([v1](i2rt/robot_models/gripper/yam_teaching_handle/v1/README.md),
+it: `linear_4310_hkvl56c` 0.867 kg, `flexible_4310` 0.697 kg, `linear_4310` 0.695 kg, `crank_4310`
+0.600 kg, `linear_3507` 0.445 kg, `yam_teaching_handle_v1` 0.258 kg, and `yam_teaching_handle_v2`
+0.244 kg (`no_gripper` is a bare mount and adds nothing). Each teaching handle has a model README
+of its own ([v1](i2rt/robot_models/gripper/yam_teaching_handle/v1/README.md),
 [v2](i2rt/robot_models/gripper/yam_teaching_handle/v2/README.md)); the motorized grippers
 are documented by their MJCF files.
 
@@ -219,8 +218,7 @@ builds the path from it, and `sync_gripper_mounts.py` keys the gripper-mount blo
 | `crank_4310` | DM4310 | Zero-linkage crank — minimises gripper width |
 | `linear_3507` | DM3507 | Lightweight linear; start closed or run calibration |
 | `linear_4310` | DM4310 | Standard linear; slightly more force than 3507 |
-| `linear_4310_hkvl56c` | DM4310 | `linear_4310` on a HKVL-56C six-axis force/torque sensor; jaws 32.5 mm further out than `linear_4310_plate` |
-| `linear_4310_plate` | DM4310 | `linear_4310` on an adapter plate, with 22 mm wide jaw pads |
+| `linear_4310_hkvl56c` | DM4310 | `linear_4310` on a HKVL-56C six-axis force/torque sensor, 32.5 mm further out |
 | `flexible_4310` | DM4310 | Linear with flexible soft tips for compliant grasps |
 | `yam_teaching_handle_v1` | — | Leader arm handle with trigger + 2 buttons. |
 | `yam_teaching_handle_v2` | — | The same handle with a 38 mm shorter shell. |

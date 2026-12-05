@@ -5,17 +5,26 @@
 <robot name="linear_4310_hkvl56c">
     <link name="gripper">
         <inertial>
-            <origin xyz="6.8523982e-05 -3.44077546e-05 0.048660781" rpy="0 0 0" />
-            <mass value="0.6915886" />
-            <inertia ixx="0.000705304068" ixy="-5.84181807e-06" ixz="1.77780221e-06" iyy="0.000771705443" iyz="-1.43341247e-06" izz="0.000381426712" />
+            <origin xyz="0.000216521237 -6.19584883e-05 0.0491831894" rpy="0 0 0" />
+            <mass value="0.7251276" />
+            <inertia ixx="0.00075152421" ixy="9.09833701e-07" ixz="4.51707748e-06" iyy="0.000836110214" iyz="-2.02094326e-06" izz="0.00043948239" />
         </inertial>
         <visual>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="-0.0463995 -0.014 -0.0406" rpy="3.14159265 0 1.57079633" />
             <geometry>
-                <mesh filename="assets/gripper.stl" />
+                <mesh filename="../linear_4310/assets/gripper.stl" />
             </geometry>
             <material name="rgba_0.109804_0.286275_0.0117647_1">
                 <color rgba="0.109804 0.286275 0.0117647 1" />
+            </material>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/hkvl56c.stl" />
+            </geometry>
+            <material name="rgba_0.75_0.75_0.75_1">
+                <color rgba="0.75 0.75 0.75 1" />
             </material>
         </visual>
     </link>
@@ -27,66 +36,66 @@
     </joint>
     <link name="grasp_site" />
     <joint name="grasp_site_joint" type="fixed">
-        <origin xyz="-7.9e-05 4e-05 0.178604" rpy="0 0 0" />
+        <origin xyz="3.8898e-05 9.681e-05 0.179273" rpy="0 0 0" />
         <parent link="gripper" />
         <child link="grasp_site" />
     </joint>
     <joint name="joint7" type="prismatic">
-        <origin xyz="0.0429505239 -0.0271492989 0.0871998194" rpy="0 0 0" />
+        <origin xyz="0.0450619 -0.0238981 0.0891829" rpy="-1.57079833 1.57079233 -1.57079433" />
         <parent link="gripper" />
         <child link="tip_left" />
-        <axis xyz="-1 0 0" />
-        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+        <axis xyz="0 0 -1" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
     </joint>
     <link name="tip_left">
         <inertial>
-            <origin xyz="-0.0428591365 0.0157332524 0.0260682456" rpy="0 0 0" />
-            <mass value="0.0878501" />
-            <inertia ixx="6.39532557e-05" ixy="8.36275247e-06" ixz="1.68142575e-05" iyy="7.73270324e-05" iyz="-1.55713823e-05" izz="4.33255435e-05" />
+            <origin xyz="-0.0224716 0.0143408 -0.0426253" rpy="0 0 0" />
+            <mass value="0.0710042" />
+            <inertia ixx="4.82351234e-05" ixy="1.03366002e-05" ixz="-1.13904017e-05" iyy="5.19530369e-05" iyz="1.10487004e-05" izz="5.06981397e-05" />
         </inertial>
         <visual>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="0.129783 0.00999321 -0.0914614" rpy="1.57080033 0 1.57080033" />
             <geometry>
-                <mesh filename="assets/tip_left.stl" />
+                <mesh filename="../linear_4310/assets/tip_left.stl" />
             </geometry>
             <material name="rgba_0.596078_0.788235_0.921569_1">
                 <color rgba="0.596078 0.788235 0.921569 1" />
             </material>
         </visual>
         <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="0.129783 0.00999321 -0.0914614" rpy="1.57080033 0 1.57080033" />
             <geometry>
-                <mesh filename="assets/tip_left.stl" />
+                <mesh filename="../linear_4310/assets/tip_left.stl" />
             </geometry>
         </collision>
     </link>
     <joint name="joint8" type="prismatic">
-        <origin xyz="-0.00304985415 0.0181501925 0.0872000186" rpy="0 0 0" />
+        <origin xyz="-0.0450619 0.0238981 0.0891829" rpy="-1.57079208 0 1.57079633" />
         <parent link="gripper" />
         <child link="tip_right" />
-        <axis xyz="1 0 0" />
-        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+        <axis xyz="0 0 -1" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
         <mimic joint="joint7" multiplier="1" offset="0" />
     </joint>
     <link name="tip_right">
         <inertial>
-            <origin xyz="0.00295927102 -0.00673359507 0.0260680552" rpy="0 0 0" />
-            <mass value="0.0878501" />
-            <inertia ixx="6.3952945e-05" ixy="8.3628633e-06" ixz="-1.68144809e-05" iyy="7.73270786e-05" iyz="1.55712969e-05" izz="4.33258585e-05" />
+            <origin xyz="-0.0143408 -0.0224716 -0.0426253" rpy="0 0 0" />
+            <mass value="0.0710042" />
+            <inertia ixx="5.19530429e-05" ixy="-1.03366033e-05" ixz="-1.10486927e-05" iyy="4.82351079e-05" iyz="-1.13904043e-05" izz="5.06981492e-05" />
         </inertial>
         <visual>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="-0.0379932 0.129783 0.00133753" rpy="-1.57080057 0 0" />
             <geometry>
-                <mesh filename="assets/tip_right.stl" />
+                <mesh filename="../linear_4310/assets/tip_right.stl" />
             </geometry>
             <material name="rgba_0.596078_0.788235_0.921569_1">
                 <color rgba="0.596078 0.788235 0.921569 1" />
             </material>
         </visual>
         <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="-0.0379932 0.129783 0.00133753" rpy="-1.57080057 0 0" />
             <geometry>
-                <mesh filename="assets/tip_right.stl" />
+                <mesh filename="../linear_4310/assets/tip_right.stl" />
             </geometry>
         </collision>
     </link>
