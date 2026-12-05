@@ -47,6 +47,7 @@ DEFAULT_HOME_EE_AXES = np.array([[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 
 YAM_GRIPPERS = [
     GripperType.LINEAR_4310,
     GripperType.LINEAR_4310_HKVL56C,
+    GripperType.LINEAR_4310_TACTILE,
     GripperType.LINEAR_3507,
     GripperType.CRANK_4310,
     GripperType.YAM_TEACHING_HANDLE_V1,
@@ -57,6 +58,7 @@ YAM_GRIPPERS = [
 FINGER_GRIPPERS = [
     GripperType.LINEAR_4310,
     GripperType.LINEAR_4310_HKVL56C,
+    GripperType.LINEAR_4310_TACTILE,
     GripperType.LINEAR_3507,
     GripperType.CRANK_4310,
     GripperType.FLEXIBLE_4310,
@@ -119,6 +121,7 @@ def test_sim_robot_loads(arm_type: ArmType, gripper_type: GripperType) -> None:
     [
         (GripperType.LINEAR_4310, 1, True),
         (GripperType.LINEAR_4310_HKVL56C, 1, True),
+        (GripperType.LINEAR_4310_TACTILE, 1, True),
         (GripperType.LINEAR_3507, 1, True),
         (GripperType.CRANK_4310, 1, True),
         # The teaching handles publish gripper_pos from their passive trigger, but the

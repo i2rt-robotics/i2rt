@@ -75,6 +75,9 @@ GRIPPER_LINEAR_4310_PATH = os.path.join(_ROBOT_MODELS_ROOT, "gripper/linear_4310
 GRIPPER_LINEAR_4310_HKVL56C_PATH = os.path.join(
     _ROBOT_MODELS_ROOT, "gripper/linear_4310_hkvl56c/linear_4310_hkvl56c.xml"
 )
+GRIPPER_LINEAR_4310_TACTILE_PATH = os.path.join(
+    _ROBOT_MODELS_ROOT, "gripper/linear_4310_tactile/linear_4310_tactile.xml"
+)
 GRIPPER_TEACHING_HANDLE_V1_PATH = os.path.join(
     _ROBOT_MODELS_ROOT, "gripper/yam_teaching_handle/v1/yam_teaching_handle.xml"
 )
