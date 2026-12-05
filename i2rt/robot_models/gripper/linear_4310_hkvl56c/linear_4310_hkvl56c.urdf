@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!-- Generated from linear_4310_hkvl56c.xml by i2rt/robot_models/scripts/mjcf_to_urdf.py. Edit the
+     MJCF and re-run the script instead of editing this file. The root link `gripper` is the arm's
+     `gripper` mount link, so these links sit on an arm URDF's `gripper` link as is. -->
+<robot name="linear_4310_hkvl56c">
+    <link name="gripper">
+        <inertial>
+            <origin xyz="6.8523982e-05 -3.44077546e-05 0.048660781" rpy="0 0 0" />
+            <mass value="0.6915886" />
+            <inertia ixx="0.000705304068" ixy="-5.84181807e-06" ixz="1.77780221e-06" iyy="0.000771705443" iyz="-1.43341247e-06" izz="0.000381426712" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/gripper.stl" />
+            </geometry>
+            <material name="rgba_0.109804_0.286275_0.0117647_1">
+                <color rgba="0.109804 0.286275 0.0117647 1" />
+            </material>
+        </visual>
+    </link>
+    <link name="tcp_site" />
+    <joint name="tcp_site_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tcp_site" />
+    </joint>
+    <link name="grasp_site" />
+    <joint name="grasp_site_joint" type="fixed">
+        <origin xyz="-7.9e-05 4e-05 0.178604" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="grasp_site" />
+    </joint>
+    <joint name="joint7" type="prismatic">
+        <origin xyz="0.0429505239 -0.0271492989 0.0871998194" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tip_left" />
+        <axis xyz="-1 0 0" />
+        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+    </joint>
+    <link name="tip_left">
+        <inertial>
+            <origin xyz="-0.0428591365 0.0157332524 0.0260682456" rpy="0 0 0" />
+            <mass value="0.0878501" />
+            <inertia ixx="6.39532557e-05" ixy="8.36275247e-06" ixz="1.68142575e-05" iyy="7.73270324e-05" iyz="-1.55713823e-05" izz="4.33255435e-05" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/tip_left.stl" />
+            </geometry>
+            <material name="rgba_0.596078_0.788235_0.921569_1">
+                <color rgba="0.596078 0.788235 0.921569 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/tip_left.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint8" type="prismatic">
+        <origin xyz="-0.00304985415 0.0181501925 0.0872000186" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tip_right" />
+        <axis xyz="1 0 0" />
+        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+        <mimic joint="joint7" multiplier="1" offset="0" />
+    </joint>
+    <link name="tip_right">
+        <inertial>
+            <origin xyz="0.00295927102 -0.00673359507 0.0260680552" rpy="0 0 0" />
+            <mass value="0.0878501" />
+            <inertia ixx="6.3952945e-05" ixy="8.3628633e-06" ixz="-1.68144809e-05" iyy="7.73270786e-05" iyz="1.55712969e-05" izz="4.33258585e-05" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/tip_right.stl" />
+            </geometry>
+            <material name="rgba_0.596078_0.788235_0.921569_1">
+                <color rgba="0.596078 0.788235 0.921569 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/tip_right.stl" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

@@ -1,0 +1,43 @@
+<mujoco model="linear_4310_plate">
+  <!-- linear_4310's motor and jaws on a 10.6 mm adapter plate.
+       The model's frame is the flange: X along the jaw stroke, Y down (away from the wrist camera), Z the
+       approach. Each jaw travels 47 mm; joint7/joint8 = 0 is closed, as on linear_4310. -->
+  <compiler angle="radian" meshdir="assets"/>
+
+  <asset>
+    <mesh name="gripper" file="gripper.stl"/>
+    <mesh name="tip_left" file="tip_left.stl"/>
+    <mesh name="tip_right" file="tip_right.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="gripper" pos="0 0 0">
+      <inertial pos="0.000265039366 -4.53527292e-05 0.02911232" quat="0.690159494 -0.716853861 0.0337849384 0.093053711" mass="0.5241153" diaginertia="0.000288124022 0.000314582468 0.000358173096"/>
+      <geom type="mesh" rgba="0.109804 0.286275 0.0117647 1" mesh="gripper" contype="0" conaffinity="0"/>
+      <site name="tcp_site" pos="0 0 0" size="0.005" rgba="1 0 0 1"/>
+      <!-- grasp_site is the tool centre: the midpoint of the jaws' distal facets. The jaws slide along X,
+           so it is the same point at every opening. -->
+      <site name="grasp_site" pos="-7.6e-05 0.000142 0.146107" size="0.005" rgba="0 1 0 1"/>
+      <body name="tip_left" pos="0.0429501332 -0.0271491574 0.054700072">
+        <inertial pos="-0.0428592246 0.0157333737 0.0260680276" quat="0.255761142 -0.453288905 -0.668987019 -0.530633372" mass="0.0878501" diaginertia="2.7629466e-05 7.33568979e-05 8.36194677e-05"/>
+        <joint name="joint7" type="slide" axis="-1 0 0" range="0 0.047"/>
+        <geom type="mesh" rgba="0.596078 0.788235 0.921569 1" mesh="tip_left"/>
+      </body>
+      <body name="tip_right" pos="-0.00305019957 0.0181503599 0.0546999518">
+        <inertial pos="0.00295916053 -0.00673351959 0.0260680873" quat="0.668986323 -0.530634891 -0.255762916 -0.453287154" mass="0.0878501" diaginertia="2.7629464e-05 7.33569252e-05 8.36194929e-05"/>
+        <joint name="joint8" type="slide" axis="1 0 0" range="0 0.047"/>
+        <geom type="mesh" rgba="0.596078 0.788235 0.921569 1" mesh="tip_right"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="joint7" joint2="joint8" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <contact>
+    <exclude body1="gripper" body2="tip_left"/>
+    <exclude body1="gripper" body2="tip_right"/>
+    <exclude body1="tip_left" body2="tip_right"/>
+  </contact>
+</mujoco>
