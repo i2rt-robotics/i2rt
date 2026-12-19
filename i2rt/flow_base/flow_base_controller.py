@@ -513,6 +513,11 @@ class Vehicle(Robot):
             )
         except PermissionError:
             print("Failed to set real-time scheduling policy, please edit /etc/security/limits.d/99-realtime.conf")
+        except AttributeError:
+            # os.sched_setscheduler exists only on Linux. Anywhere else (a macOS development machine)
+            # this thread used to die here, before its first cycle; run unprioritised instead, as it
+            # already does when Linux refuses the call above.
+            logger.info("Real-time scheduling is not available on this platform; the control loop runs without it")
 
         # Cap BLAS to one thread once, up front. Previously update_state wrapped each np.linalg.solve in
         # threadpool_limits, whose constructor rescans every loaded BLAS lib (~1 ms) on each call --
