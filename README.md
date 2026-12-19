@@ -98,12 +98,15 @@ robot = get_yam_robot(
     gripper_type=GripperType.LINEAR_4310,
 )
 
-# Read joint positions (radians)
-q = robot.get_joint_pos()   # shape: (6,)
+# Read joint positions: 6 arm joints (radians), then the gripper (0 closed, 1 open)
+q = robot.get_joint_pos()   # shape: (7,)
 
-# Command a target configuration
-robot.command_joint_pos(np.zeros(6))
+# Command a target configuration, in the same layout
+robot.command_joint_pos(np.zeros(7))
 ```
+
+The gripper is the last entry. With `no_gripper` or a teaching handle there is none, and both
+arrays have one entry per arm joint.
 
 ### Leader-follower teleoperation
 
@@ -233,10 +236,15 @@ python i2rt/flow_base/flow_base_controller.py
 ```
 
 ```python
+import time
+import numpy as np
 from i2rt.flow_base.flow_base_client import FlowBaseClient
 
-client = FlowBaseClient(host="172.6.2.20")
-client.set_target_velocity([0.1, 0.0, 0.0], frame="local")
+client = FlowBaseClient(host="172.6.2.20")   # re-sends the latest command in the background
+client.set_target_velocity(np.array([0.1, 0.0, 0.0]), frame="local")   # [x, y, theta]: m/s, m/s, rad/s
+time.sleep(2)
+client.set_target_velocity(np.zeros(3), frame="local")                 # stop
+client.close()
 ```
 
 ## Yumi (handheld UMI device)
