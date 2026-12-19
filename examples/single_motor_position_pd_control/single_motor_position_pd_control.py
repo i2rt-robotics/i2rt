@@ -1,25 +1,37 @@
-import argparse
 import curses
 import time
+from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+import tyro
 
-from i2rt.motor_drivers.dm_driver import DMChainCanInterface
+from i2rt.motor_drivers.dm_driver import DMChainCanInterface, MotorType, ReceiveMode
 
 
-def main(stdscr: Any) -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--channel", type=str, default="can0")
-    parser.add_argument("--motor_id", type=int, default=1)
-    parser.add_argument("--motor_type", type=str, default="DM4340")
-    parser.add_argument("--kp", type=float, default=80.0)
-    parser.add_argument("--kd", type=float, default=3.0)
-    parser.add_argument("--can_receive_mode", type=str, default="p16")
-    parser.add_argument("--rate_hz", type=float, default=200.0)  # control loop rate
-    parser.add_argument("--step", type=float, default=0.01)  # rad per key press
-    args = parser.parse_args()
+@dataclass
+class Args:
+    """Hold one motor at a position target and nudge the target from the keyboard."""
 
+    channel: str = "can0"
+    """CAN channel."""
+    motor_id: int = 1
+    """CAN id of the motor."""
+    motor_type: str = MotorType.DM4340
+    """Motor type, which sets the scale every command and reading is encoded with."""
+    kp: float = 80.0
+    """Position gain."""
+    kd: float = 3.0
+    """Damping gain."""
+    can_receive_mode: ReceiveMode = ReceiveMode.p16
+    """The id the motor replies on: p16 (MASTER_ID = ID + 16, the i2rt default) or same (MASTER_ID == ID)."""
+    rate_hz: float = 200.0
+    """Control loop rate."""
+    step: float = 0.01
+    """Radians per key press."""
+
+
+def main(stdscr: Any, args: Args) -> None:
     motor_list = [[args.motor_id, args.motor_type]]
     motor_directions = [1]
     motor_chain = DMChainCanInterface(
@@ -135,4 +147,5 @@ def main(stdscr: Any) -> None:
 
 
 if __name__ == "__main__":
-    curses.wrapper(main)
+    # Parsed before curses takes the terminal, so --help and usage errors stay readable.
+    curses.wrapper(main, tyro.cli(Args))
