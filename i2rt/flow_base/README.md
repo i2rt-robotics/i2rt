@@ -461,7 +461,6 @@ If a wheel is wired or mounted backwards, the base will creep or veer during the
    python i2rt/motor_config_tool/set_zero.py --channel can0 --motor_id 5
    python i2rt/motor_config_tool/set_zero.py --channel can0 --motor_id 7
    ```
-   Running `set_zero.py` with no `--motor_id` zeroes motors 1–7 (drive motors included) — pass `--motor_id` explicitly to zero the steering motors only.
 
 > ⚠️ **Get this right by hand — no software check will catch a mistake here.** A wrong steering zero is invisible to the [runtime steering-motor check](#runtime-steering-motor-check) by construction; verify it with §5 below.
 
