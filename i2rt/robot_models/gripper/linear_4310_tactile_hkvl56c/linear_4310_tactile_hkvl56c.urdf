@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<!-- Generated from linear_4310_tactile_hkvl56c.xml by i2rt/robot_models/scripts/mjcf_to_urdf.py. Edit the
+     MJCF and re-run the script instead of editing this file. The root link `gripper` is the arm's
+     `gripper` mount link, so these links sit on an arm URDF's `gripper` link as is. -->
+<robot name="linear_4310_tactile_hkvl56c">
+    <link name="gripper">
+        <inertial>
+            <origin xyz="0.000233456838 -6.42597846e-05 0.0500882902" rpy="0 0 0" />
+            <mass value="0.6991419" />
+            <inertia ixx="0.000729892861" ixy="9.09113482e-07" ixz="4.83997151e-06" iyy="0.000814614041" iyz="-2.06161246e-06" izz="0.000428895691" />
+        </inertial>
+        <visual>
+            <origin xyz="-0.0463995 -0.014 -0.0406" rpy="3.14159265 0 1.57079633" />
+            <geometry>
+                <mesh filename="../linear_4310/assets/gripper.stl" />
+            </geometry>
+            <material name="rgba_0.109804_0.286275_0.0117647_1">
+                <color rgba="0.109804 0.286275 0.0117647 1" />
+            </material>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="assets/hkvl56c.stl" />
+            </geometry>
+            <material name="rgba_0.75_0.75_0.75_1">
+                <color rgba="0.75 0.75 0.75 1" />
+            </material>
+        </visual>
+    </link>
+    <link name="tcp_site" />
+    <joint name="tcp_site_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tcp_site" />
+    </joint>
+    <link name="grasp_site" />
+    <joint name="grasp_site_joint" type="fixed">
+        <origin xyz="0 1e-06 0.178605" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="grasp_site" />
+    </joint>
+    <joint name="joint7" type="prismatic">
+        <origin xyz="0.0429501332 -0.0271491574 0.087200072" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tip_left" />
+        <axis xyz="-1 0 0" />
+        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+    </joint>
+    <link name="tip_left">
+        <inertial>
+            <origin xyz="-0.0428592246 0.0157333737 0.0260680276" rpy="0 0 0" />
+            <mass value="0.0878501" />
+            <inertia ixx="6.39531386e-05" ixy="8.36287838e-06" ixz="1.68142989e-05" iyy="7.7326922e-05" iyz="-1.55714682e-05" izz="4.3325771e-05" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="../linear_4310_tactile/assets/tip.stl" />
+            </geometry>
+            <material name="rgba_0.596078_0.788235_0.921569_1">
+                <color rgba="0.596078 0.788235 0.921569 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="../linear_4310_tactile/assets/tip.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint8" type="prismatic">
+        <origin xyz="-0.00305019957 0.0181503599 0.0871999518" rpy="0 0 0" />
+        <parent link="gripper" />
+        <child link="tip_right" />
+        <axis xyz="1 0 0" />
+        <limit effort="1" velocity="1" lower="0" upper="0.047" />
+        <mimic joint="joint7" multiplier="1" offset="0" />
+    </joint>
+    <link name="tip_right">
+        <inertial>
+            <origin xyz="0.00295916053 -0.00673351959 0.0260680873" rpy="0 0 0" />
+            <mass value="0.0878501" />
+            <inertia ixx="6.39530956e-05" ixy="8.36276411e-06" ixz="-1.68144084e-05" iyy="7.73271555e-05" iyz="1.55712447e-05" izz="4.3325631e-05" />
+        </inertial>
+        <visual>
+            <origin xyz="-0.0399 0.009 0" rpy="0 0 3.14159265" />
+            <geometry>
+                <mesh filename="../linear_4310_tactile/assets/tip.stl" />
+            </geometry>
+            <material name="rgba_0.596078_0.788235_0.921569_1">
+                <color rgba="0.596078 0.788235 0.921569 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-0.0399 0.009 0" rpy="0 0 3.14159265" />
+            <geometry>
+                <mesh filename="../linear_4310_tactile/assets/tip.stl" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

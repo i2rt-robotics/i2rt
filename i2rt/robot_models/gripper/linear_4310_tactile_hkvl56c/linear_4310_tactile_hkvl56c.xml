@@ -1,0 +1,47 @@
+<mujoco model="linear_4310_tactile_hkvl56c">
+  <!-- linear_4310_tactile on a HKVL-56C six-axis force/torque sensor: the sensor and its arm-side adapter plate (hkvl56c.stl);
+       the gripper-side adapter takes the place of linear_4310's own mounting plate. The stack moves
+       the whole gripper 32.5 mm out along the approach axis; the rest is linear_4310_tactile as is, meshes
+       included. tcp_site stays on the arm flange, grasp_site moves with the tips. -->
+  <compiler angle="radian"/>
+
+  <asset>
+    <mesh name="gripper" file="../linear_4310/assets/gripper.stl"/>
+    <mesh name="hkvl56c" file="assets/hkvl56c.stl"/>
+    <mesh name="tip" file="../linear_4310_tactile/assets/tip.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="gripper" pos="0 0 0.0325" quat="0 0.70711 0.70711 0">
+      <inertial pos="-6.42597846e-05 0.000233456838 -0.0175882902" quat="0.0093708297 0.708944691 -0.00202581006 -0.705198914" mass="0.6991419" diaginertia="0.000428806715 0.000729961606 0.000814634272"/>
+      <geom pos="-0.014 -0.0463995 0.0731" quat="1 0 0 0" type="mesh" rgba="0.109804 0.286275 0.0117647 1" mesh="gripper" contype="0" conaffinity="0"/>
+      <geom pos="0 0 0.0325" quat="0 0.70711 0.70711 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="hkvl56c" contype="0" conaffinity="0"/>
+      <!-- Both sites carry the flange's axes, the passive-XMI tool frame: X along the jaw stroke, Y down
+           (away from the wrist camera), Z the approach. Each quat undoes the root body's. -->
+      <site name="tcp_site" pos="0 0 0.0325" quat="0 0.70711 0.70711 0" size="0.005" rgba="1 0 0 1"/>
+      <!-- grasp_site is the tool centre: the midpoint of the closed pads' distal facets. The fingers slide
+           along X, so it is the same point at every opening. -->
+      <site name="grasp_site" pos="1e-06 0 -0.146105" quat="0 0.70711 0.70711 0" size="0.005" rgba="0 1 0 1"/>
+      <body name="tip_left" pos="-0.0271491574 0.0429501332 -0.054700072" quat="0 0.70711 0.70711 0">
+        <inertial pos="-0.0428592246 0.0157333737 0.0260680276" quat="0.255761142 -0.453288905 -0.668987019 -0.530633372" mass="0.0878501" diaginertia="2.7629466e-05 7.33568979e-05 8.36194677e-05"/>
+        <joint name="joint7" pos="0 0 0" type="slide" axis="-1 0 0" range="0 0.047"/>
+        <geom type="mesh" rgba="0.596078 0.788235 0.921569 1" mesh="tip"/>
+      </body>
+      <body name="tip_right" pos="0.0181503599 -0.00305019957 -0.0546999518" quat="0 0.70711 0.70711 0">
+        <inertial pos="0.00295916053 -0.00673351959 0.0260680873" quat="0.668986323 -0.530634891 -0.255762916 -0.453287154" mass="0.0878501" diaginertia="2.7629464e-05 7.33569252e-05 8.36194929e-05"/>
+        <joint name="joint8" pos="0 0 0" type="slide" axis="1 0 0" range="0 0.047"/>
+        <geom pos="-0.0399 0.009 0" quat="0 0 0 1" type="mesh" rgba="0.596078 0.788235 0.921569 1" mesh="tip"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="joint7" joint2="joint8" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <contact>
+    <exclude body1="gripper" body2="tip_left"/>
+    <exclude body1="gripper" body2="tip_right"/>
+    <exclude body1="tip_left" body2="tip_right"/>
+  </contact>
+</mujoco>
