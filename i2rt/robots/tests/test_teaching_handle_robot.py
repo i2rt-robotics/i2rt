@@ -12,15 +12,17 @@ stays sim-only.
 """
 
 import time
+from functools import partial
 from typing import Any, List, Optional
 
 import numpy as np
 import pytest
 
 from i2rt.motor_drivers.dm_driver import PassiveEncoderInfo
-from i2rt.robots import get_robot, teaching_handle_robot
+from i2rt.robots import get_robot, motor_chain_robot, teaching_handle_robot
 from i2rt.robots.get_robot import get_yam_robot
 from i2rt.robots.teaching_handle_robot import TeachingHandleRobot
+from i2rt.robots.tests.test_arm_7dof import _FakeChain
 from i2rt.robots.utils import ArmType, GripperType
 
 HANDLES = [GripperType.YAM_TEACHING_HANDLE_V1, GripperType.YAM_TEACHING_HANDLE_V2]
@@ -128,6 +130,24 @@ def test_motorized_gripper_only_robot_still_has_a_gripper_dof() -> None:
     try:
         assert robot.num_dofs() == 1
         assert robot.get_robot_info()["gripper_index"] == 0
+    finally:
+        robot.close()
+
+
+def test_real_motorized_gripper_only_robot_builds_and_takes_commands(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The real path, which the sim test above never reaches.
+
+    With no arm, the joint limits come from the gripper model's two finger slides while there is no
+    arm joint to check against them, and the constructor died on the broadcast -- after calibration,
+    with the chain already running and the motor enabled.
+    """
+    monkeypatch.setattr(get_robot, "DMChainCanInterface", partial(_FakeChain, joint6_motor=0.0))
+    monkeypatch.setattr(motor_chain_robot, "detect_gripper_limits", lambda *_, **__: (0.0, 1.0))
+    robot = get_yam_robot(arm_type=ArmType.NO_ARM, gripper_type=GripperType.LINEAR_4310)
+    try:
+        assert robot.num_dofs() == 1
+        robot.command_joint_pos(np.array([0.5]))
+        assert robot.get_observations()["joint_pos"].shape == (0,)
     finally:
         robot.close()
 

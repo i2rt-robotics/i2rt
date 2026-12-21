@@ -779,6 +779,27 @@ class DMChainCanInterface(MotorChain):
         with self.same_bus_device_lock:
             return self.same_bus_device_states
 
+    def release_and_stop(self, kd: np.ndarray) -> None:
+        """Stop the chain thread, then send every motor one release frame: no torque, no stiffness, damping ``kd``.
+
+        Written to the bus directly, so it goes out whether or not the thread was still running: a joint-limit
+        trip or a motor error has already stopped it, and a frame merely stored would never be sent. A DM
+        motor keeps executing the last frame it got, so this one is what it holds until its own CAN timeout.
+        Best effort: a motor that does not take its frame is logged and the rest still get theirs.
+        """
+        self.running = False
+        thread = getattr(self, "_control_thread", None)
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=2.0)
+        with self.command_lock:
+            for idx, (motor_id, motor_type) in enumerate(self.motor_list):
+                try:
+                    self.motor_interface.set_control(
+                        motor_id=motor_id, motor_type=motor_type, pos=0.0, vel=0.0, kp=0.0, kd=kd[idx], torque=0.0
+                    )
+                except Exception:
+                    logger.exception(f"{self}: release frame to motor {motor_id} failed")
+
     def close(self) -> None:
         self.running = False
         if hasattr(self, "_control_thread") and self._control_thread.is_alive():

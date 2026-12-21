@@ -104,7 +104,9 @@ class SingleMotorControlInterface:
         velocities = np.zeros(num_motors)
         velocities[self.target_motor_idx] = vel
 
-        # Preserve velocities of other motors (e.g., base motors) by reading current commands
+        # Preserve velocities of other motors (e.g., base motors) by reading current commands. Read and write
+        # are one critical section (command_lock is an RLock): the base writer shares this vector, and a stop
+        # it writes in between would otherwise be overwritten with the stale wheel velocities.
         with self.motor_chain.command_lock:
             current_commands = self.motor_chain.commands
             if current_commands and len(current_commands) == num_motors:
@@ -113,8 +115,8 @@ class SingleMotorControlInterface:
                     if idx != self.target_motor_idx:
                         velocities[idx] = current_commands[idx].vel
 
-        torques = np.zeros(num_motors)
-        self.motor_chain.set_commands(torques=torques, vel=velocities, pos=None, kp=None, kd=None, get_state=False)
+            torques = np.zeros(num_motors)
+            self.motor_chain.set_commands(torques=torques, vel=velocities, pos=None, kp=None, kd=None, get_state=False)
 
     def get_state(self) -> MotorInfo:
         """Get motor state"""
@@ -496,6 +498,10 @@ class LinearRailController:
 
     def set_velocity(self, vel: float) -> None:
         """Set the velocity of the linear rail, unit in rad/s (motor velocity)"""
+        if not np.isfinite(vel):
+            # NaN fails both limit-switch checks below; stop the rail rather than keep its last velocity.
+            self.single_motor_control_interface.set_velocity(0.0)
+            raise ValueError(f"Linear rail velocity must be finite, got {vel}")
         assert self.initialized, "Linear rail must be initialized before setting velocity"
         assert not self.brake_on, "Brake must be released before setting velocity"
 

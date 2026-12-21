@@ -208,7 +208,7 @@ def test_a_rail_failure_after_the_base_is_up_neutralises_before_releasing(monkey
 
     Homing drives the rail, so a chain stopped without neutralising leaves it moving at its last
     commanded velocity until the motor's own TIMEOUT failsafe cuts it -- and that failsafe is a
-    per-station property (``set_timeout.py`` disables it unless passed ``--timeout``), so this path
+    per-station property (``set_timeout.py --no-timeout`` disables it), so this path
     cannot rely on it.
     """
     from i2rt.flow_base import linear_rail_controller as lrc
@@ -425,5 +425,60 @@ def test_the_state_callback_also_runs_on_the_fault_exit_cycle(_fast_startup: Non
         assert _drive_until_fault(vehicle) is not None
         vehicle.wait_for_stop()
         assert callback.call_count == vehicle.update_state.call_count
+    finally:
+        vehicle.close()
+
+
+# --- bad commands and a crashed control loop -------------------------------------------------------
+
+
+def _drive_forward(vehicle: fbc.Vehicle, chain: FakeChain) -> None:
+    for _ in range(25):
+        vehicle.set_target_velocity(np.array([0.3, 0.0, 0.0]), frame="local")
+        time.sleep(0.02)
+    assert np.any(chain._vel[1::2] != 0.0), "the drive wheels should be turning"
+
+
+def test_a_nan_or_misshapen_velocity_is_rejected_at_the_entry() -> None:
+    # Ruckig raises on a NaN target (np.clip passes NaN through), which used to kill the control thread.
+    chain = FakeChain()
+    vehicle = _vehicle(chain, check_caster_steering=False)
+    vehicle.start_control()
+    try:
+        _drive_forward(vehicle, chain)
+        for bad in (np.array([np.nan, 0.0, 0.0]), np.array([0.0, np.inf, 0.0]), np.array([0.3, 0.0])):
+            with pytest.raises(ValueError, match="finite"):
+                vehicle.set_target_velocity(bad, frame="local")
+        # A velocity with no frame stores no "frame" key, and the control loop's command["frame"] then raised.
+        for frame in (None, "loca"):
+            with pytest.raises(ValueError, match="FrameType"):
+                vehicle.set_target_velocity(np.zeros(3), frame=frame)
+        time.sleep(0.1)
+        assert vehicle.control_loop_thread.is_alive()
+        assert vehicle.running()
+    finally:
+        vehicle.close()
+
+
+def test_a_crashed_control_loop_stops_the_wheels_and_running_reports_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Otherwise the chain keeps re-sending the last wheel velocities and __main__ never notices.
+    chain = FakeChain()
+    vehicle = _vehicle(chain, check_caster_steering=False)
+    # What the wheels were told when the traceback was written: the stop must not wait on stdout.
+    at_log: list[np.ndarray] = []
+    monkeypatch.setattr(fbc.logger, "exception", lambda *_a, **_k: at_log.append(chain._vel.copy()))
+    vehicle.start_control()
+    try:
+        _drive_forward(vehicle, chain)
+        vehicle.update_state = Mock(side_effect=RuntimeError("CAN read failed"))
+        vehicle.control_loop_thread.join(timeout=2.0)
+        assert not vehicle.control_loop_thread.is_alive()
+        assert vehicle.running() is False
+        np.testing.assert_allclose(chain._vel, 0.0)
+        assert len(at_log) == 1
+        np.testing.assert_allclose(at_log[0], 0.0, err_msg="neutral was sent only after the traceback")
+        # Every caller hears about it, not only those that poll running().
+        with pytest.raises(RuntimeError, match="crashed"):
+            vehicle.set_target_velocity(np.array([0.3, 0.0, 0.0]), frame="local")
     finally:
         vehicle.close()
