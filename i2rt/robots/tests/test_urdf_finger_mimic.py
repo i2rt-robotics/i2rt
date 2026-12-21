@@ -2,7 +2,7 @@
 
 A finger pair is two prismatic joints on one parent link. One of them mimics the other so that the fingers move
 equal and opposite -- their midpoint holds still at every opening -- and sweep their ranges together. Where the URDF
-has a sibling MJCF that models the fingers, the mimic must be that MJCF's joint equality, mapped as mjcf_to_urdf.py maps it: multiplier
+is hand-made and has a sibling MJCF that couples the fingers, the mimic must be that MJCF's joint equality, mapped as mjcf_to_urdf.py maps it: multiplier
 ``1/c1``, offset ``-c0/c1``. The two files are matched by child link / body name, because flexible_4310's ONShape
 URDF names its finger joints ``tip1``/``tip2`` where its MJCF says ``joint7``/``joint8``.
 """
@@ -16,6 +16,7 @@ import numpy as np
 import pytest
 
 from i2rt import robot_models
+from i2rt.robots.utils import GripperType
 
 ROOT = os.path.dirname(robot_models.__file__)
 OUT_OF_SCOPE = {"yumi/yumi.urdf"}  # a passive handheld device: nothing drives its fingers
@@ -41,13 +42,28 @@ def _finger_pairs(robot: ET.Element) -> list[list[ET.Element]]:
     return [joints for joints in by_parent.values() if len(joints) == 2]
 
 
+def _read(path: str) -> str:
+    if not os.path.isfile(path):
+        return ""
+    with open(path) as f:
+        return f.read()
+
+
 def _parse(urdf: str) -> ET.Element:
     return ET.parse(os.path.join(ROOT, urdf)).getroot()
 
 
 URDFS = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "**", "*.urdf"), recursive=True))
 FINGERED = [u for u in URDFS if u not in OUT_OF_SCOPE and _finger_pairs(_parse(u))]
-WITH_MJCF = [u for u in FINGERED if os.path.isfile(os.path.join(ROOT, os.path.splitext(u)[0] + ".xml"))]
+# The generated gripper URDFs' mimics are already checked against their MJCFs by test_gripper_urdf_mjcf_alignment,
+# and the arm MJCFs do not model the fingers, so this leaves the hand-made URDFs whose MJCF couples the fingers.
+GENERATED = {os.path.relpath(os.path.splitext(g.get_xml_path())[0] + ".urdf", ROOT) for g in GripperType}
+GENERATED.discard("gripper/flexible_4310/flexible_4310.urdf")
+WITH_EQUALITY = [
+    u
+    for u in FINGERED
+    if u not in GENERATED and "<equality>" in _read(os.path.join(ROOT, os.path.splitext(u)[0] + ".xml"))
+]
 
 
 def _limits(joint: ET.Element) -> np.ndarray:
@@ -87,7 +103,7 @@ def test_finger_pairs_are_coupled(urdf: str) -> None:
         )
 
 
-@pytest.mark.parametrize("urdf", WITH_MJCF)
+@pytest.mark.parametrize("urdf", WITH_EQUALITY)
 def test_mimic_matches_the_mjcf_equality(urdf: str) -> None:
     robot = _parse(urdf)
     # compiled, not ET-parsed: the station MJCFs' comments hold "--", which MuJoCo accepts and expat does not
@@ -107,7 +123,7 @@ def test_mimic_matches_the_mjcf_equality(urdf: str) -> None:
             float(mimic.get("offset", "0")),
         )
         for j in robot.iter("joint")
-        if (mimic := j.find("mimic")) is not None and link_of[j.get("name")] in body_of
+        if (mimic := j.find("mimic")) is not None
     }
 
     assert {k: v[0] for k, v in actual.items()} == {k: v[0] for k, v in expected.items()}
