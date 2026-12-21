@@ -252,8 +252,10 @@ class VehicleMotorController:
             vels[i * 2] = steer_vel[i]  # Steer motor
             vels[i * 2 + 1] = drive_vel[i]  # Drive motor
 
-        if num_motors_in_chain > num_base_motors:
-            with self.motor_interface.command_lock:
+        # One critical section from read to write: the rail writer shares this command vector, and a stop
+        # it writes between our read and our write would otherwise be overwritten with the stale value.
+        with self.motor_interface.command_lock:
+            if num_motors_in_chain > num_base_motors:
                 current_commands = self.motor_interface.commands
                 if current_commands and len(current_commands) == num_motors_in_chain:
                     vels[num_base_motors:] = [cmd.vel for cmd in current_commands[num_base_motors:]]
@@ -267,14 +269,14 @@ class VehicleMotorController:
                     except Exception as e:
                         logger.warning(f"Error checking homing status: {e}")
 
-        self.motor_interface.set_commands(
-            torques=np.zeros(num_motors_in_chain),
-            pos=np.zeros(num_motors_in_chain),
-            vel=vels,
-            kp=np.zeros(num_motors_in_chain),
-            kd=2.0 * np.ones(num_motors_in_chain),
-            get_state=False,
-        )
+            self.motor_interface.set_commands(
+                torques=np.zeros(num_motors_in_chain),
+                pos=np.zeros(num_motors_in_chain),
+                vel=vels,
+                kp=np.zeros(num_motors_in_chain),
+                kd=2.0 * np.ones(num_motors_in_chain),
+                get_state=False,
+            )
 
     def set_neutral(self) -> None:
         num_motors_in_chain = len(self.motor_interface)
@@ -416,8 +418,9 @@ class Vehicle(Robot):
 
         # Control loop
         self.command_queue = queue.Queue(1)
-        self.control_loop_thread = threading.Thread(target=self.control_loop, daemon=True)
+        self.control_loop_thread = threading.Thread(target=self._guarded_control_loop, daemon=True)
         self.control_loop_running = False
+        self._control_loop_failed = False
         if auto_start:
             self.start_control()
 
@@ -502,6 +505,18 @@ class Vehicle(Robot):
         if self.control_loop_thread is not None:
             self.control_loop_thread.join()
             self.control_loop_thread = None
+
+    def _guarded_control_loop(self) -> None:
+        """Run control_loop; if it dies, stop the wheels and make running() report it."""
+        try:
+            self.control_loop()
+        except BaseException:
+            # Otherwise the chain keeps re-sending the last wheel velocities while running() still says True.
+            self._control_loop_failed = True
+            try:
+                self.caster_module_controller.set_neutral()  # stop first: the traceback can block on stdout
+            finally:
+                logger.exception("base control loop crashed; neutralized the base motors")
 
     def control_loop(self) -> None:
         # Set real-time scheduling policy
@@ -736,12 +751,21 @@ class Vehicle(Robot):
         return None if self._caster_monitor is None else self._caster_monitor.history_csv()
 
     def _enqueue_command(self, command_type: CommandType, target: Any, frame: Optional[FrameType] = None) -> None:
+        if self._control_loop_failed:
+            # Nothing drains the queue any more: say so to every caller, not only those that poll running().
+            raise RuntimeError("base control loop has crashed; create a new Vehicle")
+        target = np.asarray(target, dtype=float)
+        # np.clip passes NaN through and Ruckig raises on it (or on a wrong shape) on the control thread.
+        if target.shape != (self.num_dofs,) or not np.all(np.isfinite(target)):
+            raise ValueError(f"target must be {self.num_dofs} finite numbers, got {target}")
+        if command_type == CommandType.VELOCITY:
+            frame = FrameType(frame)  # None or a typo raises here, not as a KeyError on the control thread
         if self.command_queue.full():
             print("Warning: Command queue is full. Is control loop running?")
         else:
             command = {"type": command_type, "target": target}
             if frame is not None:
-                command["frame"] = FrameType(frame)
+                command["frame"] = frame
             self.command_queue.put(command, block=False)
 
     def get_odometry(self, input_dict: Dict[str, Any] | None = None) -> Dict[str, Any]:
@@ -821,7 +845,7 @@ class Vehicle(Robot):
         return self.num_dofs
 
     def running(self) -> bool:
-        return self.caster_module_controller.motor_interface.running
+        return self.caster_module_controller.motor_interface.running and not self._control_loop_failed
 
     def close(self) -> None:
         """Stop the control loop, neutralize the motors, then release the CAN chain.
@@ -839,8 +863,8 @@ class Vehicle(Robot):
         the wire, because ``set_commands`` only swaps a list in memory and the chain thread is what
         sends it. A chain stopped early therefore leaves the wheels turning at the last commanded
         velocity until the motors' own ``TIMEOUT`` failsafe cuts them -- which is 8 s where it is set,
-        and *never* where it is not: ``set_timeout.py`` writes ``TIMEOUT`` to 0 (disabled) unless it is
-        passed ``--timeout``, so whether anything motor-side covers a mistake here is a per-station
+        and *never* where it is not: ``set_timeout.py --no-timeout`` writes ``TIMEOUT`` to 0 (disabled), as
+        its bare run did before ROB-2162, so whether anything motor-side covers a mistake here is a per-station
         property nothing in this repo can promise. Read it with ``dm_motor_registers.py read TIMEOUT``.
         """
         if self._closed:
@@ -1036,8 +1060,8 @@ class LinearRailVehicle(Vehicle):
 
         # Past super().__init__(), close() is available and is the right way to unwind: it stops the
         # control loop and neutralizes the base motors before releasing the chain. That matters here
-        # because homing drives the rail, and set_timeout.py leaves the motors' TIMEOUT failsafe
-        # disabled, so a chain stopped without neutralizing leaves it moving.
+        # because homing drives the rail, and set_timeout.py --no-timeout disables the motors' TIMEOUT
+        # failsafe, so a chain stopped without neutralizing leaves it moving.
         try:
             # Initialize linear rail only if enabled
             self.linear_rail = None
@@ -1096,7 +1120,13 @@ class LinearRailVehicle(Vehicle):
             # Base + linear rail
             base_velocity = velocity[:3]
             linear_rail_velocity = velocity[3]
-            super().set_target_velocity(base_velocity, frame)
+            try:
+                super().set_target_velocity(base_velocity, frame)
+            except Exception:
+                # The rail half goes with it, and the rail's own timeout only runs when its next command arrives.
+                if self.linear_rail is not None:
+                    self.set_linear_rail_velocity(0.0)
+                raise
             if self.linear_rail is not None:
                 self.set_linear_rail_velocity(linear_rail_velocity)
         else:

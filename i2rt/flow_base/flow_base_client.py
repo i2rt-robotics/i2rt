@@ -88,11 +88,18 @@ class FlowBaseClient:
         Args:
             target_velocity: [x, y, theta] or [x, y, theta, linear_rail_vel]. x, y and
                 linear_rail_vel are in m/s, theta in rad/s. Each axis is clipped to
-                ±max_vel_* client-side.
+                ±max_vel_* client-side. A non-finite value stops the base (and rail), then raises.
             frame: "local" or "global"
         """
         assert target_velocity.shape == (self.num_dofs,), f"Target velocity must have shape ({self.num_dofs},)"
         assert frame in ["local", "global"], "Frame must be either local or global"
+        # Checked before the clip, which turns inf into a sustained full-speed command (and passes NaN,
+        # which then shuts the server down). Zeroed, not kept: the heartbeat resends the stored command,
+        # and each resend refreshes the server's timeout, so a kept command would never time out.
+        if not np.all(np.isfinite(target_velocity)):
+            with self._lock:
+                self.command["target_velocity"] = np.zeros(self.num_dofs)
+            raise ValueError(f"target_velocity must be finite, got {target_velocity}")
 
         target_velocity = np.clip(target_velocity, -self._max_vel, self._max_vel)
 
@@ -111,15 +118,19 @@ class FlowBaseClient:
 
         Args:
             velocity (float): Target linear velocity in m/s (positive = up). Clipped to
-                ±max_vel_z client-side; converted to motor rad/s server-side.
+                ±max_vel_z client-side; converted to motor rad/s server-side. A non-finite
+                value stops the rail, then raises.
         """
         if not self.with_linear_rail:
             raise ValueError("Linear rail not enabled. Initialize FlowBaseClient with with_linear_rail=True")
-        velocity = float(np.clip(velocity, -self._max_vel[3], self._max_vel[3]))
+        finite = bool(np.isfinite(velocity))  # before the clip, as in set_target_velocity
+        rail_velocity = float(np.clip(velocity, -self._max_vel[3], self._max_vel[3])) if finite else 0.0
         with self._lock:
             if len(self.command["target_velocity"]) < 4:
                 self.command["target_velocity"] = np.append(self.command["target_velocity"], 0.0)
-            self.command["target_velocity"][3] = velocity
+            self.command["target_velocity"][3] = rail_velocity
+        if not finite:
+            raise ValueError(f"Linear rail velocity must be finite, got {velocity}")
 
     def close(self) -> None:
         """Stop the client and clean up resources."""

@@ -20,8 +20,6 @@ import tyro
 
 from i2rt.motor_drivers.dm_driver import ControlMode, DMSingleMotorCanInterface, MotorType, ReceiveMode
 
-ARM_MOTOR_IDS = [1, 2, 3, 4, 5, 6, 7]
-
 
 def _read_position(interface: DMSingleMotorCanInterface, motor_id: int, motor_type: str) -> float:
     """Read a motor's position by sending it an all-zero MIT command."""
@@ -29,7 +27,7 @@ def _read_position(interface: DMSingleMotorCanInterface, motor_id: int, motor_ty
 
 
 def main(
-    motor_id: int = -1,
+    motor_id: int,
     channel: str = "can0",
     motor_type: str = MotorType.DM4310,
     settle: float = 0.2,
@@ -40,7 +38,7 @@ def main(
     """Set a motor's current position as its zero position, then verify it and clear its error.
 
     Args:
-        motor_id: CAN id to zero. -1 zeros the arm's motors (1-7); a gripper is its own id.
+        motor_id: CAN id to zero, one motor per run: the zero is written to Flash, so there is no default.
         channel: CAN channel, or ``ecat:<nic>`` for motors behind an EtherCAT-to-CAN board.
         motor_type: Motor type, which sets the scale the reported position is decoded with -- a
             wrong type makes the read-back silently mis-scaled.
@@ -50,49 +48,44 @@ def main(
         receive_mode: The id the motors reply on: ``p16`` (MASTER_ID = ID + 16, the i2rt default)
             or ``same`` (MASTER_ID == ID). Ignored on ``ecat:<nic>``, which always uses ``same``.
     """
-    motor_ids = ARM_MOTOR_IDS if motor_id < 0 else [motor_id]
+    interface = DMSingleMotorCanInterface(
+        channel=channel, bustype="socketcan", control_mode=ControlMode.MIT, receive_mode=receive_mode
+    )
+    try:
+        print("#" * 30)
+        print(f"processing motor {motor_id}")
+        interface.motor_on(motor_id, motor_type)
+        before = _read_position(interface, motor_id, motor_type)
+        print(f"current position: {before}")
 
-    for mid in motor_ids:
-        interface = DMSingleMotorCanInterface(
-            channel=channel, bustype="socketcan", control_mode=ControlMode.MIT, receive_mode=receive_mode
-        )
-        try:
-            print("#" * 30)
-            print(f"processing motor {mid}")
-            interface.motor_on(mid, motor_type)
-            before = _read_position(interface, mid, motor_type)
-            print(f"current position: {before}")
+        interface.save_zero_position(motor_id)
+        print("set zero .....")
 
-            interface.save_zero_position(mid)
-            print("set zero .....")
-
-            # Judge by the *shift*, not by the position landing on zero: a joint resting against a
-            # mechanical stop springs back once torque is removed, so a correctly zeroed motor can
-            # legitimately read a couple of tenths off. What a failed write looks like is a
-            # read-back identical to the value from before it.
-            position = before
-            for _ in range(attempts):
-                time.sleep(settle)
-                position = _read_position(interface, mid, motor_type)
-                if abs(position - before) > tolerance:
-                    break
+        # Judge by the *shift*, not by the position landing on zero: a joint resting against a
+        # mechanical stop springs back once torque is removed, so a correctly zeroed motor can
+        # legitimately read a couple of tenths off. What a failed write looks like is a
+        # read-back identical to the value from before it.
+        position = before
+        for _ in range(attempts):
+            time.sleep(settle)
+            position = _read_position(interface, motor_id, motor_type)
             if abs(position - before) > tolerance:
-                verdict = "ok"
-            else:
-                verdict = f"unchanged after {attempts} reads -- already at zero, or the write did not take"
-            print(f"after set to zero position, current position: {position} ({verdict})")
+                break
+        if abs(position - before) > tolerance:
+            verdict = "ok"
+        else:
+            verdict = f"unchanged after {attempts} reads -- already at zero, or the write did not take"
+        print(f"after set to zero position, current position: {position} ({verdict})")
 
-            # 0xFB clears the error but leaves the motor disabled, so bring it back up -- otherwise
-            # the next command gets "disabled" and the tool has traded one fault for another.
-            interface.clean_error(mid)
-            interface.motor_on(mid, motor_type)
-            # A read that returns at all means the error bits are clear: set_control raises on them.
-            _read_position(interface, mid, motor_type)
-            print("error state cleared, motor enabled")
-        except Exception as e:
-            print(f"motor {mid} error: {e}")
-        finally:
-            interface.close()
+        # 0xFB clears the error but leaves the motor disabled, so bring it back up -- otherwise
+        # the next command gets "disabled" and the tool has traded one fault for another.
+        interface.clean_error(motor_id)
+        interface.motor_on(motor_id, motor_type)
+        # A read that returns at all means the error bits are clear: set_control raises on them.
+        _read_position(interface, motor_id, motor_type)
+        print("error state cleared, motor enabled")
+    finally:
+        interface.close()
 
 
 if __name__ == "__main__":
