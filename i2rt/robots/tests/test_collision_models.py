@@ -191,3 +191,22 @@ def test_urdf_srdf_and_mjcf_agree(stem: str) -> None:
         srdf[tuple(sorted((rename.get(a, a), rename.get(b, b))))] = pair.get("reason")
     excludes = {tuple(sorted((e.bodyname1, e.bodyname2))) for e in spec.excludes}
     assert excludes == {pair for pair in srdf if set(pair) <= set(body_hulls)}
+
+
+@pytest.mark.parametrize("gripper", list(GripperType), ids=lambda g: g.value)
+@pytest.mark.parametrize("arm", [a for a in ArmType if a != ArmType.NO_ARM], ids=lambda a: a.value)
+def test_wrist_sweep_is_collision_free(arm: ArmType, gripper: GripperType) -> None:
+    """Across joint5's range, every other joint at 0, no non-adjacent pair penetrates: the control interfaces'
+    self-collision check would block that pose, and an arm without hulls of its own must not block it either."""
+    model = mujoco.MjModel.from_xml_path(combine_arm_and_gripper_xml(arm, gripper))
+    data = mujoco.MjData(model)
+    joint5 = model.joint("joint5")
+    for q in np.linspace(*model.jnt_range[joint5.id], 41):
+        data.qpos[:] = model.qpos0
+        data.qpos[joint5.qposadr] = q
+        mujoco.mj_forward(model, data)
+        for contact in data.contact[: data.ncon]:
+            a, b = (model.geom_bodyid[g] for g in (contact.geom1, contact.geom2))
+            if model.body_parentid[a] != b and model.body_parentid[b] != a:
+                pair = f"{model.body(a).name}-{model.body(b).name}"
+                assert contact.dist >= -MAX_PENETRATION, f"{pair} at joint5 = {np.degrees(q):.0f} deg"

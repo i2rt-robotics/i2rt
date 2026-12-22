@@ -798,7 +798,11 @@ def stage_mirror(args: Args, cfg: dict, xml: str) -> None:
         data = mujoco.MjData(model)
         limits = _joint_limits(xml)
 
-        mesh_geoms = [g for g in range(model.ngeom) if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+        mesh_geoms = [  # group 3: collision hulls, not drawn
+            g
+            for g in range(model.ngeom)
+            if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH and model.geom_group[g] != 3
+        ]
         server = viser.ViserServer(port=args.port)
         print(f"\n  open http://{args.host_hint}:{args.port} in a browser")
         print(f"  (or forward it: ssh -L {args.port}:localhost:{args.port} <this machine>)\n")

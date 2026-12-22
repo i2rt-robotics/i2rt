@@ -481,7 +481,10 @@ both through. In every MJCF the visual geoms are `contype="0" conaffinity="0" gr
 for parts built into each other at the initial pose (every joint 0). The closed fingertips are such a pair on
 `linear_4310`/`crank_4310`/`flexible_4310`, because the tips flex, so a lone gripper excludes its only non-adjacent
 pair. [test_collision_models.py](i2rt/robots/tests/test_collision_models.py) holds the hulls, deviation, exclusions
-and agreement. The other arms are not covered yet: add their meshes to `MESHES` and follow the same steps.
+and agreement. The other arms are not covered yet: add their meshes to `MESHES` and follow the same steps. Until
+then `combine_arm_and_gripper_xml` leaves the gripper body's hulls non-colliding on an arm without hulls, whose links
+still collide as the convex hull of their whole visual mesh and would block valid wrist poses
+(`test_wrist_sweep_is_collision_free`). The viser views draw no group-3 geom.
 
 ## URDF ↔ MJCF alignment pipeline (this branch's focus)
 
