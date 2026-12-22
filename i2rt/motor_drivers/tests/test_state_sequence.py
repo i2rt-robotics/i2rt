@@ -62,8 +62,8 @@ def _chain() -> DMChainCanInterface:
     return chain
 
 
-def _run(chain: DMChainCanInterface, pace: str, updates: int) -> list:
-    """Read ``updates`` times, pacing like the control loop does, against a CAN loop that is late now and then."""
+def _run(chain: DMChainCanInterface, updates: int) -> list:
+    """Read ``updates`` times, waiting like the control loop does, against a CAN loop that is late now and then."""
     send = chain._set_commands
 
     def sometimes_late(commands: list) -> list:
@@ -81,23 +81,15 @@ def _run(chain: DMChainCanInterface, pace: str, updates: int) -> list:
         for _ in range(updates):
             chain.read_states()
             rounds.append(chain.read_seq)
-            if pace == "fixed sleep":
-                time.sleep(0.001)
-            else:
-                assert chain.wait_for_new_state(1.0)
+            assert chain.wait_for_new_state(1.0)
         return rounds
     finally:
         chain.running = False
         loop.join()
 
 
-def test_fixed_sleep_reads_a_round_twice_when_the_can_loop_is_late() -> None:
-    rounds = _run(_chain(), "fixed sleep", 300)
-    assert len(set(rounds)) < len(rounds)
-
-
 def test_waiting_for_a_new_round_never_reads_one_twice() -> None:
-    rounds = _run(_chain(), "wait", 300)
+    rounds = _run(_chain(), 300)
     assert len(set(rounds)) == len(rounds)
 
 
@@ -108,3 +100,31 @@ def test_wait_times_out_when_no_round_lands() -> None:
     chain._feedback_time = np.zeros(len(MOTOR_LIST))
     chain.read_states()
     assert chain.wait_for_new_state(0.01) is False
+
+
+def test_a_frame_keeps_its_arrival_time_while_the_next_round_is_on_the_bus() -> None:
+    chain = _chain()
+    round_two_started, finish = threading.Event(), threading.Event()
+    calls = []
+
+    class _Paused(_Interface):
+        def set_control(self, motor_id: int, **kwargs: object) -> FeedbackFrameInfo:
+            calls.append(motor_id)
+            if len(calls) == len(MOTOR_LIST) + 2:  # round two: motor 1 has answered, motor 2 has not
+                round_two_started.set()
+                finish.wait(1.0)
+            return super().set_control(motor_id, **kwargs)
+
+    chain.motor_interface = _Paused()
+    chain._loop_sleep_s = 0.05
+    loop = threading.Thread(target=chain._set_torques_and_update_state)
+    loop.start()
+    try:
+        assert chain.wait_for_new_state(1.0)
+        first = [m.timestamp for m in chain.read_states()]
+        assert round_two_started.wait(1.0)
+        assert [m.timestamp for m in chain.read_states()] == first
+    finally:
+        chain.running = False
+        finish.set()
+        loop.join()

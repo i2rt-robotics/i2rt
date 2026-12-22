@@ -412,17 +412,18 @@ class MotorChainRobot(Robot):
                 elapsed_time = current_time - last_time
 
                 self.update()
-                if not self.motor_chain.running:
-                    raise RuntimeError(
-                        f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server"
-                    )
+                self._raise_if_chain_stopped()
                 # One update per feedback round. A fixed 1 ms sleep let this loop read the same frame twice
-                # whenever the CAN loop ran late; on timeout the running check above ends a dead chain.
+                # whenever the CAN loop ran late. A timeout goes back to waiting, so a stalled chain is never
+                # read twice either; a stopped one ends the loop here, without one more update on its last frame.
+                # The wake-up leaves about the chain's loop_sleep_s (0.5 ms) to reach set_commands before the
+                # next round takes command_lock: an update() that always misses it runs on every other round.
                 wait_for_new_state = getattr(self.motor_chain, "wait_for_new_state", None)
                 if wait_for_new_state is None:
                     time.sleep(0.001)
                 else:
-                    wait_for_new_state(0.02)
+                    while not wait_for_new_state(0.02) and not self._stop_event.is_set():
+                        self._raise_if_chain_stopped()
 
                 iteration_count += 1
                 if elapsed_time >= 10.0:
@@ -454,6 +455,10 @@ class MotorChainRobot(Robot):
                 time.sleep(0.05)
                 self.motor_chain.running = False
             raise
+
+    def _raise_if_chain_stopped(self) -> None:
+        if not self.motor_chain.running:
+            raise RuntimeError(f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server")
 
     def update(self) -> None:
         """Update the robot.
