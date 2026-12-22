@@ -247,8 +247,8 @@ class ViserControlInterface:
     def _collect_mesh_geoms(self) -> None:
         """Cache per-geom mesh vertex/face arrays in local (geom) coordinates."""
         for geom_id in range(self._model.ngeom):
-            if self._model.geom_type[geom_id] != mujoco.mjtGeom.mjGEOM_MESH:
-                continue
+            if self._model.geom_type[geom_id] != mujoco.mjtGeom.mjGEOM_MESH or self._model.geom_group[geom_id] == 3:
+                continue  # group 3: collision hulls, not drawn
             mesh_id = self._model.geom_dataid[geom_id]
             v_adr = self._model.mesh_vertadr[mesh_id]
             v_num = self._model.mesh_vertnum[mesh_id]

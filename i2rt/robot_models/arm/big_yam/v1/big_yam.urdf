@@ -234,6 +234,7 @@
     <child link="tip_left"/>
     <axis xyz="0 0 1"/>
     <limit effort="10" velocity="10" lower="-0.0475" upper="0"/>
+    <mimic joint="joint7" multiplier="1" offset="0"/>
   </joint>
   <!-- Joint from link5 to gripper -->
   <joint name="joint6" type="revolute">

@@ -453,6 +453,13 @@ def combine_arm_and_gripper_xml(
             # composed into the mount frame by hand below; everything else (geoms, sites, tip
             # bodies) is placed by the frame.
             frame.extend(deepcopy(child) for child in grip_body if child.tag != "inertial")
+            if arm_root.find(".//geom[@group='3']") is None:
+                # shortcut: an arm without hulls still collides through each link's whole visual mesh, whose
+                # convex hull reaches the gripper body's hulls at valid wrist poses; the body stays non-colliding
+                # there, as before hulls, until that arm gets hulls of its own. Its fingers still collide.
+                for hull in frame.findall("geom[@group='3']"):
+                    hull.set("contype", "0")
+                    hull.set("conaffinity", "0")
             mount_body.append(frame)
 
             grip_inertial = grip_body.find("inertial")
@@ -500,7 +507,7 @@ def combine_arm_and_gripper_xml(
         if ee_inertia is not None:
             arr = np.asarray(ee_inertia).ravel()
             ipos = " ".join(str(float(x)) for x in arr[:3])
-            inertial.set("ipos", ipos)
+            inertial.set("pos", ipos)  # MJCF <inertial> uses "pos"; "ipos" is not a valid attribute
             quat = " ".join(str(float(x)) for x in arr[3:7])
             inertial.set("quat", quat)
             diagin = " ".join(str(float(x)) for x in arr[-3:])
@@ -1056,6 +1063,8 @@ def detect_gripper_limits(
             last_pos = current_pos
 
         time.sleep(0.3)
+
+    motor_chain.set_commands(torques=zero_torques, pos=initial_positions, kp=hold_kp, kd=hold_kd)
 
     # Calculate detected limits
     min_pos = min(positions)

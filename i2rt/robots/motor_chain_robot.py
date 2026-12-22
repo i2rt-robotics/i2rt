@@ -112,6 +112,9 @@ class MotorChainRobot(Robot):
     # rebinds this from its ``transmissions`` argument. Declared on the class so the conversion is a
     # no-op by default and never an AttributeError; never mutated.
     _transmissions: Dict[int, FourBarLinkage] = {}
+    # What killed the control loop, once it has died; the public methods raise from it. On the class for the
+    # same reason as above: None until the loop dies, never an AttributeError.
+    _server_error: Optional[BaseException] = None
 
     def __init__(
         self,
@@ -181,6 +184,9 @@ class MotorChainRobot(Robot):
             if isinstance(kd, float)
             else np.array(kd)
         )
+        # The release frame's damping, fixed now: callers zero the live _kd (zero_torque_mode, minimum_gello's
+        # leader), and a release sent with it would drop the arm undamped.
+        self._release_kd = self._kd.copy()
         self._grav_comp_kd = (
             np.array(grav_comp_kd, dtype=float) if grav_comp_kd is not None else np.zeros(len(motor_chain))
         )
@@ -338,9 +344,10 @@ class MotorChainRobot(Robot):
 
         # Check arm joints (exclude gripper if present)
         if self._gripper_index is not None:
-            # Only check arm joints, not the gripper
+            # Only check arm joints, not the gripper. The limits are sliced too: read from the model they
+            # cover the gripper's finger joints as well, and a gripper-only robot has no arm joint at all.
             arm_pos = current_pos[: self._gripper_index]
-            arm_limits = self._joint_limits
+            arm_limits = self._joint_limits[: self._gripper_index]
         else:
             # Check all joints
             arm_pos = current_pos
@@ -393,33 +400,54 @@ class MotorChainRobot(Robot):
 
     def start_server(self) -> None:
         """Start the server."""
-        last_time = time.time()
-        iteration_count = 0
-        self.update()
-
-        logger.info("initializing, ....")
-
-        while not self._stop_event.is_set():  # Check the stop event
-            current_time = time.time()
-            elapsed_time = current_time - last_time
-
+        try:
+            last_time = time.time()
+            iteration_count = 0
             self.update()
-            if not self.motor_chain.running:
-                raise RuntimeError(f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server")
-            time.sleep(0.001)
 
-            iteration_count += 1
-            if elapsed_time >= 10.0:
-                control_frequency = iteration_count / elapsed_time
-                # Overwrite the current line with the new frequency information
-                logger.info(f"{self}: Grav Comp Control Frequency: {control_frequency:.2f} Hz")
-                if control_frequency < 100:
-                    logger.warning(
-                        f"{self}: Gravity compensation control loop is slow, current frequency: {control_frequency:.2f} Hz"
+            logger.info("initializing, ....")
+
+            while not self._stop_event.is_set():  # Check the stop event
+                current_time = time.time()
+                elapsed_time = current_time - last_time
+
+                self.update()
+                if not self.motor_chain.running:
+                    raise RuntimeError(
+                        f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server"
                     )
-                # Reset the counter and timer
-                last_time = current_time
-                iteration_count = 0
+                time.sleep(0.001)
+
+                iteration_count += 1
+                if elapsed_time >= 10.0:
+                    control_frequency = iteration_count / elapsed_time
+                    # Overwrite the current line with the new frequency information
+                    logger.info(f"{self}: Grav Comp Control Frequency: {control_frequency:.2f} Hz")
+                    if control_frequency < 100:
+                        logger.warning(
+                            f"{self}: Gravity compensation control loop is slow, current frequency: {control_frequency:.2f} Hz"
+                        )
+                    # Reset the counter and timer
+                    last_time = current_time
+                    iteration_count = 0
+        except Exception as e:
+            self._server_error = e
+            # The chain's CAN thread would otherwise replay this loop's last command forever -- gravity
+            # torque for a pose the arm has left, or a hold nobody updates -- and keep the motors' own
+            # comm timeout from firing. A DM motor keeps executing the last frame it received (until
+            # that timeout, if one is set), so make that frame a release -- no torque, no stiffness,
+            # damping only -- and stop the chain.
+            release_and_stop = getattr(self.motor_chain, "release_and_stop", None)
+            if release_and_stop is not None:
+                # Stops the thread, then writes the frame itself: on a joint-limit trip or a motor error
+                # the chain has already stopped, and a frame handed to it would never be sent.
+                release_and_stop(self._release_kd)
+            else:
+                # A chain with no direct path (sim, EtherCAT): hand the frame over while it still runs.
+                self.motor_chain.set_commands(np.zeros_like(self._release_kd), kd=self._release_kd)
+                time.sleep(0.05)
+                self.motor_chain.running = False
+            raise
 
     def update(self) -> None:
         """Update the robot.
@@ -691,8 +719,18 @@ class MotorChainRobot(Robot):
         Returns:
             T: The current state of the leader robot.
         """
+        self._raise_if_dead()
         with self._state_lock:
             return self._joint_state.pos
+
+    def _raise_if_dead(self) -> None:
+        """Once the control loop has died, refuse commands and stale state instead of freezing silently.
+
+        Otherwise commands are accepted and dropped, and observations keep returning the last pose the dead
+        loop wrote, which a policy or a recorder cannot tell from a robot that is standing still.
+        """
+        if self._server_error is not None:
+            raise RuntimeError(f"{self}: control loop died; create a new robot") from self._server_error
 
     def _clip_robot_joint_pos_command(self, pos: np.ndarray) -> np.ndarray:
         """Clip the robot joint pos command to the joint limits. Do not clip the gripper pos.
@@ -706,12 +744,31 @@ class MotorChainRobot(Robot):
             if self._gripper_index is not None:
                 pos[: self._gripper_index] = np.clip(
                     pos[: self._gripper_index],
-                    self._joint_limits[:, 0],
-                    self._joint_limits[:, 1],
+                    self._joint_limits[: self._gripper_index, 0],
+                    self._joint_limits[: self._gripper_index, 1],
                 )
             else:
                 pos = np.clip(pos, self._joint_limits[:, 0], self._joint_limits[:, 1])
         return pos
+
+    def _check_command(self, name: str, value: np.ndarray) -> np.ndarray:
+        """Refuse a malformed command here, in the caller's thread, and keep the previous one.
+
+        Accepted, it reaches the CAN frames: one NaN kills the chain's thread in ``float_to_uint``, and an
+        array of the wrong length kills the control loop. Either takes a restart to recover from.
+
+        Returns an owned float copy, which is what gets stored: the caller's array stays theirs, so a later
+        in-place write to it cannot reach the frames unchecked, and the gripper clip never edits it.
+        """
+        n = len(self.motor_chain)
+        try:
+            # Converted before checking, so text or a ragged list is a ValueError too; a None becomes NaN.
+            arr = np.array(value, dtype=float)
+        except (TypeError, ValueError):
+            arr = None
+        if arr is None or arr.shape != (n,) or not np.all(np.isfinite(arr)):
+            raise ValueError(f"{self}: {name} must be {n} finite values, got {value!r}")
+        return arr
 
     def command_joint_pos(self, joint_pos: np.ndarray) -> None:
         """Command the leader robot to a given state.
@@ -719,7 +776,8 @@ class MotorChainRobot(Robot):
         Args:
             joint_pos (np.ndarray): The state to command the leader robot to.
         """
-        pos = self._clip_robot_joint_pos_command(joint_pos)
+        self._raise_if_dead()
+        pos = self._clip_robot_joint_pos_command(self._check_command("joint_pos", joint_pos))
         with self._command_lock:
             self._commands = JointCommands.init_all_zero(len(self.motor_chain))
             self._commands.pos = self._joint_to_motor_pos(self.remapper.to_robot_joint_pos_space(pos))
@@ -732,11 +790,17 @@ class MotorChainRobot(Robot):
         Args:
             joint_state (Dict[str, np.ndarray]): The state to command the leader robot to.
         """
-        pos = self._clip_robot_joint_pos_command(joint_state["pos"])
-        vel = joint_state["vel"]
+        self._raise_if_dead()
+        checked = {
+            name: self._check_command(name, joint_state[name])
+            for name in ("pos", "vel", "kp", "kd")
+            if name in joint_state
+        }
+        pos = self._clip_robot_joint_pos_command(checked["pos"])
+        vel = checked["vel"]
         self._commands = JointCommands.init_all_zero(len(self.motor_chain))
-        kp = joint_state.get("kp", self._kp)
-        kd = joint_state.get("kd", self._kd)
+        kp = checked.get("kp", self._kp)
+        kd = checked.get("kd", self._kd)
         with self._command_lock:
             self._commands.pos = self._joint_to_motor_pos(self.remapper.to_robot_joint_pos_space(pos))
             self._commands.vel = self._joint_to_motor_vel(self.remapper.to_robot_joint_vel_space(vel))
@@ -775,6 +839,7 @@ class MotorChainRobot(Robot):
         Returns:
             Dict[str, np.ndarray]: A dictionary of observations.
         """
+        self._raise_if_dead()
         # Outside _state_lock: it takes the chain's encoder lock, and nesting the two would let a
         # slow encoder read stall update(), which needs _state_lock every control cycle.
         handle_pos = self._handle_gripper_pos() if self._gripper_index is None else None
@@ -829,7 +894,8 @@ class MotorChainRobot(Robot):
         print("Robot closed with all torques set to zero.")
 
     def update_kp_kd(self, kp: np.ndarray, kd: np.ndarray) -> None:
-        assert kp.shape == self._kp.shape == kd.shape
+        # Every later command_joint_pos sends these. Both are checked before either is kept.
+        kp, kd = self._check_command("kp", kp), self._check_command("kd", kd)
         self._kp = kp
         self._kd = kd
 

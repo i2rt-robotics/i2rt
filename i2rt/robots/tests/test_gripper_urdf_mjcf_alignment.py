@@ -183,7 +183,7 @@ def test_inertials_match(gripper: GripperType) -> None:
 
 @pytest.mark.parametrize("gripper", GENERATED, ids=lambda g: g.value)
 def test_meshes_match(gripper: GripperType) -> None:
-    """Each URDF visual is an MJCF mesh geom with the same file and world pose; collisions are the colliding ones."""
+    """Each URDF visual is a non-colliding MJCF mesh geom with the same file and world pose; collisions are the colliding ones."""
     xml_path, urdf_path = _paths(gripper)
     robot, poses, _, data = _load(gripper, 0.5)
 
@@ -215,9 +215,8 @@ def test_meshes_match(gripper: GripperType) -> None:
             local[:3, :3] = rot.reshape(3, 3)
             local[:3, 3] = _vec(geom.get("pos", "0 0 0"))
             entry = (mesh_files[geom.get("mesh")], body_pose @ local)
-            mjcf_visuals.append(entry)
-            if geom.get("contype", "1") != "0" or geom.get("conaffinity", "1") != "0":
-                mjcf_collisions.append(entry)
+            collides = geom.get("contype", "1") != "0" or geom.get("conaffinity", "1") != "0"
+            (mjcf_collisions if collides else mjcf_visuals).append(entry)
 
     for urdf_side, mjcf_side in ((urdf_visuals, mjcf_visuals), (urdf_collisions, mjcf_collisions)):
         assert sorted(f for f, _ in urdf_side) == sorted(f for f, _ in mjcf_side)

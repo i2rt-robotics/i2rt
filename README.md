@@ -273,11 +273,11 @@ with Yumi(can_channel="can0", tracker_serial="LHR-XXXXXXXX", camera_serial="MF15
 The factory default is a **400 ms timeout** — motors enter damping mode if no command is received within 400 ms.
 
 ```bash
-# Disable timeout (advanced users only — run twice)
-python i2rt/motor_config_tool/set_timeout.py --channel can0
-python i2rt/motor_config_tool/set_timeout.py --channel can0
+# Disable timeout (advanced users only — run twice; each run asks y/N before writing)
+python i2rt/motor_config_tool/set_timeout.py --channel can0 --no-timeout
+python i2rt/motor_config_tool/set_timeout.py --channel can0 --no-timeout
 
-# Re-enable timeout
+# Re-enable timeout (also what a run with no flag does)
 python i2rt/motor_config_tool/set_timeout.py --channel can0 --timeout
 ```
 

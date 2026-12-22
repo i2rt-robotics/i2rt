@@ -181,8 +181,8 @@ class MeshView:
         self.data = mujoco.MjData(self.model)
         self.handles = {}
         for g in range(self.model.ngeom):
-            if self.model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
-                continue
+            if self.model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or self.model.geom_group[g] == 3:
+                continue  # group 3: collision hulls, not drawn
             mesh = self.model.geom_dataid[g]
             v, f = self.model.mesh_vertadr[mesh], self.model.mesh_faceadr[mesh]
             self.handles[g] = server.scene.add_mesh_simple(
@@ -505,6 +505,11 @@ def main(args: Args) -> None:
             if caster_fault_reported(backend):
                 status.content = "**STOPPED — caster steering fault.** See the terminal; the base will not move."
                 break
+            running = getattr(backend, "running", None)  # a method on a local Vehicle only
+            if callable(running) and not running():
+                status.content = "**STOPPED — base control loop died.** See the terminal; the base will not move."
+                print("\n[flow_base] the base control loop died; stopping.", file=sys.stderr)
+                break
             cmd = np.array([vx.value, vy.value, wz.value] + ([vz.value] if vz is not None else []), dtype=float)
             enabled = bool(enable.value)
             if enabled:
@@ -544,7 +549,10 @@ def main(args: Args) -> None:
     except KeyboardInterrupt:
         pass
     finally:
-        backend.set_target_velocity(np.zeros(ndof), frame="local")
+        try:
+            backend.set_target_velocity(np.zeros(ndof), frame="local")
+        except RuntimeError as e:  # a crashed local base refuses commands; it still has to be closed
+            print(f"[flow_base] final stop command refused: {e}", file=sys.stderr)
         backend.close()
         for robot in robots:
             robot.close()
