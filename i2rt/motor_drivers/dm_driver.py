@@ -370,6 +370,11 @@ class MotorChain(Protocol):
 
 
 class DMChainCanInterface(MotorChain):
+    # Feedback rounds completed so far, and the round the last read_states() returned. A consumer that
+    # waits for a round newer than the one it read runs once per round and never reads a frame twice.
+    state_seq: int = 0
+    read_seq: int = 0
+
     def __init__(
         self,
         motor_list: List[Tuple[int, str]],
@@ -461,6 +466,7 @@ class DMChainCanInterface(MotorChain):
         self.state = None
         self._feedback_time: Optional[np.ndarray] = None
         self.state_lock = threading.Lock()
+        self._new_state = threading.Condition(self.state_lock)
         self._report_interval = report_interval
         self._rate_recorder = RateRecorder(name=self, report_interval=report_interval)
 
@@ -627,6 +633,8 @@ class DMChainCanInterface(MotorChain):
                     with self.state_lock:
                         self.state = motor_feedback
                         self._update_absolute_positions(motor_feedback)
+                        self.state_seq += 1
+                        self._new_state.notify_all()
                     if self.same_bus_device_driver is not None:
                         time.sleep(0.001)
                         with self.same_bus_device_lock:
@@ -638,6 +646,11 @@ class DMChainCanInterface(MotorChain):
                     logger.error("DM Error in control loop: %s", e)
                     self.running = False
                     raise e
+
+    def wait_for_new_state(self, timeout: float) -> bool:
+        """Block until a feedback round newer than the last one read has landed. False on timeout."""
+        with self._new_state:
+            return self._new_state.wait_for(lambda: self.state_seq != self.read_seq, timeout)
 
     def _try_recover_motors(self, motor_feedback: Optional[List[MotorInfo]] = None, max_retries: int = 3) -> bool:
         """Attempt to recover motors that report errors.
@@ -725,6 +738,7 @@ class DMChainCanInterface(MotorChain):
         # the age is enormous rather than falsely fresh -- the safe direction.
         stamps = self._feedback_time if self._feedback_time is not None else np.zeros(len(self.motor_list))
         with self.state_lock:
+            self.read_seq = self.state_seq
             for idx in range(len(self.motor_list)):
                 state = self.state[idx]
                 motor_infos.append(

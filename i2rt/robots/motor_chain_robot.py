@@ -416,7 +416,13 @@ class MotorChainRobot(Robot):
                     raise RuntimeError(
                         f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server"
                     )
-                time.sleep(0.001)
+                # One update per feedback round. A fixed 1 ms sleep let this loop read the same frame twice
+                # whenever the CAN loop ran late; on timeout the running check above ends a dead chain.
+                wait_for_new_state = getattr(self.motor_chain, "wait_for_new_state", None)
+                if wait_for_new_state is None:
+                    time.sleep(0.001)
+                else:
+                    wait_for_new_state(0.02)
 
                 iteration_count += 1
                 if elapsed_time >= 10.0:
