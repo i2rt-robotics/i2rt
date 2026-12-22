@@ -14,7 +14,13 @@ URDF to the arm-only MJCF convention used by ``yam.xml``:
 Arm-only contract: exactly six joints ``joint1..joint6``; the terminal body is ``gripper`` -- the
 end-effector mount frame, named after the URDF's ``joint6`` child link and not a physical link.
 The URDF gripper/tip bodies and their meshes are excluded. Only ``base.stl`` and
-``link1.stl``..``link5.stl`` are declared.
+``link1.stl``..``link5.stl`` are declared, plus each of those links' collision hulls.
+
+Collision: each link's URDF ``<collision>`` meshes (convex hulls from
+``i2rt/robot_models/scripts/make_collision_hulls.py``) become geoms with ``contype="1" conaffinity="1"
+group="3"``; the visual geoms of a link that has them get ``contype="0" conaffinity="0" group="1"`` and never
+collide (a link without hulls keeps colliding through its visual mesh, as before). The
+``<contact>`` section is the URDF's sibling ``.srdf``, restricted to the bodies the arm MJCF has.
 
 After regenerating an arm MJCF, re-sync the per-arm gripper mount with
 ``.agents/skills/align-urdf-mjcf/scripts/sync_gripper_mounts.py <arm>.xml --version N``: composition overwrites
@@ -24,7 +30,8 @@ stale copy misplaces the gripper.
 Mapping (align-urdf-mjcf "Map URDF Semantics to MJCF"):
   - joint origin  -> child body ``pos`` + ``quat``
   - joint axis    -> joint ``axis`` (kept in the joint/body frame)
-  - visual origin -> geom ``pos`` + ``quat``
+  - visual origin -> geom ``pos`` + ``quat``; collision origin -> a collision geom's, one per hull
+  - ``<urdf>.srdf`` ``disable_collisions`` -> ``<contact><exclude>``
   - inertial xyz  -> inertial ``pos``; mass -> ``mass``
   - inertia + inertial rpy -> principal-axis ``quat`` + ``diaginertia`` via
         I_body = R_rpy @ I_urdf @ R_rpy.T ; eig-decompose; force det(+1); to wxyz quat
@@ -36,6 +43,7 @@ machine precision (max pose err ~1e-16, diaginertia ~1e-18). URDF RPY convention
 Usage:
     python .claude/skills/align-urdf-mjcf/scripts/urdf_to_arm_mjcf.py <arm.urdf> <out.xml> [--model NAME] [--dof N]
 """
+
 from __future__ import annotations
 
 import os
@@ -87,11 +95,13 @@ def _rpy_str_to_quat_str(rpy_s: str) -> str:
 def _principal(inertia_attrib: dict[str, str], rpy_s: str) -> tuple[np.ndarray, np.ndarray, float]:
     """URDF inertia tensor + inertial rpy -> (wxyz quat, diaginertia, reconstruction residual)."""
     a = inertia_attrib
-    I_urdf = np.array([
-        [float(a["ixx"]), float(a["ixy"]), float(a["ixz"])],
-        [float(a["ixy"]), float(a["iyy"]), float(a["iyz"])],
-        [float(a["ixz"]), float(a["iyz"]), float(a["izz"])],
-    ])
+    I_urdf = np.array(
+        [
+            [float(a["ixx"]), float(a["ixy"]), float(a["ixz"])],
+            [float(a["ixy"]), float(a["iyy"]), float(a["iyz"])],
+            [float(a["ixz"]), float(a["iyz"]), float(a["izz"])],
+        ]
+    )
     Rin = _rpy_to_matrix(rpy_s)
     I_body = Rin @ I_urdf @ Rin.T
     evals, evecs = np.linalg.eigh(I_body)
@@ -115,6 +125,14 @@ def _parse_urdf(path: str) -> tuple[dict, dict]:
             if tag == "inertial":
                 d[tag]["mass"] = e.find("mass").get("value")
                 d[tag]["I"] = e.find("inertia").attrib
+        d["collision"] = [
+            {
+                "xyz": c.find("origin").get("xyz"),
+                "rpy": c.find("origin").get("rpy", "0 0 0"),
+                "file": c.find("geometry/mesh").get("filename"),
+            }
+            for c in lk.findall("collision")
+        ]
         links[lk.get("name")] = d
     for j in root.findall("joint"):
         o = j.find("origin")
@@ -130,6 +148,20 @@ def _parse_urdf(path: str) -> tuple[dict, dict]:
             "upper": lim.get("upper") if lim is not None else "0",
         }
     return links, joints
+
+
+VISUAL = ' contype="0" conaffinity="0" group="1"'
+
+
+def _mesh_name(collision: dict) -> str:
+    return os.path.splitext(os.path.basename(collision["file"]))[0]
+
+
+def _collision_geom(collision: dict) -> str:
+    return (
+        f'<geom pos="{collision["xyz"]}" quat="{_rpy_str_to_quat_str(collision["rpy"])}" type="mesh" '
+        f'mesh="{_mesh_name(collision)}" contype="1" conaffinity="1" group="3"/>'
+    )
 
 
 def _joint_index(name: str) -> int:
@@ -159,16 +191,27 @@ def _arm_chain(joints: dict, dof: int) -> list[tuple[str, dict]]:
 def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[tuple[str, float]]]:
     links, joints = _parse_urdf(urdf_path)
     chain = _arm_chain(joints, dof)
+    body_of = {
+        "base": "base",
+        **{jd["child"]: f"link{i}" if i < dof else "gripper" for i, (_, jd) in enumerate(chain, 1)},
+    }
+    collisions = {body: links[link]["collision"] for link, body in body_of.items() if body != "gripper"}
 
     def ind(n: int) -> str:
         return "  " * n
 
-    out = [f'<mujoco model="{model_name}">',
-           f'{ind(1)}<compiler angle="radian" meshdir="assets"/>', "",
-           f"{ind(1)}<asset>"]
+    out = [
+        f'<mujoco model="{model_name}">',
+        f'{ind(1)}<compiler angle="radian" meshdir="assets"/>',
+        "",
+        f"{ind(1)}<asset>",
+    ]
     for m in ["base"] + [f"link{i}" for i in range(1, dof)]:
         pad = " " if m == "base" else ""
         out.append(f'{ind(2)}<mesh name="{m}" {pad}file="{m}.stl"/>')
+    for hulls in collisions.values():
+        for c in hulls:
+            out.append(f'{ind(2)}<mesh name="{_mesh_name(c)}" file="{os.path.relpath(c["file"], "assets")}"/>')
     out += [f"{ind(1)}</asset>", "", f"{ind(1)}<worldbody>"]
 
     residuals = []
@@ -177,8 +220,13 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
     residuals.append(("base", resid))
     depth = 2
     out.append(f'{ind(depth)}<body name="base" pos="0 0 0" quat="1 0 0 0">')
-    out.append(f'{ind(depth + 1)}<inertial pos="{bi["xyz"]}" quat="{_gq(q)}" mass="{bi["mass"]}" diaginertia="{_gq(diag)}"/>')
-    out.append(f'{ind(depth + 1)}<geom pos="{bv["xyz"]}" quat="{_rpy_str_to_quat_str(bv["rpy"])}" type="mesh" rgba="{PALETTE["base"]}" mesh="base"/>')
+    out.append(
+        f'{ind(depth + 1)}<inertial pos="{bi["xyz"]}" quat="{_gq(q)}" mass="{bi["mass"]}" diaginertia="{_gq(diag)}"/>'
+    )
+    out.append(
+        f'{ind(depth + 1)}<geom pos="{bv["xyz"]}" quat="{_rpy_str_to_quat_str(bv["rpy"])}" type="mesh" rgba="{PALETTE["base"]}" mesh="base"{VISUAL if collisions["base"] else ""}/>'
+    )
+    out += [f"{ind(depth + 1)}{_collision_geom(c)}" for c in collisions["base"]]
 
     for i, (_, jd) in enumerate(chain, start=1):
         depth += 1
@@ -190,16 +238,36 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
             li, lv = links[jd["child"]]["inertial"], links[jd["child"]]["visual"]
             q, diag, resid = _principal(li["I"], li["rpy"])
             residuals.append((name, resid))
-            out.append(f'{ind(depth + 1)}<inertial pos="{li["xyz"]}" quat="{_gq(q)}" mass="{li["mass"]}" diaginertia="{_gq(diag)}"/>')
-            out.append(f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>')
-            out.append(f'{ind(depth + 1)}<geom pos="{lv["xyz"]}" quat="{_rpy_str_to_quat_str(lv["rpy"])}" type="mesh" rgba="{PALETTE.get(name, DEFAULT_RGBA)}" mesh="{name}"/>')
+            out.append(
+                f'{ind(depth + 1)}<inertial pos="{li["xyz"]}" quat="{_gq(q)}" mass="{li["mass"]}" diaginertia="{_gq(diag)}"/>'
+            )
+            out.append(
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+            )
+            out.append(
+                f'{ind(depth + 1)}<geom pos="{lv["xyz"]}" quat="{_rpy_str_to_quat_str(lv["rpy"])}" type="mesh" rgba="{PALETTE.get(name, DEFAULT_RGBA)}" mesh="{name}"{VISUAL if collisions[name] else ""}/>'
+            )
+            out += [f"{ind(depth + 1)}{_collision_geom(c)}" for c in collisions[name]]
         else:  # terminal mount: placeholder inertia, no geom
             out.append(f'{ind(depth + 1)}<inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>')
-            out.append(f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>')
+            out.append(
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+            )
 
     for d in range(depth, 1, -1):
         out.append(f"{ind(d)}</body>")
-    out += [f"{ind(1)}</worldbody>", "</mujoco>"]
+    out.append(f"{ind(1)}</worldbody>")
+    srdf_path = os.path.splitext(urdf_path)[0] + ".srdf"
+    if os.path.isfile(srdf_path):
+        pairs = [(p.get("link1"), p.get("link2")) for p in ET.parse(srdf_path).getroot().iter("disable_collisions")]
+        out += ["", f"{ind(1)}<contact>"]
+        out += [
+            f'{ind(2)}<exclude body1="{body_of[a]}" body2="{body_of[b]}"/>'
+            for a, b in pairs
+            if a in body_of and b in body_of
+        ]
+        out.append(f"{ind(1)}</contact>")
+    out.append("</mujoco>")
     return "\n".join(out) + "\n", residuals
 
 

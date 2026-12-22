@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- Self-collision exclusions for linear_4310, written by i2rt/robot_models/scripts/mjcf_to_urdf.py from linear_4310.xml. The MJCF's <contact> excludes are the same
+     pairs. Adjacent: parent and child. Default: built into each other at the initial pose. -->
+<robot name="linear_4310">
+  <disable_collisions link1="gripper" link2="tip_left" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="tip_right" reason="Adjacent"/>
+  <disable_collisions link1="tip_left" link2="tip_right" reason="Default"/>
+</robot>
