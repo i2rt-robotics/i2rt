@@ -181,8 +181,8 @@ class MeshView:
         self.data = mujoco.MjData(self.model)
         self.handles = {}
         for g in range(self.model.ngeom):
-            if self.model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
-                continue
+            if self.model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or self.model.geom_group[g] == 3:
+                continue  # group 3: collision hulls, not drawn
             mesh = self.model.geom_dataid[g]
             v, f = self.model.mesh_vertadr[mesh], self.model.mesh_faceadr[mesh]
             self.handles[g] = server.scene.add_mesh_simple(

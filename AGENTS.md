@@ -339,6 +339,22 @@ the arm's `gripper` mount link. Edit the MJCF and re-run the script;
 [test_gripper_urdf_mjcf_alignment.py](i2rt/robots/tests/test_gripper_urdf_mjcf_alignment.py) fails on a stale or
 misaligned URDF. `flexible_4310.urdf` is an ONShape export in its own frames and is not generated.
 
+**Collision models** (sim-ready model requirements) exist for `yam` v1, the three 4310 grippers (and `linear_3507`,
+which shares `linear_4310`'s meshes) and the three stations. Collision is never the visual mesh: each visual mesh
+listed in `MESHES` of [make_collision_hulls.py](i2rt/robot_models/scripts/make_collision_hulls.py) has convex
+hulls of at most 64 vertices in `assets/collision/<stem>_<k>.stl`, made by CoACD with the settings committed there
+(`uv run --with coacd==1.0.14 ... hulls`; coacd is not a dependency). Its `urdf` subcommand writes a URDF's
+`<collision>` elements from those hulls and the `.srdf` beside it; `urdf_to_arm_mjcf.py` and `mjcf_to_urdf.py` carry
+both through. In every MJCF the visual geoms are `contype="0" conaffinity="0" group="1"`, the hulls
+`contype="1" conaffinity="1" group="3"`, and `<contact>` holds exactly the `.srdf` pairs: `Adjacent`, or `Default`
+for parts built into each other at the initial pose (every joint 0). The closed fingertips are such a pair on
+`linear_4310`/`crank_4310`/`flexible_4310`, because the tips flex, so a lone gripper excludes its only non-adjacent
+pair. [test_collision_models.py](i2rt/robots/tests/test_collision_models.py) holds the hulls, deviation, exclusions
+and agreement. The other arms are not covered yet: add their meshes to `MESHES` and follow the same steps. Until
+then `combine_arm_and_gripper_xml` leaves the gripper body's hulls non-colliding on an arm without hulls, whose links
+still collide as the convex hull of their whole visual mesh and would block valid wrist poses
+(`test_wrist_sweep_is_collision_free`). The viser views draw no group-3 geom.
+
 ## URDF ↔ MJCF alignment pipeline (this branch's focus)
 
 The branch `fix/urdf-mjcf-alignment` is about aligning MJCF models with their URDF sources. Two Codex

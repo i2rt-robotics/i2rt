@@ -520,7 +520,7 @@ def test_gripper_fingers_sit_at_their_urdf_depth(
         }
         body = flange_from_root @ _origin(root.find(f"body[@name='{body_name}']"), rpy=False)
         for geom in root.find(f"body[@name='{body_name}']").findall("geom"):
-            if geom.get("mesh") is None:
+            if geom.get("mesh") is None or geom.get("group") == "3":  # collision hulls: test_collision_models
                 continue
             in_mjcf = body @ _origin(geom, rpy=False)
             expected = in_urdf[mesh_files[geom.get("mesh")]]
