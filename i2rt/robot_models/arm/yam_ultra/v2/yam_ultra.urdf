@@ -202,5 +202,6 @@
         <parent link="gripper" />
         <child link="tip_right" />
         <limit effort="1" velocity="1" lower="-0.04695" upper="8.78204e-18" />
+        <mimic joint="joint7" multiplier="1" offset="0" />
     </joint>
 </robot>

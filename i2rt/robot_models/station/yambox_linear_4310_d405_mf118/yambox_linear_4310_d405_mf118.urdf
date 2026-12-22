@@ -1267,6 +1267,7 @@
         <parent link="left_gripper" />
         <child link="left_tip_right" />
         <limit effort="1" velocity="1" lower="0" upper="0.04695" />
+        <mimic joint="left_joint7" multiplier="1" offset="0" />
     </joint>
 
 
@@ -2485,6 +2486,7 @@
         <parent link="right_gripper" />
         <child link="right_tip_right" />
         <limit effort="1" velocity="1" lower="0" upper="0.04695" />
+        <mimic joint="right_joint7" multiplier="1" offset="0" />
     </joint>
 
 
