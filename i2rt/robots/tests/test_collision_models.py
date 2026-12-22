@@ -48,7 +48,7 @@ FINGERED = [
     "station/yam_station_linear_4310_d405/yam_station_linear_4310_d405",
 ]
 HULLS = sorted(glob.glob(f"{ROBOT_MODELS}/**/collision/*.stl", recursive=True))
-MAX_STRUCTURE_P99 = 0.005  # m, visual -> collision
+MAX_STRUCTURE_P99 = 0.005  # m, visual -> collision and back
 MAX_PAD_P95 = 0.002  # m, visual -> collision over a fingertip's contact face
 PAD_GAP = 0.001  # m: a closed fingertip's visual surface this close to the other's is its contact face
 MAX_EXCLUDED = 0.9  # of the non-adjacent pairs
@@ -79,8 +79,9 @@ def test_hull_is_convex_and_capped(path: str) -> None:
 @pytest.mark.parametrize("mesh", MESHES)
 def test_hulls_follow_the_visual_mesh(mesh: str) -> None:
     visual = trimesh.load(os.path.join(ROBOT_MODELS, mesh), force="mesh")
-    forward, _ = deviation(visual, [trimesh.load(p, force="mesh") for p in hull_paths(mesh)])
+    forward, reverse = deviation(visual, [trimesh.load(p, force="mesh") for p in hull_paths(mesh)])
     assert np.percentile(forward, 99) <= MAX_STRUCTURE_P99
+    assert np.percentile(reverse, 99) <= MAX_STRUCTURE_P99  # a hull bridging a recess adds a surface that isn't there
 
 
 @pytest.mark.parametrize("stem", FINGERED)
