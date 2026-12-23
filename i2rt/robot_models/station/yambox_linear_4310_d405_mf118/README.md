@@ -138,4 +138,5 @@ Source and limits:
   own friction. The follower finger moves through the coupling, so the leader carries all of the dynamics.
 - `linear_4310`'s transmission is linear: n = motor_stroke / (gripper_stroke / 2), from the limiter block of
   `i2rt/robots/config/linear_4310.yml`.
-- At runtime `get_yam_robot`'s `limit_gripper_force` caps grip force at 50 N.
+- At runtime `get_yam_robot`'s `limit_gripper_force` caps the grip at 50 N per finger, which is 100 N of leader effort
+  in the table above.

@@ -146,6 +146,7 @@ def _parse_urdf(path: str) -> tuple[dict, dict]:
             "axis": ax.get("xyz") if ax is not None else "0 0 1",
             "lower": lim.get("lower") if lim is not None else "0",
             "upper": lim.get("upper") if lim is not None else "0",
+            "effort": lim.get("effort") if lim is not None else "0",
         }
     return links, joints
 
@@ -242,7 +243,7 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
                 f'{ind(depth + 1)}<inertial pos="{li["xyz"]}" quat="{_gq(q)}" mass="{li["mass"]}" diaginertia="{_gq(diag)}"/>'
             )
             out.append(
-                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-{jd["effort"]} {jd["effort"]}"/>'
             )
             out.append(
                 f'{ind(depth + 1)}<geom pos="{lv["xyz"]}" quat="{_rpy_str_to_quat_str(lv["rpy"])}" type="mesh" rgba="{PALETTE.get(name, DEFAULT_RGBA)}" mesh="{name}"{VISUAL if collisions[name] else ""}/>'
@@ -251,7 +252,7 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
         else:  # terminal mount: placeholder inertia, no geom
             out.append(f'{ind(depth + 1)}<inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>')
             out.append(
-                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-{jd["effort"]} {jd["effort"]}"/>'
             )
 
     for d in range(depth, 1, -1):

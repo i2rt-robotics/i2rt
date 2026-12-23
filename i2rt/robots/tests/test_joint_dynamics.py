@@ -11,7 +11,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from i2rt.robot_models.motor_params import JointDynamics, arm_joint, gripper_finger, transmission_ratio
+from i2rt.robot_models.motor_params import JointDynamics, arm_joint, gripper_finger, load_params, transmission_ratio
+from i2rt.robots.utils import ArmType, GripperType, _load_gripper_config
 
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "robot_models")
 FINGERS = ("joint7", "joint8")
@@ -68,6 +69,32 @@ def test_urdf_limits_and_dynamics_match_the_params(model: str) -> None:
         got = [float(el.get(field)) for el, field in ((limit, "effort"), (limit, "velocity"))]
         got += [float(dynamics.get(field)) for field in ("damping", "friction")]
         assert got == pytest.approx(dataclasses.astuple(want)[:4], rel=1e-8), name
+
+
+@pytest.mark.parametrize("model", ["arm/yam/v1/yam.urdf", "gripper/flexible_4310/flexible_4310.urdf"])
+def test_mjcf_torque_range_is_the_urdf_effort(model: str) -> None:
+    """The MJCFs that limit a joint's torque (``actuatorfrcrange``) limit it to the URDF's effort."""
+    path = os.path.join(MODELS_DIR, model)
+    efforts = [float(j.find("limit").get("effort")) for j in ET.parse(path).iter("joint") if j.get("type") != "fixed"]
+    ranges = [
+        j.get("actuatorfrcrange") for j in ET.parse(path.replace(".urdf", ".xml")).iter("joint") if j.get("range")
+    ]
+    assert ranges
+    # an arm MJCF leaves the fingers, last in its URDF, to the gripper's
+    for limits, effort in zip(ranges, efforts, strict=False):
+        assert [float(v) for v in limits.split()] == pytest.approx([-effort, effort])
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_readme_gives_the_grip_cap_as_leader_effort(model: str) -> None:
+    """``limit_gripper_force`` means the force of each finger on a linear gripper and the leader effort on a crank."""
+    gripper = MODELS[model][0]
+    *_, torque_map = GripperType(gripper).get_gripper_limiter_params(ArmType.YAM)
+    crank_angle = load_params()["grippers"][gripper].get("crank_angle", 0.0)  # the linear map ignores the angle
+    offset = _load_gripper_config(gripper, ArmType.YAM).limiter_params.get("motor_reading_offset", 0.0)
+    torque = torque_map(current_angle=offset - crank_angle, gripper_force=50.0)  # get_yam_robot's cap
+    with open(os.path.join(MODELS_DIR, os.path.dirname(model), "README.md")) as f:
+        assert f"which is {torque * transmission_ratio(gripper):.0f} N of leader effort" in f.read()
 
 
 @pytest.mark.parametrize("model", MODELS)
