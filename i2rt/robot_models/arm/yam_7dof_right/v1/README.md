@@ -253,3 +253,39 @@ Bᵢ   = [Ad_{M⁻¹}] Sᵢ
 | `joint5` | `-1 0 0` | `0 -0.0256501 9.35058e-05` |
 | `joint6` | `0 1 0` | `-0.02565 0 0` |
 | `joint7` | `0 0 1` | `0 0 0` |
+
+## Joint limits and dynamics
+
+Effort and velocity of each `<limit>` and the `<dynamics>` in `yam_7dof_right.urdf`, from
+[`motor_params.yml`](../../../motor_params.yml) (sim-ready model requirements); `test_joint_dynamics.py` holds the URDF and this table to
+it. The joint ranges are unchanged. URDF has no armature field, so armature is listed here only.
+
+| Joint | Motor | Effort | Velocity | Damping | Friction | Armature |
+|---|---|---|---|---|---|---|
+| `joint1` | GF6248_10 | 95 N·m | 3.979 rad/s | 0.0645 N·m·s/rad | 1.073 N·m | 0.149 kg·m² |
+| `joint2` | GF6248_10 | 95 N·m | 3.979 rad/s | 0.0645 N·m·s/rad | 1.073 N·m | 0.149 kg·m² |
+| `joint3` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint4` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint5` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint6` | GF4310_10, n = 1.253 | 8.771 N·m | 14.37 rad/s | 0.004836 N·m·s/rad | 0.08232 N·m | 0.002638 kg·m² |
+| `joint7` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
+| `joint8` | GF4310_10, n = 138.3 rad/m | 968.2 N | 0.1302 m/s | 58.92 N·s/m | 9.087 N | 32.14 kg |
+| `joint9` | follows `joint8` | 968.2 N | 0.1302 m/s | 0 N·s/m | 0 N | 0 kg |
+
+Source and limits:
+
+- One unit per motor type, measured as a bare motor at the output side: the GF4340_10 and GF4310_10 on 2026-11-04, the
+  GF6248_10 on 2026-08-24.
+- Effort is the datasheet peak torque and velocity the datasheet rated speed. The driver's TMAX/VMAX registers are
+  encoding ranges, not joint limits.
+- `GF6248_10` is the driver's `DM6248` (gear ratio 48), `GF4340_10` its `DM4340` (ratio 40), `GF4310_10` its
+  `DM4310` (ratio 10).
+- `joint6`'s motor drives it through a four-bar (`transmissions:` in `i2rt/robots/config/yam_7dof_right_v1.yml`), so it
+  takes its motor's values through n = d(motor angle)/d(joint angle) at the middle of its range: effort·n, velocity/n,
+  friction·n, damping·n², armature·n². n stays within 1.15 to 1.6 up to +35° and
+  rises to about 7 at the +45° stop.
+- The fingers are `linear_4310`'s. The leader takes the gripper motor's values through n = d(motor angle)/d(finger
+  displacement), as in [its README](../../../gripper/linear_4310/README.md); the follower moves through the coupling, so
+  the leader carries all of the dynamics.
+- At runtime `get_yam_robot`'s `limit_gripper_force` caps the grip at 50 N per finger, which is 100 N of leader effort
+  in the table above.

@@ -147,10 +147,9 @@ def test_terminal_body_is_a_mount_placeholder(mj_model: mujoco.MjModel) -> None:
     kept by composition; only the inertial is replaced.
     """
     assert mj_model.body("gripper").mass[0] == pytest.approx(1e-6)
-    assert mj_model.body("gripper").geomnum[0] == 1, "the mount frame carries the wrist geometry"
-    gid = mj_model.body("gripper").geomadr[0]
-    mesh = mujoco.mj_id2name(mj_model, mujoco.mjtObj.mjOBJ_MESH, mj_model.geom_dataid[gid])
-    assert mesh == "wrist", f"expected the split wrist mesh on the mount, got {mesh!r}"
+    geoms = np.flatnonzero((mj_model.geom_bodyid == mj_model.body("gripper").id) & (mj_model.geom_group == 1))
+    meshes = [mj_model.mesh(mj_model.geom_dataid[g]).name for g in geoms]
+    assert meshes == ["wrist"], f"expected only the split wrist mesh on the mount, got {meshes}"
 
 
 def _mount_interface(arm: ArmType) -> dict[str, float]:
@@ -412,16 +411,17 @@ def test_gravity_torques_within_limits(arm: ArmType) -> None:
         assert np.max(np.abs(tau)) < MAX_GRAVITY_TORQUE, f"{np.max(np.abs(tau)):.2f} Nm at {q_arm}"
 
 
+WRIST_CORNER = np.radians([-45.0, 75.0])  # joint6 below, |joint7| above: the wrist section reaches link5
+
+
 @pytest.mark.parametrize("gripper", GRIPPERS, ids=lambda g: g.value)
 def test_no_structural_self_collision(gripper: GripperType, arm: ArmType) -> None:
-    """No non-parent-child body pair may penetrate anywhere in the joint space.
+    """No non-parent-child body pair may penetrate anywhere in the joint space, but for one real contact.
 
-    MuJoCo collides meshes by their convex hulls and only auto-excludes direct parent-child pairs,
-    so a permanently-overlapping pair would make any self-collision gate block every command. The
-    arm ships a ``link5``/``gripper`` exclude because the wrist section on the mount nests around
-    the short ``link6`` segment and their hulls overlap by up to 38 mm at every reachable pose. That is
-    the arm's own geometry, so it holds for every gripper including ``no_gripper``. This test is
-    what keeps the exclude sufficient -- and no wider than it needs to be.
+    A permanently-overlapping pair would make any self-collision gate block every command. The wrist
+    section on the mount nests around the short ``link6`` segment and reaches ``link5`` only in the
+    corner of joint6's lower stop and either stop of joint7. The meshes themselves overlap there by up
+    to 2.5 mm, so that contact is not excluded and the gate blocks the corner.
     """
     model = mujoco.MjModel.from_xml_path(combine_arm_and_gripper_xml(arm, gripper))
     data = mujoco.MjData(model)
@@ -443,7 +443,10 @@ def test_no_structural_self_collision(gripper: GripperType, arm: ArmType) -> Non
             if model.body_parentid[b1] == b2 or model.body_parentid[b2] == b1:
                 continue
             name = lambda i: mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, i)  # noqa: E731
-            offenders.add(tuple(sorted((name(b1), name(b2)))))
+            pair = tuple(sorted((name(b1), name(b2))))
+            if pair == ("gripper", "link5") and q[5] < WRIST_CORNER[0] and abs(q[6]) > WRIST_CORNER[1]:
+                continue
+            offenders.add(pair)
     assert not offenders, f"{arm.value}+{gripper.value}: bodies penetrate -> {sorted(offenders)}"
 
 

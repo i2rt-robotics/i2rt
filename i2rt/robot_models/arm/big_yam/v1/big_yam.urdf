@@ -23,7 +23,97 @@
     <collision>
       <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
       <geometry>
-        <mesh filename="assets/base.stl"/>
+        <mesh filename="assets/collision/base_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 0.06 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/base_15.stl"/>
       </geometry>
     </collision>
   </link>
@@ -47,7 +137,97 @@
     <collision>
       <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
       <geometry>
-        <mesh filename="assets/link1.stl"/>
+        <mesh filename="assets/collision/link1_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00307547 -0.06 0.0666" rpy="-1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link1_15.stl"/>
       </geometry>
     </collision>
   </link>
@@ -71,7 +251,193 @@
     <collision>
       <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
       <geometry>
-        <mesh filename="assets/link2.stl"/>
+        <mesh filename="assets/collision/link2_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_15.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_16.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_17.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_18.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_19.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_20.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_21.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_22.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_23.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_24.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_25.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_26.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_27.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_28.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_29.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_30.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.024987 0.130552 0.082425" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link2_31.stl"/>
       </geometry>
     </collision>
   </link>
@@ -95,7 +461,61 @@
     <collision>
       <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="assets/link3.stl"/>
+        <mesh filename="assets/collision/link3_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.35371 -0.198552 -0.023275" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link3_9.stl"/>
       </geometry>
     </collision>
   </link>
@@ -119,7 +539,73 @@
     <collision>
       <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
       <geometry>
-        <mesh filename="assets/link4.stl"/>
+        <mesh filename="assets/collision/link4_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028271 0.198752 0.0923837" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link4_11.stl"/>
       </geometry>
     </collision>
   </link>
@@ -143,7 +629,97 @@
     <collision>
       <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
       <geometry>
-        <mesh filename="assets/link5.stl"/>
+        <mesh filename="assets/collision/link5_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.10227 0.059995 -0.239052" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/link5_15.stl"/>
       </geometry>
     </collision>
   </link>
@@ -167,7 +743,97 @@
     <collision>
       <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
       <geometry>
-        <mesh filename="assets/gripper.stl"/>
+        <mesh filename="assets/collision/gripper_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.198552 0.059995 -0.13787" rpy="1.5708 -1.5708 0"/>
+      <geometry>
+        <mesh filename="assets/collision/gripper_15.stl"/>
       </geometry>
     </collision>
   </link>
@@ -191,7 +857,145 @@
     <collision>
       <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
       <geometry>
-        <mesh filename="assets/tip_right.stl"/>
+        <mesh filename="assets/collision/tip_right_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_15.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_16.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_17.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_18.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_19.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_20.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_21.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_22.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 0.174559 0.0149331" rpy="3.14159 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_right_23.stl"/>
       </geometry>
     </collision>
   </link>
@@ -201,7 +1005,8 @@
     <parent link="gripper"/>
     <child link="tip_right"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="-0.0475" upper="0"/>
+    <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="0"/>
+    <dynamics damping="58.9242735" friction="9.08734737"/>
   </joint>
   <!-- Link tip_left -->
   <link name="tip_left">
@@ -223,7 +1028,145 @@
     <collision>
       <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="assets/tip_left.stl"/>
+        <mesh filename="assets/collision/tip_left_0.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_1.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_2.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_3.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_4.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_5.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_6.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_7.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_8.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_9.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_10.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_11.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_12.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_13.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_14.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_15.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_16.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_17.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_18.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_19.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_20.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_21.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_22.stl"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.194553 -0.222545 -0.105057" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="assets/collision/tip_left_23.stl"/>
       </geometry>
     </collision>
   </link>
@@ -233,7 +1176,8 @@
     <parent link="gripper"/>
     <child link="tip_left"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="-0.0475" upper="0"/>
+    <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="0"/>
+    <dynamics damping="0" friction="0"/>
     <mimic joint="joint7" multiplier="1" offset="0"/>
   </joint>
   <!-- Joint from link5 to gripper -->
@@ -242,7 +1186,8 @@
     <parent link="link5"/>
     <child link="gripper"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="-2.0944" upper="2.0944"/>
+    <limit effort="7" velocity="18.01" lower="-2.0944" upper="2.0944"/>
+    <dynamics damping="0.00308" friction="0.0657"/>
   </joint>
   <!-- Joint from link4 to link5 -->
   <joint name="joint5" type="revolute">
@@ -250,7 +1195,8 @@
     <parent link="link4"/>
     <child link="link5"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="10" velocity="10" lower="-1.5708" upper="1.5708"/>
+    <limit effort="7" velocity="18.01" lower="-1.5708" upper="1.5708"/>
+    <dynamics damping="0.00308" friction="0.0657"/>
   </joint>
   <!-- Joint from link3 to link4 -->
   <joint name="joint4" type="revolute">
@@ -258,7 +1204,8 @@
     <parent link="link3"/>
     <child link="link4"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="10" velocity="10" lower="-1.69297" upper="1.5708"/>
+    <limit effort="28" velocity="4.503" lower="-1.69297" upper="1.5708"/>
+    <dynamics damping="0.0316" friction="0.673"/>
   </joint>
   <!-- Joint from link2 to link3 -->
   <joint name="joint3" type="revolute">
@@ -266,7 +1213,8 @@
     <parent link="link2"/>
     <child link="link3"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="0" upper="3.01942"/>
+    <limit effort="28" velocity="4.503" lower="0" upper="3.01942"/>
+    <dynamics damping="0.0316" friction="0.673"/>
   </joint>
   <!-- Joint from link1 to link2 -->
   <joint name="joint2" type="revolute">
@@ -274,7 +1222,8 @@
     <parent link="link1"/>
     <child link="link2"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="0" upper="3.14159"/>
+    <limit effort="95" velocity="3.979" lower="0" upper="3.14159"/>
+    <dynamics damping="0.0645" friction="1.073"/>
   </joint>
   <!-- Joint from base to link1 -->
   <joint name="joint1" type="revolute">
@@ -282,6 +1231,7 @@
     <parent link="base"/>
     <child link="link1"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="10" velocity="10" lower="-2.87979" upper="2.87979"/>
+    <limit effort="95" velocity="3.979" lower="-2.87979" upper="2.87979"/>
+    <dynamics damping="0.0645" friction="1.073"/>
   </joint>
 </robot>

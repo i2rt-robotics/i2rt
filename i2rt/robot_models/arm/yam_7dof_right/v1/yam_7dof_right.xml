@@ -14,40 +14,648 @@
          o38.08 mm locating spigot that seats in the gripper's bore is grafted from yam link5;
          the as-built export fused it away. -->
     <mesh name="wrist" file="wrist.stl"/>
+    <mesh name="base_0" file="collision/base_0.stl"/>
+    <mesh name="base_1" file="collision/base_1.stl"/>
+    <mesh name="base_2" file="collision/base_2.stl"/>
+    <mesh name="base_3" file="collision/base_3.stl"/>
+    <mesh name="base_4" file="collision/base_4.stl"/>
+    <mesh name="base_5" file="collision/base_5.stl"/>
+    <mesh name="base_6" file="collision/base_6.stl"/>
+    <mesh name="base_7" file="collision/base_7.stl"/>
+    <mesh name="base_8" file="collision/base_8.stl"/>
+    <mesh name="base_9" file="collision/base_9.stl"/>
+    <mesh name="base_10" file="collision/base_10.stl"/>
+    <mesh name="base_11" file="collision/base_11.stl"/>
+    <mesh name="base_12" file="collision/base_12.stl"/>
+    <mesh name="base_13" file="collision/base_13.stl"/>
+    <mesh name="base_14" file="collision/base_14.stl"/>
+    <mesh name="base_15" file="collision/base_15.stl"/>
+    <mesh name="link1_0" file="collision/link1_0.stl"/>
+    <mesh name="link1_1" file="collision/link1_1.stl"/>
+    <mesh name="link1_2" file="collision/link1_2.stl"/>
+    <mesh name="link1_3" file="collision/link1_3.stl"/>
+    <mesh name="link1_4" file="collision/link1_4.stl"/>
+    <mesh name="link1_5" file="collision/link1_5.stl"/>
+    <mesh name="link1_6" file="collision/link1_6.stl"/>
+    <mesh name="link1_7" file="collision/link1_7.stl"/>
+    <mesh name="link1_8" file="collision/link1_8.stl"/>
+    <mesh name="link1_9" file="collision/link1_9.stl"/>
+    <mesh name="link1_10" file="collision/link1_10.stl"/>
+    <mesh name="link1_11" file="collision/link1_11.stl"/>
+    <mesh name="link1_12" file="collision/link1_12.stl"/>
+    <mesh name="link1_13" file="collision/link1_13.stl"/>
+    <mesh name="link1_14" file="collision/link1_14.stl"/>
+    <mesh name="link1_15" file="collision/link1_15.stl"/>
+    <mesh name="link2_0" file="collision/link2_0.stl"/>
+    <mesh name="link2_1" file="collision/link2_1.stl"/>
+    <mesh name="link2_2" file="collision/link2_2.stl"/>
+    <mesh name="link2_3" file="collision/link2_3.stl"/>
+    <mesh name="link2_4" file="collision/link2_4.stl"/>
+    <mesh name="link2_5" file="collision/link2_5.stl"/>
+    <mesh name="link2_6" file="collision/link2_6.stl"/>
+    <mesh name="link2_7" file="collision/link2_7.stl"/>
+    <mesh name="link2_8" file="collision/link2_8.stl"/>
+    <mesh name="link2_9" file="collision/link2_9.stl"/>
+    <mesh name="link2_10" file="collision/link2_10.stl"/>
+    <mesh name="link2_11" file="collision/link2_11.stl"/>
+    <mesh name="link2_12" file="collision/link2_12.stl"/>
+    <mesh name="link2_13" file="collision/link2_13.stl"/>
+    <mesh name="link2_14" file="collision/link2_14.stl"/>
+    <mesh name="link2_15" file="collision/link2_15.stl"/>
+    <mesh name="link2_16" file="collision/link2_16.stl"/>
+    <mesh name="link2_17" file="collision/link2_17.stl"/>
+    <mesh name="link2_18" file="collision/link2_18.stl"/>
+    <mesh name="link2_19" file="collision/link2_19.stl"/>
+    <mesh name="link2_20" file="collision/link2_20.stl"/>
+    <mesh name="link2_21" file="collision/link2_21.stl"/>
+    <mesh name="link2_22" file="collision/link2_22.stl"/>
+    <mesh name="link2_23" file="collision/link2_23.stl"/>
+    <mesh name="link2_24" file="collision/link2_24.stl"/>
+    <mesh name="link2_25" file="collision/link2_25.stl"/>
+    <mesh name="link2_26" file="collision/link2_26.stl"/>
+    <mesh name="link2_27" file="collision/link2_27.stl"/>
+    <mesh name="link2_28" file="collision/link2_28.stl"/>
+    <mesh name="link2_29" file="collision/link2_29.stl"/>
+    <mesh name="link2_30" file="collision/link2_30.stl"/>
+    <mesh name="link2_31" file="collision/link2_31.stl"/>
+    <mesh name="link2_32" file="collision/link2_32.stl"/>
+    <mesh name="link2_33" file="collision/link2_33.stl"/>
+    <mesh name="link2_34" file="collision/link2_34.stl"/>
+    <mesh name="link2_35" file="collision/link2_35.stl"/>
+    <mesh name="link2_36" file="collision/link2_36.stl"/>
+    <mesh name="link2_37" file="collision/link2_37.stl"/>
+    <mesh name="link2_38" file="collision/link2_38.stl"/>
+    <mesh name="link2_39" file="collision/link2_39.stl"/>
+    <mesh name="link2_40" file="collision/link2_40.stl"/>
+    <mesh name="link2_41" file="collision/link2_41.stl"/>
+    <mesh name="link2_42" file="collision/link2_42.stl"/>
+    <mesh name="link2_43" file="collision/link2_43.stl"/>
+    <mesh name="link2_44" file="collision/link2_44.stl"/>
+    <mesh name="link2_45" file="collision/link2_45.stl"/>
+    <mesh name="link2_46" file="collision/link2_46.stl"/>
+    <mesh name="link2_47" file="collision/link2_47.stl"/>
+    <mesh name="link2_48" file="collision/link2_48.stl"/>
+    <mesh name="link2_49" file="collision/link2_49.stl"/>
+    <mesh name="link2_50" file="collision/link2_50.stl"/>
+    <mesh name="link2_51" file="collision/link2_51.stl"/>
+    <mesh name="link2_52" file="collision/link2_52.stl"/>
+    <mesh name="link2_53" file="collision/link2_53.stl"/>
+    <mesh name="link2_54" file="collision/link2_54.stl"/>
+    <mesh name="link2_55" file="collision/link2_55.stl"/>
+    <mesh name="link2_56" file="collision/link2_56.stl"/>
+    <mesh name="link2_57" file="collision/link2_57.stl"/>
+    <mesh name="link2_58" file="collision/link2_58.stl"/>
+    <mesh name="link2_59" file="collision/link2_59.stl"/>
+    <mesh name="link2_60" file="collision/link2_60.stl"/>
+    <mesh name="link2_61" file="collision/link2_61.stl"/>
+    <mesh name="link2_62" file="collision/link2_62.stl"/>
+    <mesh name="link2_63" file="collision/link2_63.stl"/>
+    <mesh name="link3_0" file="collision/link3_0.stl"/>
+    <mesh name="link3_1" file="collision/link3_1.stl"/>
+    <mesh name="link3_2" file="collision/link3_2.stl"/>
+    <mesh name="link3_3" file="collision/link3_3.stl"/>
+    <mesh name="link3_4" file="collision/link3_4.stl"/>
+    <mesh name="link3_5" file="collision/link3_5.stl"/>
+    <mesh name="link3_6" file="collision/link3_6.stl"/>
+    <mesh name="link3_7" file="collision/link3_7.stl"/>
+    <mesh name="link3_8" file="collision/link3_8.stl"/>
+    <mesh name="link3_9" file="collision/link3_9.stl"/>
+    <mesh name="link3_10" file="collision/link3_10.stl"/>
+    <mesh name="link3_11" file="collision/link3_11.stl"/>
+    <mesh name="link3_12" file="collision/link3_12.stl"/>
+    <mesh name="link3_13" file="collision/link3_13.stl"/>
+    <mesh name="link3_14" file="collision/link3_14.stl"/>
+    <mesh name="link3_15" file="collision/link3_15.stl"/>
+    <mesh name="link3_16" file="collision/link3_16.stl"/>
+    <mesh name="link3_17" file="collision/link3_17.stl"/>
+    <mesh name="link3_18" file="collision/link3_18.stl"/>
+    <mesh name="link3_19" file="collision/link3_19.stl"/>
+    <mesh name="link3_20" file="collision/link3_20.stl"/>
+    <mesh name="link3_21" file="collision/link3_21.stl"/>
+    <mesh name="link3_22" file="collision/link3_22.stl"/>
+    <mesh name="link3_23" file="collision/link3_23.stl"/>
+    <mesh name="link3_24" file="collision/link3_24.stl"/>
+    <mesh name="link3_25" file="collision/link3_25.stl"/>
+    <mesh name="link3_26" file="collision/link3_26.stl"/>
+    <mesh name="link3_27" file="collision/link3_27.stl"/>
+    <mesh name="link3_28" file="collision/link3_28.stl"/>
+    <mesh name="link3_29" file="collision/link3_29.stl"/>
+    <mesh name="link3_30" file="collision/link3_30.stl"/>
+    <mesh name="link3_31" file="collision/link3_31.stl"/>
+    <mesh name="link3_32" file="collision/link3_32.stl"/>
+    <mesh name="link3_33" file="collision/link3_33.stl"/>
+    <mesh name="link3_34" file="collision/link3_34.stl"/>
+    <mesh name="link3_35" file="collision/link3_35.stl"/>
+    <mesh name="link3_36" file="collision/link3_36.stl"/>
+    <mesh name="link3_37" file="collision/link3_37.stl"/>
+    <mesh name="link3_38" file="collision/link3_38.stl"/>
+    <mesh name="link3_39" file="collision/link3_39.stl"/>
+    <mesh name="link3_40" file="collision/link3_40.stl"/>
+    <mesh name="link3_41" file="collision/link3_41.stl"/>
+    <mesh name="link3_42" file="collision/link3_42.stl"/>
+    <mesh name="link3_43" file="collision/link3_43.stl"/>
+    <mesh name="link3_44" file="collision/link3_44.stl"/>
+    <mesh name="link3_45" file="collision/link3_45.stl"/>
+    <mesh name="link3_46" file="collision/link3_46.stl"/>
+    <mesh name="link3_47" file="collision/link3_47.stl"/>
+    <mesh name="link4_0" file="collision/link4_0.stl"/>
+    <mesh name="link4_1" file="collision/link4_1.stl"/>
+    <mesh name="link4_2" file="collision/link4_2.stl"/>
+    <mesh name="link4_3" file="collision/link4_3.stl"/>
+    <mesh name="link4_4" file="collision/link4_4.stl"/>
+    <mesh name="link4_5" file="collision/link4_5.stl"/>
+    <mesh name="link4_6" file="collision/link4_6.stl"/>
+    <mesh name="link4_7" file="collision/link4_7.stl"/>
+    <mesh name="link4_8" file="collision/link4_8.stl"/>
+    <mesh name="link4_9" file="collision/link4_9.stl"/>
+    <mesh name="link4_10" file="collision/link4_10.stl"/>
+    <mesh name="link4_11" file="collision/link4_11.stl"/>
+    <mesh name="link4_12" file="collision/link4_12.stl"/>
+    <mesh name="link4_13" file="collision/link4_13.stl"/>
+    <mesh name="link4_14" file="collision/link4_14.stl"/>
+    <mesh name="link4_15" file="collision/link4_15.stl"/>
+    <mesh name="link4_16" file="collision/link4_16.stl"/>
+    <mesh name="link4_17" file="collision/link4_17.stl"/>
+    <mesh name="link4_18" file="collision/link4_18.stl"/>
+    <mesh name="link4_19" file="collision/link4_19.stl"/>
+    <mesh name="link4_20" file="collision/link4_20.stl"/>
+    <mesh name="link4_21" file="collision/link4_21.stl"/>
+    <mesh name="link4_22" file="collision/link4_22.stl"/>
+    <mesh name="link4_23" file="collision/link4_23.stl"/>
+    <mesh name="link4_24" file="collision/link4_24.stl"/>
+    <mesh name="link4_25" file="collision/link4_25.stl"/>
+    <mesh name="link4_26" file="collision/link4_26.stl"/>
+    <mesh name="link4_27" file="collision/link4_27.stl"/>
+    <mesh name="link4_28" file="collision/link4_28.stl"/>
+    <mesh name="link4_29" file="collision/link4_29.stl"/>
+    <mesh name="link4_30" file="collision/link4_30.stl"/>
+    <mesh name="link4_31" file="collision/link4_31.stl"/>
+    <mesh name="link4_32" file="collision/link4_32.stl"/>
+    <mesh name="link4_33" file="collision/link4_33.stl"/>
+    <mesh name="link4_34" file="collision/link4_34.stl"/>
+    <mesh name="link4_35" file="collision/link4_35.stl"/>
+    <mesh name="link4_36" file="collision/link4_36.stl"/>
+    <mesh name="link4_37" file="collision/link4_37.stl"/>
+    <mesh name="link4_38" file="collision/link4_38.stl"/>
+    <mesh name="link4_39" file="collision/link4_39.stl"/>
+    <mesh name="link4_40" file="collision/link4_40.stl"/>
+    <mesh name="link4_41" file="collision/link4_41.stl"/>
+    <mesh name="link4_42" file="collision/link4_42.stl"/>
+    <mesh name="link4_43" file="collision/link4_43.stl"/>
+    <mesh name="link4_44" file="collision/link4_44.stl"/>
+    <mesh name="link4_45" file="collision/link4_45.stl"/>
+    <mesh name="link4_46" file="collision/link4_46.stl"/>
+    <mesh name="link4_47" file="collision/link4_47.stl"/>
+    <mesh name="link5_0" file="collision/link5_0.stl"/>
+    <mesh name="link5_1" file="collision/link5_1.stl"/>
+    <mesh name="link5_2" file="collision/link5_2.stl"/>
+    <mesh name="link5_3" file="collision/link5_3.stl"/>
+    <mesh name="link5_4" file="collision/link5_4.stl"/>
+    <mesh name="link5_5" file="collision/link5_5.stl"/>
+    <mesh name="link5_6" file="collision/link5_6.stl"/>
+    <mesh name="link5_7" file="collision/link5_7.stl"/>
+    <mesh name="link5_8" file="collision/link5_8.stl"/>
+    <mesh name="link5_9" file="collision/link5_9.stl"/>
+    <mesh name="link5_10" file="collision/link5_10.stl"/>
+    <mesh name="link5_11" file="collision/link5_11.stl"/>
+    <mesh name="link5_12" file="collision/link5_12.stl"/>
+    <mesh name="link5_13" file="collision/link5_13.stl"/>
+    <mesh name="link5_14" file="collision/link5_14.stl"/>
+    <mesh name="link5_15" file="collision/link5_15.stl"/>
+    <mesh name="link5_16" file="collision/link5_16.stl"/>
+    <mesh name="link5_17" file="collision/link5_17.stl"/>
+    <mesh name="link5_18" file="collision/link5_18.stl"/>
+    <mesh name="link5_19" file="collision/link5_19.stl"/>
+    <mesh name="link5_20" file="collision/link5_20.stl"/>
+    <mesh name="link5_21" file="collision/link5_21.stl"/>
+    <mesh name="link5_22" file="collision/link5_22.stl"/>
+    <mesh name="link5_23" file="collision/link5_23.stl"/>
+    <mesh name="link5_24" file="collision/link5_24.stl"/>
+    <mesh name="link5_25" file="collision/link5_25.stl"/>
+    <mesh name="link5_26" file="collision/link5_26.stl"/>
+    <mesh name="link5_27" file="collision/link5_27.stl"/>
+    <mesh name="link5_28" file="collision/link5_28.stl"/>
+    <mesh name="link5_29" file="collision/link5_29.stl"/>
+    <mesh name="link5_30" file="collision/link5_30.stl"/>
+    <mesh name="link5_31" file="collision/link5_31.stl"/>
+    <mesh name="link5_32" file="collision/link5_32.stl"/>
+    <mesh name="link5_33" file="collision/link5_33.stl"/>
+    <mesh name="link5_34" file="collision/link5_34.stl"/>
+    <mesh name="link5_35" file="collision/link5_35.stl"/>
+    <mesh name="link5_36" file="collision/link5_36.stl"/>
+    <mesh name="link5_37" file="collision/link5_37.stl"/>
+    <mesh name="link5_38" file="collision/link5_38.stl"/>
+    <mesh name="link5_39" file="collision/link5_39.stl"/>
+    <mesh name="link5_40" file="collision/link5_40.stl"/>
+    <mesh name="link5_41" file="collision/link5_41.stl"/>
+    <mesh name="link5_42" file="collision/link5_42.stl"/>
+    <mesh name="link5_43" file="collision/link5_43.stl"/>
+    <mesh name="link5_44" file="collision/link5_44.stl"/>
+    <mesh name="link5_45" file="collision/link5_45.stl"/>
+    <mesh name="link5_46" file="collision/link5_46.stl"/>
+    <mesh name="link5_47" file="collision/link5_47.stl"/>
+    <mesh name="link6_0" file="collision/link6_0.stl"/>
+    <mesh name="link6_1" file="collision/link6_1.stl"/>
+    <mesh name="link6_2" file="collision/link6_2.stl"/>
+    <mesh name="link6_3" file="collision/link6_3.stl"/>
+    <mesh name="link6_4" file="collision/link6_4.stl"/>
+    <mesh name="link6_5" file="collision/link6_5.stl"/>
+    <mesh name="link6_6" file="collision/link6_6.stl"/>
+    <mesh name="link6_7" file="collision/link6_7.stl"/>
+    <mesh name="link6_8" file="collision/link6_8.stl"/>
+    <mesh name="link6_9" file="collision/link6_9.stl"/>
+    <mesh name="link6_10" file="collision/link6_10.stl"/>
+    <mesh name="link6_11" file="collision/link6_11.stl"/>
+    <mesh name="link6_12" file="collision/link6_12.stl"/>
+    <mesh name="link6_13" file="collision/link6_13.stl"/>
+    <mesh name="link6_14" file="collision/link6_14.stl"/>
+    <mesh name="link6_15" file="collision/link6_15.stl"/>
+    <mesh name="wrist_0" file="collision/wrist_0.stl"/>
+    <mesh name="wrist_1" file="collision/wrist_1.stl"/>
+    <mesh name="wrist_2" file="collision/wrist_2.stl"/>
+    <mesh name="wrist_3" file="collision/wrist_3.stl"/>
+    <mesh name="wrist_4" file="collision/wrist_4.stl"/>
+    <mesh name="wrist_5" file="collision/wrist_5.stl"/>
+    <mesh name="wrist_6" file="collision/wrist_6.stl"/>
+    <mesh name="wrist_7" file="collision/wrist_7.stl"/>
+    <mesh name="wrist_8" file="collision/wrist_8.stl"/>
+    <mesh name="wrist_9" file="collision/wrist_9.stl"/>
+    <mesh name="wrist_10" file="collision/wrist_10.stl"/>
+    <mesh name="wrist_11" file="collision/wrist_11.stl"/>
+    <mesh name="wrist_12" file="collision/wrist_12.stl"/>
+    <mesh name="wrist_13" file="collision/wrist_13.stl"/>
+    <mesh name="wrist_14" file="collision/wrist_14.stl"/>
+    <mesh name="wrist_15" file="collision/wrist_15.stl"/>
+    <mesh name="wrist_16" file="collision/wrist_16.stl"/>
+    <mesh name="wrist_17" file="collision/wrist_17.stl"/>
+    <mesh name="wrist_18" file="collision/wrist_18.stl"/>
+    <mesh name="wrist_19" file="collision/wrist_19.stl"/>
+    <mesh name="wrist_20" file="collision/wrist_20.stl"/>
+    <mesh name="wrist_21" file="collision/wrist_21.stl"/>
+    <mesh name="wrist_22" file="collision/wrist_22.stl"/>
+    <mesh name="wrist_23" file="collision/wrist_23.stl"/>
+    <mesh name="wrist_24" file="collision/wrist_24.stl"/>
+    <mesh name="wrist_25" file="collision/wrist_25.stl"/>
+    <mesh name="wrist_26" file="collision/wrist_26.stl"/>
+    <mesh name="wrist_27" file="collision/wrist_27.stl"/>
+    <mesh name="wrist_28" file="collision/wrist_28.stl"/>
+    <mesh name="wrist_29" file="collision/wrist_29.stl"/>
+    <mesh name="wrist_30" file="collision/wrist_30.stl"/>
+    <mesh name="wrist_31" file="collision/wrist_31.stl"/>
+    <mesh name="wrist_32" file="collision/wrist_32.stl"/>
+    <mesh name="wrist_33" file="collision/wrist_33.stl"/>
+    <mesh name="wrist_34" file="collision/wrist_34.stl"/>
+    <mesh name="wrist_35" file="collision/wrist_35.stl"/>
+    <mesh name="wrist_36" file="collision/wrist_36.stl"/>
+    <mesh name="wrist_37" file="collision/wrist_37.stl"/>
+    <mesh name="wrist_38" file="collision/wrist_38.stl"/>
+    <mesh name="wrist_39" file="collision/wrist_39.stl"/>
+    <mesh name="wrist_40" file="collision/wrist_40.stl"/>
+    <mesh name="wrist_41" file="collision/wrist_41.stl"/>
+    <mesh name="wrist_42" file="collision/wrist_42.stl"/>
+    <mesh name="wrist_43" file="collision/wrist_43.stl"/>
+    <mesh name="wrist_44" file="collision/wrist_44.stl"/>
+    <mesh name="wrist_45" file="collision/wrist_45.stl"/>
+    <mesh name="wrist_46" file="collision/wrist_46.stl"/>
+    <mesh name="wrist_47" file="collision/wrist_47.stl"/>
   </asset>
 
   <worldbody>
     <body name="base" pos="0 0 0" quat="1 0 0 0">
       <inertial pos="1.95071e-05 -0.0497882 -3.13786e-05" quat="0.70851510052563571 -0.0017896619717432496 -0.0017430527002017986 -0.70569122936625728" mass="1.28789" diaginertia="0.0012991085550125424 0.0015348237593487489 0.0016070276856387084"/>
-      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" rgba="0.317647 0.121569 0.498039 1" mesh="base"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" rgba="0.317647 0.121569 0.498039 1" mesh="base" contype="0" conaffinity="0" group="1"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_0" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_1" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_2" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_3" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_4" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_5" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_6" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_7" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_8" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_9" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_10" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_11" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_12" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_13" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_14" contype="1" conaffinity="1" group="3"/>
+      <geom pos="0 -0.1565 -0.112133" quat="0.50000000000244826 0.49999999999755174 0.5 -0.5" type="mesh" mesh="base_15" contype="1" conaffinity="1" group="3"/>
       <body name="link1" pos="0.000116187 -0.0945 0" quat="0.49999933660450813 -0.50000066339461158 0.49999933660205986 0.50000066339705995">
         <inertial pos="-0 -0.00383646 -0.0549694" quat="0.098746625020126183 0.70017790885398157 0.098746625020126183 0.70017790885398157" mass="1.0034" diaginertia="0.00083299978693632032 0.00094783421306367981 0.00109454"/>
-        <joint name="joint1" pos="0 0 0" axis="0 0 -1" type="hinge" range="-2.79253 2.79253" actuatorfrcrange="-10 10"/>
-        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" rgba="0.72549 0.45098 0.317647 1" mesh="link1"/>
+        <joint name="joint1" pos="0 0 0" axis="0 0 -1" type="hinge" range="-2.79253 2.79253" actuatorfrcrange="-95 95"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" rgba="0.72549 0.45098 0.317647 1" mesh="link1" contype="0" conaffinity="0" group="1"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_0" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_1" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_2" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_3" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_4" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_5" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_6" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_7" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_8" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_9" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_10" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_11" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_12" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_13" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_14" contype="1" conaffinity="1" group="3"/>
+        <geom pos="0.112133 -0 -0.062" quat="1.3267948966775328e-06 0.99999999999911982 0 0" type="mesh" mesh="link1_15" contype="1" conaffinity="1" group="3"/>
         <body name="link2" pos="-0 -0.0501 -0.062" quat="-0.70710548251123628 0.70710807985947355 -3.5355274125561814e-13 -3.5355403992973672e-13">
           <inertial pos="0.106908 8.70615e-07 0.0475462" quat="0.70671242783769805 0.70673638620141399 -0.02324988034588971 0.023252264892134458" mass="0.95628" diaginertia="0.0015928894120929024 0.0052780205873141101 0.0057733100005929877"/>
-          <joint name="joint2" pos="0 0 0" axis="0 0 1" type="hinge" range="-0.436332 3.57792" actuatorfrcrange="-10 10"/>
-          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" rgba="0 0.4 0.6 1" mesh="link2"/>
+          <joint name="joint2" pos="0 0 0" axis="0 0 1" type="hinge" range="-0.436332 3.57792" actuatorfrcrange="-95 95"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" rgba="0 0.4 0.6 1" mesh="link2" contype="0" conaffinity="0" group="1"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_0" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_1" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_2" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_3" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_4" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_5" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_6" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_7" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_8" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_9" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_10" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_11" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_12" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_13" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_14" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_15" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_16" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_17" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_18" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_19" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_20" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_21" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_22" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_23" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_24" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_25" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_26" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_27" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_28" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_29" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_30" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_31" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_32" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_33" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_34" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_35" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_36" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_37" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_38" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_39" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_40" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_41" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_42" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_43" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_44" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_45" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_46" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_47" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_48" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_49" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_50" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_51" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_52" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_53" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_54" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_55" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_56" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_57" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_58" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_59" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_60" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_61" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_62" contype="1" conaffinity="1" group="3"/>
+          <geom pos="0.112133 0 0.0501" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link2_63" contype="1" conaffinity="1" group="3"/>
           <body name="link3" pos="0.219 -0 0.0501" quat="-0.49999816339744835 -0.49999999999662681 0.50000183660255171 0.49999999999662681">
             <inertial pos="-0.0011414 -2.4009e-05 -0.0698293" quat="0.51221945962595838 -0.5114587907497341 -0.48741162735600785 -0.48833496297467699" mass="0.83983" diaginertia="0.00045198981627686812 0.00095647835538883541 0.001093381828334297"/>
-            <joint name="joint3" pos="0 0 0" axis="0 0 -1" type="hinge" range="-1.832596 1.832596" actuatorfrcrange="-10 10"/>
-            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" rgba="0.552941 0.580392 0.203922 1" mesh="link3"/>
+            <joint name="joint3" pos="0 0 0" axis="0 0 -1" type="hinge" range="-1.832596 1.832596" actuatorfrcrange="-28 28"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" rgba="0.552941 0.580392 0.203922 1" mesh="link3" contype="0" conaffinity="0" group="1"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_0" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_1" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_2" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_3" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_4" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_5" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_6" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_7" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_8" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_9" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_10" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_11" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_12" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_13" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_14" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_15" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_16" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_17" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_18" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_19" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_20" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_21" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_22" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_23" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_24" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_25" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_26" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_27" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_28" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_29" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_30" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_31" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_32" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_33" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_34" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_35" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_36" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_37" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_38" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_39" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_40" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_41" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_42" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_43" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_44" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_45" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_46" contype="1" conaffinity="1" group="3"/>
+            <geom pos="-0 -0 0.106867" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link3_47" contype="1" conaffinity="1" group="3"/>
             <body name="link4" pos="0.03545 -0 -0.0894" quat="9.3818394560861272e-07 -0.70710548251061389 9.3818739175699882e-07 0.70710807985885127">
               <inertial pos="0.0654359 9.05861e-07 0.0354242" quat="0.70711060492326228 0.70709960566907137 -0.0015343448312156711 0.0015446208728710858" mass="0.66056" diaginertia="0.0010558995973989971 0.0016045504023068024 0.0019968800002942004"/>
-              <joint name="joint4" pos="0 0 0" axis="0 0 1" type="hinge" range="-2.0944 2.0944" actuatorfrcrange="-10 10"/>
-              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" rgba="0.545098 0.52549 0.419608 1" mesh="link4"/>
+              <joint name="joint4" pos="0 0 0" axis="0 0 1" type="hinge" range="-2.0944 2.0944" actuatorfrcrange="-28 28"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" rgba="0.545098 0.52549 0.419608 1" mesh="link4" contype="0" conaffinity="0" group="1"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_0" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_1" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_2" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_3" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_4" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_5" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_6" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_7" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_8" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_9" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_10" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_11" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_12" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_13" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_14" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_15" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_16" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_17" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_18" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_19" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_20" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_21" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_22" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_23" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_24" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_25" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_26" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_27" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_28" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_29" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_30" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_31" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_32" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_33" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_34" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_35" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_36" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_37" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_38" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_39" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_40" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_41" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_42" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_43" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_44" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_45" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_46" contype="1" conaffinity="1" group="3"/>
+              <geom pos="-0.196267 0 0.0354495" quat="-0.70710548251123628 0.70710807985947355 0 0" type="mesh" mesh="link4_47" contype="1" conaffinity="1" group="3"/>
               <body name="link5" pos="0.1235 0 0.03545" quat="-9.3818394560861272e-07 -0.70710548251061389 -9.3818739175699882e-07 0.70710807985885127">
                 <inertial pos="-0.00468947 -0.000452694 -0.0656789" quat="0.65844958686859212 -0.031642794268654233 0.75178208007105296 0.01632725351958856" mass="0.6884" diaginertia="0.00085578081995821721 0.0012881954402741056 0.0013722487397676781"/>
-                <joint name="joint5" pos="0 0 0" axis="0 0 -1" type="hinge" range="-1.8326 1.8326" actuatorfrcrange="-10 10"/>
-                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" rgba="0.827451 0.623529 0.784314 1" mesh="link5"/>
+                <joint name="joint5" pos="0 0 0" axis="0 0 -1" type="hinge" range="-1.8326 1.8326" actuatorfrcrange="-28 28"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" rgba="0.827451 0.623529 0.784314 1" mesh="link5" contype="0" conaffinity="0" group="1"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_0" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_1" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_2" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_3" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_4" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_5" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_6" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_7" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_8" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_9" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_10" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_11" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_12" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_13" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_14" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_15" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_16" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_17" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_18" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_19" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_20" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_21" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_22" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_23" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_24" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_25" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_26" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_27" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_28" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_29" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_30" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_31" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_32" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_33" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_34" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_35" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_36" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_37" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_38" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_39" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_40" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_41" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_42" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_43" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_44" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_45" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_46" contype="1" conaffinity="1" group="3"/>
+                <geom pos="5.21807e-07 0 0.319767" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171" type="mesh" mesh="link5_47" contype="1" conaffinity="1" group="3"/>
                 <body name="link6" pos="0 -0.0381 -0.1475" quat="-0.49999816339744835 -0.49999999999662681 -0.49999999999662681 0.50000183660255171">
                   <inertial pos="-6.47372e-05 0.000188696 -0.038139" quat="0.72305729483435244 0.16792071202395215 -0.66694572817504316 -0.064607882872438641" mass="0.4074" diaginertia="0.00016752234457575402 0.00017210848430853029 0.0001840721711157158"/>
-                  <joint name="joint6" pos="0 0 0" axis="0 0 -1" type="hinge" range="-0.959931 0.785398" actuatorfrcrange="-10 10"/>
-                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" rgba="0.611765 0.658824 0.670588 1" mesh="link6"/>
+                  <joint name="joint6" pos="0 0 0" axis="0 0 -1" type="hinge" range="-0.959931 0.785398" actuatorfrcrange="-8.77103626 8.77103626"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" rgba="0.611765 0.658824 0.670588 1" mesh="link6" contype="0" conaffinity="0" group="1"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_0" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_1" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_2" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_3" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_4" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_5" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_6" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_7" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_8" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_9" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_10" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_11" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_12" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_13" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_14" contype="1" conaffinity="1" group="3"/>
+                  <geom pos="-0.467267 5.21807e-07 -0.038" quat="1 0 0 0" type="mesh" mesh="link6_15" contype="1" conaffinity="1" group="3"/>
                   <body name="gripper" pos="4.47332e-06 0.02565 -0.0380064" quat="-7.3122876473820652e-14 7.3123145069636984e-14 0.70710807985947355 -0.70710548251123628">
                     <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>
-                    <joint name="joint7" pos="0 0 0" axis="0 0 1" type="hinge" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
-                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" rgba="0.694118 0.458824 0.576471 1" mesh="wrist"/>
+                    <joint name="joint7" pos="0 0 0" axis="0 0 1" type="hinge" range="-1.5708 1.5708" actuatorfrcrange="-7 7"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" rgba="0.694118 0.458824 0.576471 1" mesh="wrist" contype="0" conaffinity="0" group="1"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_0" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_1" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_2" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_3" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_4" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_5" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_6" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_7" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_8" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_9" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_10" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_11" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_12" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_13" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_14" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_15" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_16" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_17" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_18" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_19" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_20" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_21" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_22" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_23" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_24" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_25" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_26" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_27" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_28" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_29" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_30" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_31" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_32" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_33" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_34" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_35" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_36" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_37" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_38" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_39" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_40" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_41" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_42" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_43" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_44" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_45" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_46" contype="1" conaffinity="1" group="3"/>
+                    <geom pos="-0.398708 0.192838 -1.68458" quat="0.98945802137440864 0.062735853124356866 0.13026442459102697 -0.0082593193768037265" type="mesh" mesh="wrist_47" contype="1" conaffinity="1" group="3"/>
                   </body>
                 </body>
               </body>
@@ -59,12 +667,12 @@
   </worldbody>
 
   <contact>
-    <!-- MuJoCo collides meshes by their convex hulls and only auto-excludes direct parent-child
-         body pairs. link5 and the wrist section on the `gripper` mount nest around the short link6
-         segment, so their hulls overlap by up to 38 mm at every reachable pose (verified by a
-         20k-sample sweep of the full joint ranges) even though the real parts never touch. It is the arm-side wrist mesh that does it,
-         not the end effector, so this holds for every gripper including no_gripper. Without the
-         exclude, any self-collision gate reports a permanent collision and blocks every command. -->
-    <exclude body1="link5" body2="gripper"/>
+    <exclude body1="base" body2="link1"/>
+    <exclude body1="gripper" body2="link6"/>
+    <exclude body1="link1" body2="link2"/>
+    <exclude body1="link2" body2="link3"/>
+    <exclude body1="link3" body2="link4"/>
+    <exclude body1="link4" body2="link5"/>
+    <exclude body1="link5" body2="link6"/>
   </contact>
 </mujoco>

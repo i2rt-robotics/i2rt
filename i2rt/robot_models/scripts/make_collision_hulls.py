@@ -12,6 +12,7 @@ runtime or test one:
 
 It prints each mesh's deviation (see ``deviation``), the metric the tests hold the hulls to. To cover another arm,
 add its meshes to MESHES, run ``hulls``, then ``urdf`` on its URDF, and regenerate its MJCF with urdf_to_arm_mjcf.py.
+The left 7-DOF arm is not made here: mirror_arm_model.py mirrors the right one, hulls included.
 """
 
 import dataclasses
@@ -42,11 +43,22 @@ class Settings:
     per_body: bool = False  # decompose each connected body alone: CoACD stalls on some overlapping assemblies
 
 
+# The six-joint arms' parts have the same shapes, so one part's settings fit all four (yam_pro's meshes are yam v1's).
+_SIX_JOINT_ARMS = ("yam/v1", "yam_ultra/v1", "yam_ultra/v2", "big_yam/v1")
 MESHES: dict[str, Settings] = {
-    **{f"arm/yam/v1/assets/{n}.stl": Settings() for n in ("base", "link1", "link4", "link5")},
-    **{f"arm/yam/v1/assets/{n}.stl": Settings(threshold=0.03) for n in ("link2", "link3")},
-    **{f"arm/yam/v1/assets/{n}.stl": Settings() for n in ("gripper",)},
-    **{f"arm/yam/v1/assets/{n}.stl": Settings(max_hulls=24) for n in ("tip_left", "tip_right")},
+    **{f"arm/{a}/assets/{n}.stl": Settings() for a in _SIX_JOINT_ARMS for n in ("base", "link1", "link4", "link5")},
+    **{f"arm/{a}/assets/{n}.stl": Settings(threshold=0.03) for a in _SIX_JOINT_ARMS for n in ("link2", "link3")},
+    **{f"arm/{a}/assets/{n}.stl": Settings() for a in _SIX_JOINT_ARMS for n in ("gripper",)},
+    **{f"arm/{a}/assets/{n}.stl": Settings(max_hulls=24) for a in _SIX_JOINT_ARMS for n in ("tip_left", "tip_right")},
+    "arm/big_yam/v1/assets/link2.stl": Settings(threshold=0.02, max_hulls=32),  # longer, with deeper recesses
+    # The right 7-DOF arm; mirror_arm_model.py makes the left one's hulls, and its gripper parts are linear_4310's.
+    **{f"arm/yam_7dof_right/v1/assets/{n}.stl": Settings() for n in ("base", "link1", "link6")},
+    "arm/yam_7dof_right/v1/assets/link2.stl": Settings(threshold=0.015, max_hulls=64),
+    "arm/yam_7dof_right/v1/assets/link3.stl": Settings(threshold=0.015, max_hulls=48),
+    **{
+        f"arm/yam_7dof_right/v1/assets/{n}.stl": Settings(threshold=0.02, max_hulls=48)
+        for n in ("link4", "link5", "wrist")
+    },
     **{f"gripper/linear_4310/assets/{n}.stl": Settings() for n in ("gripper",)},
     **{f"gripper/linear_4310/assets/{n}.stl": Settings(max_hulls=24) for n in ("tip_left", "tip_right")},
     **{f"gripper/crank_4310/assets/{n}.stl": Settings(threshold=0.03, max_hulls=48) for n in ("gripper",)},
@@ -91,7 +103,10 @@ def reduce_hull(points: np.ndarray, cap: int = MAX_HULL_VERTICES) -> trimesh.Tri
         if offsets.max() <= 1e-9:
             break
         chosen.append(int(offsets.argmax()))
-    return trimesh.convex.convex_hull(points[chosen])
+    hull = trimesh.convex.convex_hull(points[chosen])
+    # an STL stores float32: far from the mesh's origin that rounding can leave a hull concave, so hull it once more
+    stored = trimesh.Trimesh(hull.vertices.astype(np.float32), hull.faces, process=False)
+    return hull if stored.is_convex else trimesh.convex.convex_hull(stored.vertices)
 
 
 def decompose(visual: trimesh.Trimesh, settings: Settings) -> list[trimesh.Trimesh]:
@@ -133,7 +148,12 @@ def hull_distance(points: np.ndarray, hulls: list[trimesh.Trimesh]) -> np.ndarra
     for k, hull in enumerate(hulls):
         todo = ~inside & (planes[:, k] < distance)  # only hulls whose lower bound can beat the best so far
         if todo.any():
-            distance[todo] = np.minimum(distance[todo], trimesh.proximity.closest_point_naive(hull, points[todo])[1])
+            # every point against every face, in mm: in metres closest_point's absolute tolerance takes the wrong
+            # region of a small triangle
+            query = np.repeat(points[todo] * 1000, len(hull.faces), axis=0)
+            near = trimesh.triangles.closest_point(np.tile(hull.triangles * 1000, (todo.sum(), 1, 1)), query)
+            nearest = np.linalg.norm(near - query, axis=1).reshape(-1, len(hull.faces)).min(axis=1) / 1000
+            distance[todo] = np.minimum(distance[todo], nearest)
     return np.where(inside, planes.min(axis=1), distance)  # inside: minus the depth in the deepest hull
 
 
@@ -239,11 +259,13 @@ def with_collisions(urdf: str) -> str:
         return _VISUAL.sub(add, _COLLISION.sub("", f.read()))
 
 
-def compile_urdf(urdf: str) -> mujoco.MjModel:
-    """``urdf`` compiled by MuJoCo: a body per link, fixed links included, and its <collision> elements as geoms."""
+def compile_urdf(urdf: str, visual: bool = False) -> mujoco.MjModel:
+    """``urdf`` compiled by MuJoCo: a body per link, fixed links included, and its <collision> elements as geoms, plus
+    its <visual> ones if ``visual``."""
     with open(urdf) as f:
         text = f.read()
-    options = '<mujoco><compiler strippath="false" fusestatic="false" discardvisual="true"/></mujoco>'
+    discard = "false" if visual else "true"
+    options = f'<mujoco><compiler strippath="false" fusestatic="false" discardvisual="{discard}"/></mujoco>'
     spec = mujoco.MjSpec.from_string(re.sub(r"(<robot\b[^>]*>)", r"\1" + options, text, count=1))
     spec.meshdir = os.path.dirname(os.path.abspath(urdf))
     return spec.compile()

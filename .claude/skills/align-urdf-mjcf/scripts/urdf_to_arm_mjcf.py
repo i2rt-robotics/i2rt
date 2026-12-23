@@ -192,7 +192,7 @@ def _arm_chain(joints: dict, dof: int) -> list[tuple[str, dict]]:
 def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[tuple[str, float]]]:
     links, joints = _parse_urdf(urdf_path)
     chain = _arm_chain(joints, dof)
-    # yam_pro and yam_ultra still carry the exports' effort="1"; as a torque range it would clamp the arm to 1 N·m
+    # a URDF not given its motors' values yet has effort="1"; as a torque range it would clamp the arm to 1 N·m
     placeholder = [name for name, jd in chain if float(jd["effort"]) in (0, 1)]
     if placeholder:
         raise ValueError(

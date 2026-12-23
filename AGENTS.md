@@ -215,10 +215,10 @@ Everything else follows the family:
   and at the tool centre, but its two fingers are not each other's reflection.
 - Regenerating the model: `urdf_to_arm_mjcf.py --dof 7` now produces the whole arm MJCF, because the
   terminal body really is a placeholder. Two things still need putting back by hand: `link6`'s
-  URDF-sourced colour (the PALETTE runs out at `link5`), the terminal `wrist` geom, and the
-  `<contact>` section. The `link5`/`gripper` exclude **is** required: the wrist section nests around
-  the short `link6` segment and their convex hulls overlap by up to 38 mm at every reachable pose. That
-  is the arm's own geometry, so it holds for every gripper, `no_gripper` included. After
+  URDF-sourced colour (the PALETTE runs out at `link5`), and the terminal `wrist` geom with its hulls.
+  `link5`/`gripper` is not excluded: with joint6 near -55 deg and joint7 near ±90 deg the wrist section
+  reaches `link5`, and near +90 deg the meshes themselves overlap by up to 2.5 mm, so the self-collision
+  check blocks that corner on every gripper. After
   regenerating, re-run `sync_gripper_mounts.py <arm>.xml` for that family; it syncs `pos`/`quat`/`axis`
   from the MJCF and leaves `gripper_pos`/`gripper_quat` alone, since the MJCF cannot express them.
 - Joint signs: the requirement is stated in **world** directions at the home pose, not in local
@@ -339,7 +339,7 @@ the arm's `gripper` mount link. Edit the MJCF and re-run the script;
 [test_gripper_urdf_mjcf_alignment.py](i2rt/robots/tests/test_gripper_urdf_mjcf_alignment.py) fails on a stale or
 misaligned URDF. `flexible_4310.urdf` is an ONShape export in its own frames and is not generated.
 
-**Collision models** (sim-ready model requirements) exist for `yam` v1, the three 4310 grippers (and `linear_3507`,
+**Collision models** (sim-ready model requirements) exist for every arm, the three 4310 grippers (and `linear_3507`,
 which shares `linear_4310`'s meshes) and the three stations. Collision is never the visual mesh: each visual mesh
 listed in `MESHES` of [make_collision_hulls.py](i2rt/robot_models/scripts/make_collision_hulls.py) has convex
 hulls of at most 64 vertices in `assets/collision/<stem>_<k>.stl`, made by CoACD with the settings committed there
@@ -350,10 +350,15 @@ both through. In every MJCF the visual geoms are `contype="0" conaffinity="0" gr
 for parts built into each other at the initial pose (every joint 0). The closed fingertips are such a pair on
 `linear_4310`/`crank_4310`/`flexible_4310`, because the tips flex, so a lone gripper excludes its only non-adjacent
 pair. [test_collision_models.py](i2rt/robots/tests/test_collision_models.py) holds the hulls, deviation, exclusions
-and agreement. The other arms are not covered yet: add their meshes to `MESHES` and follow the same steps. Until
-then `combine_arm_and_gripper_xml` leaves the gripper body's hulls non-colliding on an arm without hulls, whose links
-still collide as the convex hull of their whole visual mesh and would block valid wrist poses
-(`test_wrist_sweep_is_collision_free`). The viser views draw no group-3 geom.
+and agreement. `yam_pro` shares `yam` v1's hulls, and `mirror_arm_model.py` mirrors the right 7-DOF arm's onto the left
+one. A new arm needs hulls before it is composed with a gripper: a link without them collides as the convex hull of its
+whole visual mesh, which blocks valid wrist poses (`test_wrist_sweep_is_collision_free`). The viser views draw no
+group-3 geom.
+
+**Joint limits and dynamics** (`<limit effort velocity>`, `<dynamics>`) of the arms, the 4310 grippers and the stations
+come from [motor_params.yml](i2rt/robot_models/motor_params.yml): an arm joint's motor is its config's `motor_list` entry,
+so changing a motor there means updating the arm's URDF and README table.
+[test_joint_dynamics.py](i2rt/robots/tests/test_joint_dynamics.py) holds both to the file.
 
 ## URDF ↔ MJCF alignment pipeline (this branch's focus)
 
@@ -385,8 +390,8 @@ Shared math/FK helpers live in `.agents/skills/transform-onshape-urdf/scripts/ur
 - [test_urdf_mjcf_posed_alignment.py](i2rt/robots/tests/test_urdf_mjcf_posed_alignment.py) — the same idea at
   non-home joint configurations.
 
-`big_yam` is a special case in these tests: its MJCF models the fixed base as a static worldbody geom (no
-`base` body) and uses an opposite mount/axis convention, so parts of the comparison exclude it. The terminal
+`big_yam` is a special case in these tests: it uses an opposite mount/axis convention, so parts of the comparison
+exclude it. The terminal
 `gripper` body is a mount frame with placeholder inertia (`mass=1e-6`), so only its frame/axis is checked, not
 mass/COM/inertia.
 

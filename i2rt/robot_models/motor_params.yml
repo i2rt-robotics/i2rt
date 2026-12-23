@@ -1,8 +1,9 @@
-# Joint limits and dynamics for the sim-ready URDFs (sim-ready model requirements): yam v1, the 4310 grippers and the
+# Joint limits and dynamics for the sim-ready URDFs (sim-ready model requirements): the arms, the 4310 grippers and the
 # stations. i2rt/robot_models/motor_params.py reads this file; the URDF <limit>/<dynamics> values and the README
 # tables come from it, and i2rt/robots/tests/test_joint_dynamics.py holds them to it.
 #
-# Provenance: one bench-measured unit per motor type, bare motor (no arm, no load), output side, 2026-11-04.
+# Provenance: one bench-measured unit per motor type, bare motor (no arm, no load), output side; the GF43xx on
+# 2026-11-04, the GF6248 on 2026-08-24.
 # effort is the datasheet peak torque. velocity is the datasheet rated speed, as the requirements ask; it is not the
 # motor's maximum, and a real joint can briefly go faster. The driver's TMAX/VMAX registers are the MIT encoding ranges,
 # not joint limits. URDF has no armature field, so armature is documented in the READMEs only.
@@ -15,6 +16,12 @@ motors:
     damping: 0.0316  # N·m·s/rad
     friction: 0.673  # N·m
     armature: 0.0272  # kg·m²
+  GF6248_10:  # MotorType.DM6248 in the driver, gear ratio 48
+    effort: 95.0  # N·m
+    velocity: 3.979  # rad/s
+    damping: 0.0645  # N·m·s/rad
+    friction: 1.073  # N·m
+    armature: 0.149  # kg·m²
   GF4310_10:  # MotorType.DM4310 in the driver, gear ratio 10
     effort: 7.0  # N·m
     velocity: 18.01  # rad/s
@@ -22,13 +29,13 @@ motors:
     friction: 0.0657  # N·m
     armature: 0.00168  # kg·m²
 
-arm:  # yam v1
-  joint1: GF4340_10
-  joint2: GF4340_10
-  joint3: GF4340_10
-  joint4: GF4310_10
-  joint5: GF4310_10
-  joint6: GF4310_10
+# An arm joint's motor is its config's motor_list entry (i2rt/robots/config/<arm>_v<N>.yml), by driver MotorType. A
+# joint that config drives through a linkage (transmissions:) is reflected through n = d(motor angle)/d(joint angle) at
+# the middle of its range.
+driver_types:
+  DM4310: GF4310_10
+  DM4340: GF4340_10
+  DM6248: GF6248_10
 
 # Each gripper motor drives the leader finger through n = d(motor angle)/d(finger displacement), in rad/m. The
 # strokes come from the limiter block of i2rt/robots/config/<gripper>.yml.
