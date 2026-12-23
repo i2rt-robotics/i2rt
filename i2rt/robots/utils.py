@@ -453,13 +453,6 @@ def combine_arm_and_gripper_xml(
             # composed into the mount frame by hand below; everything else (geoms, sites, tip
             # bodies) is placed by the frame.
             frame.extend(deepcopy(child) for child in grip_body if child.tag != "inertial")
-            if arm_root.find(".//geom[@group='3']") is None:
-                # shortcut: an arm without hulls still collides through each link's whole visual mesh, whose
-                # convex hull reaches the gripper body's hulls at valid wrist poses; the body stays non-colliding
-                # there, as before hulls, until that arm gets hulls of its own. Its fingers still collide.
-                for hull in frame.findall("geom[@group='3']"):
-                    hull.set("contype", "0")
-                    hull.set("conaffinity", "0")
             mount_body.append(frame)
 
             grip_inertial = grip_body.find("inertial")

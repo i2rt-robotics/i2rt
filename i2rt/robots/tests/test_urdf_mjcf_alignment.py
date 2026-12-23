@@ -17,8 +17,6 @@ Notes on scope:
   - the terminal ``gripper`` body is the mount frame, not a physical link; its MJCF inertial is a
     placeholder (``mass=1e-6``), so only its *frame*/axis/range are checked, not mass/COM/inertia
     (the READMEs likewise show ``-`` for the mount).
-  - ``big_yam``'s MJCF models the fixed base as a static worldbody geom (no ``base`` body), so its
-    base mass/COM/inertia have no MJCF counterpart to compare; the base frame is the world origin.
 """
 
 from __future__ import annotations
@@ -223,7 +221,7 @@ def _load_arm_model(arm: ArmType) -> _ArmModel:
     frames: list[_Frame] = []
     inertials: list[_Inertial] = []
     for name in mjcf_bodies(n_arm):
-        if name not in mjcf_w:  # e.g. big_yam has no `base` body (fixed static geom)
+        if name not in mjcf_w:
             continue
         urdf_link = urdf_link_of[name]
         frames.append(_Frame(name, urdf_w[urdf_link], mjcf_w[name]))

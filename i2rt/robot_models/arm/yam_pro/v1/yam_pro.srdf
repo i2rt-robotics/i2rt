@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Self-collision exclusions for yam_pro, written by i2rt/robot_models/scripts/make_collision_hulls.py. The MJCF's <contact> excludes are the same
+     pairs. Adjacent: parent and child. Default: built into each other at the initial pose. -->
+<robot name="yam_pro">
+  <disable_collisions link1="base" link2="link1" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="link5" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="tip_left" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="tip_right" reason="Adjacent"/>
+  <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+  <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+  <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+  <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
+</robot>

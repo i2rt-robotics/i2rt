@@ -1,4 +1,4 @@
-"""The collision models (sim-ready model requirements): yam v1, the 4310 grippers and the stations.
+"""The collision models (sim-ready model requirements): the arms, the 4310 grippers and the stations.
 
 Their hulls come from i2rt/robot_models/scripts/make_collision_hulls.py. Each URDF's self-collision exclusions are
 the .srdf beside it, and its MJCF's <contact> holds the same pairs.
@@ -21,14 +21,16 @@ from i2rt.robot_models.scripts.make_collision_hulls import (
     MESHES,
     ROBOT_MODELS,
     SEED,
+    compile_urdf,
     deviation,
     hull_distance,
     hull_paths,
 )
 from i2rt.robots.utils import ArmType, GripperType, combine_arm_and_gripper_xml
 
+ARMS = [a for a in ArmType if a != ArmType.NO_ARM]
 MODELS = [  # path stems under robot_models: each has a .urdf, a .srdf and an .xml
-    "arm/yam/v1/yam",
+    *(f"arm/{a.family}/v{a.version}/{a.family}" for a in ARMS),
     "gripper/linear_4310/linear_4310",
     "gripper/linear_3507/linear_3507",  # the linear_4310's meshes byte for byte, so its hulls too
     "gripper/crank_4310/crank_4310",
@@ -40,12 +42,17 @@ MODELS = [  # path stems under robot_models: each has a .urdf, a .srdf and an .x
 # URDFs written by mjcf_to_urdf.py: test_gripper_urdf_mjcf_alignment already holds their collisions to the MJCF.
 GENERATED = {"gripper/linear_4310/linear_4310", "gripper/linear_3507/linear_3507", "gripper/crank_4310/crank_4310"}
 LINK_TO_BODY = {"gripper/flexible_4310/flexible_4310": {"base": "gripper"}}  # its ONShape URDF's root link
-# The closed fingertips, one model per tip mesh: the linear stations carry arm/yam/v1's own tips.
+# The closed fingertips, one model per tip mesh. The linear stations carry arm/yam/v1's own tips, so yam_pro's too; the
+# arm MJCFs leave the fingers to the gripper, so the other arms' own tips are checked in their URDFs.
 FINGERED = [
     "gripper/linear_4310/linear_4310",
     "gripper/crank_4310/crank_4310",
     "gripper/flexible_4310/flexible_4310",
     "station/yam_station_linear_4310_d405/yam_station_linear_4310_d405",
+    "arm/yam_ultra/v1/yam_ultra",
+    "arm/yam_ultra/v2/yam_ultra",
+    "arm/big_yam/v1/big_yam",
+    "arm/yam_7dof_left/v1/yam_7dof_left",
 ]
 HULLS = sorted(glob.glob(f"{ROBOT_MODELS}/**/collision/*.stl", recursive=True))
 MAX_STRUCTURE_P99 = 0.005  # m, visual -> collision and back
@@ -84,10 +91,32 @@ def test_hulls_follow_the_visual_mesh(mesh: str) -> None:
     assert np.percentile(reverse, 99) <= MAX_STRUCTURE_P99  # a hull bridging a recess adds a surface that isn't there
 
 
+def test_left_7dof_hulls_mirror_the_right() -> None:
+    """mirror_arm_model.py makes the left arm's hulls, not CoACD, so MESHES has only the right's; the same deviation
+    holds for both as long as they are mirror images."""
+
+    def hulls(arm: str) -> dict[str, np.ndarray]:
+        base = os.path.join(ROBOT_MODELS, "arm", arm, "v1")
+        meshes = ET.parse(os.path.join(base, f"{arm}.urdf")).getroot().findall("link/collision/geometry/mesh")
+        files = [os.path.join(base, m.get("filename")) for m in meshes]
+        return {os.path.basename(f): np.unique(trimesh.load(f, force="mesh").vertices, axis=0) for f in files}
+
+    left, right = hulls("yam_7dof_left"), hulls("yam_7dof_right")
+    assert left.keys() == right.keys()
+    for name, vertices in right.items():
+        np.testing.assert_array_equal(left[name], np.unique(vertices * [1, -1, 1], axis=0), err_msg=name)
+
+
 @pytest.mark.parametrize("stem", FINGERED)
 def test_fingertip_pads_follow_the_visual_mesh(stem: str) -> None:
     """Where the closed fingertips meet (every joint at 0), their hulls follow the pads within MAX_PAD_P95."""
-    model = mujoco.MjModel.from_xml_path(_xml(stem))
+    arm = stem.startswith("arm/")
+    model = (
+        compile_urdf(os.path.join(ROBOT_MODELS, stem + ".urdf"), visual=True)
+        if arm
+        else mujoco.MjModel.from_xml_path(_xml(stem))
+    )
+    hull_group = 0 if arm else 3  # MuJoCo's URDF reader puts <collision> in group 0; <visual> is group 1 in both
     data = mujoco.MjData(model)
     mujoco.mj_kinematics(model, data)
     fingers = [
@@ -107,13 +136,13 @@ def test_fingertip_pads_follow_the_visual_mesh(stem: str) -> None:
         facing = trimesh.sample.sample_surface(trimesh.util.concatenate(meshes(other, 1)), 400000, seed=SEED)[0]
         pad = surface[cKDTree(facing).query(surface)[0] < PAD_GAP]
         assert len(pad) > 100, f"{model.body(finger).name} does not meet {model.body(other).name} when closed"
-        deviation_ = np.abs(hull_distance(pad, meshes(finger, 3)))
+        deviation_ = np.abs(hull_distance(pad, meshes(finger, hull_group)))
         assert np.percentile(deviation_, 95) <= MAX_PAD_P95, model.body(finger).name
 
 
 @pytest.mark.parametrize(
     "xml",
-    [_xml(stem) for stem in MODELS] + [f"yam+{g.value}" for g in GripperType],
+    [_xml(stem) for stem in MODELS] + [f"{a.value}+{g.value}" for a in ARMS for g in GripperType],
     ids=lambda x: os.path.relpath(x, ROBOT_MODELS)[:-4] if x.endswith(".xml") else x,
 )
 def test_initial_pose_is_collision_free(xml: str) -> None:
@@ -121,9 +150,9 @@ def test_initial_pose_is_collision_free(xml: str) -> None:
     other are excluded, at most MAX_EXCLUDED of the non-adjacent ones where there is more than one."""
     parts = []
     if not xml.endswith(".xml"):
-        gripper = GripperType(xml.removeprefix("yam+"))
-        xml = combine_arm_and_gripper_xml(ArmType.YAM, gripper)
-        parts = [mujoco.MjModel.from_xml_path(p) for p in (ArmType.YAM.get_xml_path(), gripper.get_xml_path())]
+        arm, gripper = (kind(name) for kind, name in zip((ArmType, GripperType), xml.split("+"), strict=True))
+        xml = combine_arm_and_gripper_xml(arm, gripper)
+        parts = [mujoco.MjModel.from_xml_path(p) for p in (arm.get_xml_path(), gripper.get_xml_path())]
     model = mujoco.MjModel.from_xml_path(xml)
     if parts:  # composition keeps both sides' hulls, their groups and both <contact> sections
         assert (model.geom_group == 3).sum() == sum((p.geom_group == 3).sum() for p in parts)
@@ -181,7 +210,8 @@ def test_urdf_srdf_and_mjcf_agree(stem: str) -> None:
     if stem not in GENERATED:
         expected = {body: link_hulls[body] for body in body_hulls}
         if stem.startswith("arm/"):
-            expected["gripper"] = []  # the arm MJCF's terminal body is only the mount; composition adds a gripper
+            # the arm MJCF's terminal body is only the mount (composition adds a gripper), plus the 7-DOF's wrist section
+            expected["gripper"] = [h for h in expected["gripper"] if os.path.basename(h).startswith("wrist_")]
         assert {b: sorted(h) for b, h in body_hulls.items()} == expected
 
     parent = {j.find("child").get("link"): j.find("parent").get("link") for j in robot.iter("joint")}
@@ -195,10 +225,10 @@ def test_urdf_srdf_and_mjcf_agree(stem: str) -> None:
 
 
 @pytest.mark.parametrize("gripper", list(GripperType), ids=lambda g: g.value)
-@pytest.mark.parametrize("arm", [a for a in ArmType if a != ArmType.NO_ARM], ids=lambda a: a.value)
+@pytest.mark.parametrize("arm", ARMS, ids=lambda a: a.value)
 def test_wrist_sweep_is_collision_free(arm: ArmType, gripper: GripperType) -> None:
     """Across joint5's range, every other joint at 0, no non-adjacent pair penetrates: the control interfaces'
-    self-collision check would block that pose, and an arm without hulls of its own must not block it either."""
+    self-collision check would block that pose."""
     model = mujoco.MjModel.from_xml_path(combine_arm_and_gripper_xml(arm, gripper))
     data = mujoco.MjData(model)
     joint5 = model.joint("joint5")

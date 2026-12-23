@@ -11,27 +11,46 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from i2rt.robot_models.motor_params import JointDynamics, arm_joint, gripper_finger, transmission_ratio
+from i2rt.robot_models.motor_params import JointDynamics, arm_joint, gripper_finger, linkage_ratio, transmission_ratio
+from i2rt.robots.utils import ArmType, _load_arm_config
 
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "robot_models")
 FINGERS = ("joint7", "joint8")
 SIDES = ("left_", "right_")
-# URDF -> (gripper its fingers are, whether it has the yam v1 arm joints, joint-name prefixes, (leader, follower))
+FINGERS_7DOF = ("joint8", "joint9")
+ARMS = {f"arm/{a.family}/v{a.version}/{a.family}.urdf": a for a in ArmType if a != ArmType.NO_ARM}
+# URDF -> (gripper its fingers are, arm its arm joints are, joint-name prefixes, (leader, follower))
 MODELS = {
-    "arm/yam/v1/yam.urdf": ("linear_4310", True, ("",), FINGERS),
-    "gripper/linear_4310/linear_4310.urdf": ("linear_4310", False, ("",), FINGERS),
-    "gripper/crank_4310/crank_4310.urdf": ("crank_4310", False, ("",), FINGERS),
-    "gripper/flexible_4310/flexible_4310.urdf": ("flexible_4310", False, ("",), ("tip1", "tip2")),
-    "station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf": ("linear_4310", True, SIDES, FINGERS),
-    "station/yam_station_crank_4310_d405/yam_station_crank_4310_d405.urdf": ("crank_4310", True, SIDES, FINGERS),
-    "station/yambox_linear_4310_d405_mf118/yambox_linear_4310_d405_mf118.urdf": ("linear_4310", True, SIDES, FINGERS),
+    **{urdf: ("linear_4310", a, ("",), FINGERS_7DOF if "7dof" in urdf else FINGERS) for urdf, a in ARMS.items()},
+    "gripper/linear_4310/linear_4310.urdf": ("linear_4310", None, ("",), FINGERS),
+    "gripper/crank_4310/crank_4310.urdf": ("crank_4310", None, ("",), FINGERS),
+    "gripper/flexible_4310/flexible_4310.urdf": ("flexible_4310", None, ("",), ("tip1", "tip2")),
+    "station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf": (
+        "linear_4310",
+        ArmType.YAM,
+        SIDES,
+        FINGERS,
+    ),
+    "station/yam_station_crank_4310_d405/yam_station_crank_4310_d405.urdf": (
+        "crank_4310",
+        ArmType.YAM,
+        SIDES,
+        FINGERS,
+    ),
+    "station/yambox_linear_4310_d405_mf118/yambox_linear_4310_d405_mf118.urdf": (
+        "linear_4310",
+        ArmType.YAM,
+        SIDES,
+        FINGERS,
+    ),
 }
 
 
 def _expected(model: str) -> dict[str, JointDynamics]:
     """Every movable joint of ``model``; the follower finger moves through the coupling, so it carries no dynamics."""
-    gripper, has_arm, prefixes, (leader, follower) = MODELS[model]
-    joints = {f"joint{i}": arm_joint(f"joint{i}") for i in range(1, 7)} if has_arm else {}
+    gripper, arm, prefixes, (leader, follower) = MODELS[model]
+    names = [f"joint{i}" for i in range(1, len(_load_arm_config(arm).motor_list) + 1)] if arm else []
+    joints = {name: arm_joint(arm, name) for name in names}
     joints[leader] = gripper_finger(gripper)
     joints[follower] = dataclasses.replace(joints[leader], damping=0.0, friction=0.0, armature=0.0)
     return {prefix + name: dyn for prefix in prefixes for name, dyn in joints.items()}
@@ -49,6 +68,14 @@ def test_gripper_values_reflect_the_motor(gripper: str, n: float, values: tuple[
     """The reflected finger values, recomputed from the params file and the gripper configs, at 3-4 digits."""
     assert transmission_ratio(gripper) == pytest.approx(n, rel=1e-3)
     assert dataclasses.astuple(gripper_finger(gripper)) == pytest.approx(values, rel=2e-3)
+
+
+def test_joint6_values_reflect_the_motor_through_the_linkage() -> None:
+    """The 7-DOF arms' joint6 at mid-range, recomputed from the params file and the arm config, at 3-4 digits."""
+    for arm in (ArmType.YAM_7DOF_LEFT, ArmType.YAM_7DOF_RIGHT):
+        assert linkage_ratio(arm, "joint6") == pytest.approx(1.253, rel=1e-3)
+        values = (8.771, 14.37, 0.004836, 0.08232, 0.002638)
+        assert dataclasses.astuple(arm_joint(arm, "joint6")) == pytest.approx(values, rel=2e-3)
 
 
 @pytest.mark.parametrize("model", MODELS)
@@ -70,7 +97,7 @@ def test_urdf_limits_and_dynamics_match_the_params(model: str) -> None:
         assert got == pytest.approx(dataclasses.astuple(want)[:4], rel=1e-8), name
 
 
-@pytest.mark.parametrize("model", MODELS)
+@pytest.mark.parametrize("model", [m for m in MODELS if "7dof_left" not in m])  # its README defers to the right's
 def test_readme_table_matches_the_params(model: str) -> None:
     """The README's "Joint limits and dynamics" table, one row per joint, at the 4 significant digits it shows."""
     with open(os.path.join(MODELS_DIR, os.path.dirname(model), "README.md")) as f:

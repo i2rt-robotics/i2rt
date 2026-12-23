@@ -1,8 +1,8 @@
 """Joint limits and dynamics from motor_params.yml, the one source for the sim-ready URDF values.
 
-An arm joint takes its motor's values as is. A gripper's leader finger takes its motor's values reflected through the
-transmission n = d(motor angle)/d(finger displacement), assumed lossless: effort * n, velocity / n, friction * n,
-damping * n², armature * n².
+An arm joint takes its motor's values as is. A gripper's leader finger, and an arm joint behind a linkage (the 7-DOF
+arms' joint6), take their motor's values reflected through the transmission n = d(motor angle)/d(joint coordinate),
+assumed lossless: effort * n, velocity / n, friction * n, damping * n², armature * n².
 """
 
 import math
@@ -10,6 +10,8 @@ import os
 from dataclasses import dataclass
 
 import yaml
+
+from i2rt.robots.utils import ArmType, _load_arm_config
 
 PARAMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "motor_params.yml")
 _GRIPPER_CONFIG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "robots", "config")
@@ -31,10 +33,30 @@ def load_params() -> dict:
         return yaml.safe_load(f)
 
 
-def arm_joint(joint: str) -> JointDynamics:
-    """The yam v1 arm joint ``joint`` (``joint1``..``joint6``)."""
-    params = load_params()
-    return JointDynamics(**params["motors"][params["arm"][joint]])
+def _reflect(motor: str, n: float) -> JointDynamics:
+    values = JointDynamics(**load_params()["motors"][motor])
+    return JointDynamics(
+        effort=values.effort * n,
+        velocity=values.velocity / n,
+        damping=values.damping * n**2,
+        friction=values.friction * n,
+        armature=values.armature * n**2,
+    )
+
+
+def linkage_ratio(arm: ArmType, joint: str) -> float:
+    """n for ``joint`` of ``arm``: 1 for direct drive, the linkage's at the middle of the joint's range otherwise."""
+    linkage = _load_arm_config(arm).transmissions.get(int(joint.removeprefix("joint")) - 1)
+    if linkage is None:
+        return 1.0
+    middle = sum(linkage.joint_from_motor(end) for end in linkage.motor_range) / 2
+    return 1 / linkage.ratio(linkage.motor_from_joint(middle))
+
+
+def arm_joint(arm: ArmType, joint: str) -> JointDynamics:
+    """The arm joint ``joint`` (``joint1``, ...) of ``arm``."""
+    _, driver_type = _load_arm_config(arm).motor_list[int(joint.removeprefix("joint")) - 1]
+    return _reflect(load_params()["driver_types"][driver_type], linkage_ratio(arm, joint))
 
 
 def transmission_ratio(gripper: str) -> float:
@@ -55,12 +77,4 @@ def gripper_finger(gripper: str) -> JointDynamics | None:
     params = load_params()
     if gripper not in params["grippers"]:
         return None
-    motor = JointDynamics(**params["motors"][params["grippers"][gripper]["motor"]])
-    n = transmission_ratio(gripper)
-    return JointDynamics(
-        effort=motor.effort * n,
-        velocity=motor.velocity / n,
-        damping=motor.damping * n**2,
-        friction=motor.friction * n,
-        armature=motor.armature * n**2,
-    )
+    return _reflect(params["grippers"][gripper]["motor"], transmission_ratio(gripper))

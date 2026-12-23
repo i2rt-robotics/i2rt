@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Mirror a whole arm model about the world x-z plane (``y -> -y``).
 
-Produces the left-hand twin of a right-hand model: URDF, MJCF and every binary STL. This is not a
-stage of the ONShape alignment pipeline -- it runs *after* a model is finished, and re-runs whenever
-the source model changes so the two sides never drift apart.
+Produces the left-hand twin of a right-hand model: URDF, SRDF, MJCF and every binary STL, collision
+hulls included. This is not a stage of the ONShape alignment pipeline -- it runs *after* a model is
+finished, and re-runs whenever the source model changes so the two sides never drift apart.
 
 Why it is a separate script rather than a mode of the pipeline: a reflection has determinant -1, and
 nothing in ``urdf_align_lib`` accepts one. ``transform_origin`` round-trips through
@@ -292,14 +292,35 @@ def main(
         urdf_raw = f.read()
     with open(src_xml, encoding="utf-8") as f:
         xml_raw = f.read()
+    # A mirrored hull is the mirrored mesh's, so the hulls the source borrows from a gripper with byte-identical meshes
+    # become the destination's own, beside its other ones.
+    hulls = sorted(set(re.findall(r'filename="([^"]*/collision/[^"]*)"', urdf_raw)))
+    urdf_out = re.sub(r'filename="[^"]*/collision/', 'filename="assets/collision/', mirror_urdf(urdf_raw, hinges))
     with open(os.path.join(dst, f"{out_name}.urdf"), "w", encoding="utf-8") as f:
-        f.write(mirror_urdf(urdf_raw, hinges).replace(f'<robot name="{name_src}">', f'<robot name="{out_name}">'))
+        f.write(urdf_out.replace(f'<robot name="{name_src}">', f'<robot name="{out_name}">'))
     with open(os.path.join(dst, f"{out_name}.xml"), "w", encoding="utf-8") as f:
         f.write(mirror_mjcf(xml_raw, hinges).replace(f'<mujoco model="{name_src}">', f'<mujoco model="{out_name}">'))
     print(f"  wrote {out_name}.urdf, {out_name}.xml")
+    src_srdf = os.path.join(src, f"{name_src}.srdf")
+    if os.path.isfile(src_srdf):  # link pairs only: the mirror leaves them alone
+        with open(src_srdf, encoding="utf-8") as f:
+            srdf_raw = f.read()
+        with open(os.path.join(dst, f"{out_name}.srdf"), "w", encoding="utf-8") as f:
+            f.write(srdf_raw.replace(name_src, out_name))
+        print(f"  wrote {out_name}.srdf")
+
+    hull_dir = os.path.join(dst_assets, "collision")
+    shutil.rmtree(hull_dir, ignore_errors=True)  # a source hull that is gone must not survive here
+    if hulls:
+        os.makedirs(hull_dir)
+    for hull in hulls:
+        mirror_stl(os.path.join(src, hull), os.path.join(hull_dir, os.path.basename(hull)))
+    print(f"  wrote {len(hulls)} hulls to assets/collision")
 
     for mesh in sorted(os.listdir(os.path.join(src, "assets"))):
         src_mesh = os.path.join(src, "assets", mesh)
+        if os.path.isdir(src_mesh):  # collision/, done above
+            continue
         if not mesh.endswith(".stl"):
             shutil.copy2(src_mesh, os.path.join(dst_assets, mesh))
             continue
