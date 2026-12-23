@@ -17,7 +17,9 @@ Mapping:
 - site -> a fixed child link with the site's name
 - mesh geom -> `<collision>` when the geom collides in MJCF (the collision hulls), otherwise `<visual>`
 - `<contact><exclude>` -> the `.srdf` written beside the URDF, `Adjacent` for a parent and its child, else `Default`
-URDF requires effort and velocity limits, and the MJCFs carry none, so both are 1, as in the arm URDFs.
+Effort, velocity, damping and friction come from i2rt/robot_models/motor_params.yml for the grippers it covers; the
+follower finger (the one with a `<mimic>`) gets damping and friction 0, since it moves through the coupling. Any
+other gripper keeps effort and velocity 1: URDF requires them and the MJCFs carry none.
 """
 
 import os
@@ -26,6 +28,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import tyro
 
+from i2rt.robot_models.motor_params import gripper_finger
 from i2rt.robot_models.scripts.make_collision_hulls import srdf
 
 _JOINT_TYPES = {"slide": "prismatic", "hinge": "revolute"}
@@ -94,6 +97,7 @@ def convert(mjcf_path: str) -> str:
         mimics[eq.get("joint2")] = (eq.get("joint1"), 1 / c1, -c0 / c1)
 
     robot = ET.Element("robot", name=mjcf.get("model"))
+    finger = gripper_finger(mjcf.get("model"))
 
     def add_link(body: ET.Element, link: str, pose: np.ndarray) -> None:
         """Add ``body`` as ``link``; ``pose`` is the body's frame in the link's frame."""
@@ -150,7 +154,14 @@ def convert(mjcf_path: str) -> str:
                 ET.SubElement(joint_el, "child", link=child.get("name"))
                 ET.SubElement(joint_el, "axis", xyz=_fmt(_vec(joint.get("axis"), "0 0 1")))
                 lower, upper = _vec(joint.get("range"), "")
-                ET.SubElement(joint_el, "limit", effort="1", velocity="1", lower=_fmt([lower]), upper=_fmt([upper]))
+                effort, velocity = ("1", "1") if finger is None else (_fmt([finger.effort]), _fmt([finger.velocity]))
+                ET.SubElement(
+                    joint_el, "limit", effort=effort, velocity=velocity, lower=_fmt([lower]), upper=_fmt([upper])
+                )
+                if finger is not None:
+                    follower = joint.get("name") in mimics
+                    damping, friction = ("0", "0") if follower else (_fmt([finger.damping]), _fmt([finger.friction]))
+                    ET.SubElement(joint_el, "dynamics", damping=damping, friction=friction)
                 if joint.get("name") in mimics:
                     other, multiplier, offset = mimics[joint.get("name")]
                     ET.SubElement(joint_el, "mimic", joint=other, multiplier=_fmt([multiplier]), offset=_fmt([offset]))

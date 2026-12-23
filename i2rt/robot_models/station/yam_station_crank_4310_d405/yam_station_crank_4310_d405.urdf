@@ -1314,7 +1314,8 @@
         <axis xyz="-1 0 0" />
         <parent link="left_base" />
         <child link="left_link1" />
-        <limit effort="1" velocity="1" lower="-2.61799" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="-2.61799" upper="3.14159" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="left_joint2" type="revolute">
@@ -1322,7 +1323,8 @@
         <axis xyz="3.58252e-15 1 -3.2007e-16" />
         <parent link="left_link1" />
         <child link="left_link2" />
-        <limit effort="1" velocity="1" lower="-8.88178e-16" upper="3.66519" />
+        <limit effort="28" velocity="4.503" lower="-8.88178e-16" upper="3.66519" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="left_joint3" type="revolute">
@@ -1330,7 +1332,8 @@
         <axis xyz="4.54273e-15 1 1.04275e-14" />
         <parent link="left_link2" />
         <child link="left_link3" />
-        <limit effort="1" velocity="1" lower="0" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="0" upper="3.14159" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="left_joint4" type="revolute">
@@ -1338,7 +1341,8 @@
         <axis xyz="0 1 0" />
         <parent link="left_link3" />
         <child link="left_link4" />
-        <limit effort="1" velocity="1" lower="-1.69297" upper="1.5708" />
+        <limit effort="7" velocity="18.01" lower="-1.69297" upper="1.5708" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="left_joint5" type="revolute">
@@ -1346,7 +1350,8 @@
         <axis xyz="1 0 0" />
         <parent link="left_link4" />
         <child link="left_link5" />
-        <limit effort="1" velocity="1" lower="-1.5708" upper="1.5708" />
+        <limit effort="7" velocity="18.01" lower="-1.5708" upper="1.5708" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="left_joint6" type="revolute">
@@ -1354,7 +1359,8 @@
         <axis xyz="2.40808e-14 1.46014e-15 1" />
         <parent link="left_link5" />
         <child link="left_gripper" />
-        <limit effort="1" velocity="1" lower="-2.0944" upper="2.0944" />
+        <limit effort="7" velocity="18.01" lower="-2.0944" upper="2.0944" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="left_joint7" type="prismatic">
@@ -1362,7 +1368,8 @@
         <axis xyz="1 0 0" />
         <parent link="left_gripper" />
         <child link="left_tip_left" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="291.063805" velocity="0.43313527" lower="0" upper="0.0475" />
+        <dynamics damping="5.32514015" friction="2.73184172" />
     </joint>
 
     <joint name="left_joint8" type="prismatic">
@@ -1370,7 +1377,8 @@
         <axis xyz="-1 0 0" />
         <parent link="left_gripper" />
         <child link="left_tip_right" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="291.063805" velocity="0.43313527" lower="0" upper="0.0475" />
+        <dynamics damping="0" friction="0" />
         <mimic joint="left_joint7" multiplier="1" offset="0" />
     </joint>
 
@@ -2649,7 +2657,8 @@
         <axis xyz="-1 0 0" />
         <parent link="right_base" />
         <child link="right_link1" />
-        <limit effort="1" velocity="1" lower="-2.61799" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="-2.61799" upper="3.14159" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="right_joint2" type="revolute">
@@ -2657,7 +2666,8 @@
         <axis xyz="3.58252e-15 1 -3.2007e-16" />
         <parent link="right_link1" />
         <child link="right_link2" />
-        <limit effort="1" velocity="1" lower="-8.88178e-16" upper="3.66519" />
+        <limit effort="28" velocity="4.503" lower="-8.88178e-16" upper="3.66519" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="right_joint3" type="revolute">
@@ -2665,7 +2675,8 @@
         <axis xyz="4.54273e-15 1 1.04275e-14" />
         <parent link="right_link2" />
         <child link="right_link3" />
-        <limit effort="1" velocity="1" lower="0" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="0" upper="3.14159" />
+        <dynamics damping="0.0316" friction="0.673" />
     </joint>
 
     <joint name="right_joint4" type="revolute">
@@ -2673,7 +2684,8 @@
         <axis xyz="0 1 0" />
         <parent link="right_link3" />
         <child link="right_link4" />
-        <limit effort="1" velocity="1" lower="-1.69297" upper="1.5708" />
+        <limit effort="7" velocity="18.01" lower="-1.69297" upper="1.5708" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="right_joint5" type="revolute">
@@ -2681,7 +2693,8 @@
         <axis xyz="1 0 0" />
         <parent link="right_link4" />
         <child link="right_link5" />
-        <limit effort="1" velocity="1" lower="-1.5708" upper="1.5708" />
+        <limit effort="7" velocity="18.01" lower="-1.5708" upper="1.5708" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="right_joint6" type="revolute">
@@ -2689,7 +2702,8 @@
         <axis xyz="2.40808e-14 1.46014e-15 1" />
         <parent link="right_link5" />
         <child link="right_gripper" />
-        <limit effort="1" velocity="1" lower="-2.0944" upper="2.0944" />
+        <limit effort="7" velocity="18.01" lower="-2.0944" upper="2.0944" />
+        <dynamics damping="0.00308" friction="0.0657" />
     </joint>
 
     <joint name="right_joint7" type="prismatic">
@@ -2697,7 +2711,8 @@
         <axis xyz="1 0 0" />
         <parent link="right_gripper" />
         <child link="right_tip_left" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="291.063805" velocity="0.43313527" lower="0" upper="0.0475" />
+        <dynamics damping="5.32514015" friction="2.73184172" />
     </joint>
 
     <joint name="right_joint8" type="prismatic">
@@ -2705,7 +2720,8 @@
         <axis xyz="-1 0 0" />
         <parent link="right_gripper" />
         <child link="right_tip_right" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="291.063805" velocity="0.43313527" lower="0" upper="0.0475" />
+        <dynamics damping="0" friction="0" />
         <mimic joint="right_joint7" multiplier="1" offset="0" />
     </joint>
 

@@ -132,7 +132,8 @@
         <parent link="gripper" />
         <child link="tip_left" />
         <axis xyz="0 0 -1" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="968.210526" velocity="0.130209285" lower="0" upper="0.0475" />
+        <dynamics damping="58.9242735" friction="9.08734737" />
     </joint>
     <link name="tip_left">
         <inertial>
@@ -299,7 +300,8 @@
         <parent link="gripper" />
         <child link="tip_right" />
         <axis xyz="0 0 -1" />
-        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
+        <limit effort="968.210526" velocity="0.130209285" lower="0" upper="0.0475" />
+        <dynamics damping="0" friction="0" />
         <mimic joint="joint7" multiplier="1" offset="0" />
     </joint>
     <link name="tip_right">

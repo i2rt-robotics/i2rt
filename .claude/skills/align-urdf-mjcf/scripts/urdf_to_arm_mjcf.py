@@ -146,6 +146,7 @@ def _parse_urdf(path: str) -> tuple[dict, dict]:
             "axis": ax.get("xyz") if ax is not None else "0 0 1",
             "lower": lim.get("lower") if lim is not None else "0",
             "upper": lim.get("upper") if lim is not None else "0",
+            "effort": lim.get("effort") if lim is not None else "0",
         }
     return links, joints
 
@@ -191,6 +192,12 @@ def _arm_chain(joints: dict, dof: int) -> list[tuple[str, dict]]:
 def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[tuple[str, float]]]:
     links, joints = _parse_urdf(urdf_path)
     chain = _arm_chain(joints, dof)
+    # yam_pro and yam_ultra still carry the exports' effort="1"; as a torque range it would clamp the arm to 1 N·m
+    placeholder = [name for name, jd in chain if float(jd["effort"]) in (0, 1)]
+    if placeholder:
+        raise ValueError(
+            f"{urdf_path}: {', '.join(placeholder)} have no real <limit effort>; set it before generating"
+        )
     body_of = {
         "base": "base",
         **{jd["child"]: f"link{i}" if i < dof else "gripper" for i, (_, jd) in enumerate(chain, 1)},
@@ -242,7 +249,7 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
                 f'{ind(depth + 1)}<inertial pos="{li["xyz"]}" quat="{_gq(q)}" mass="{li["mass"]}" diaginertia="{_gq(diag)}"/>'
             )
             out.append(
-                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-{jd["effort"]} {jd["effort"]}"/>'
             )
             out.append(
                 f'{ind(depth + 1)}<geom pos="{lv["xyz"]}" quat="{_rpy_str_to_quat_str(lv["rpy"])}" type="mesh" rgba="{PALETTE.get(name, DEFAULT_RGBA)}" mesh="{name}"{VISUAL if collisions[name] else ""}/>'
@@ -251,7 +258,7 @@ def generate(urdf_path: str, model_name: str, dof: int = 6) -> tuple[str, list[t
         else:  # terminal mount: placeholder inertia, no geom
             out.append(f'{ind(depth + 1)}<inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>')
             out.append(
-                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-10 10"/>'
+                f'{ind(depth + 1)}<joint name="joint{i}" pos="0 0 0" axis="{jd["axis"]}" type="hinge" range="{jd["lower"]} {jd["upper"]}" actuatorfrcrange="-{jd["effort"]} {jd["effort"]}"/>'
             )
 
     for d in range(depth, 1, -1):
