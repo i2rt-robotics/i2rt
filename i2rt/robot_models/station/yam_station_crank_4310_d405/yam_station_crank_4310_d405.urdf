@@ -1362,7 +1362,7 @@
         <axis xyz="1 0 0" />
         <parent link="left_gripper" />
         <child link="left_tip_left" />
-        <limit effort="1" velocity="1" lower="0" upper="0.039574" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
     </joint>
 
     <joint name="left_joint8" type="prismatic">
@@ -1370,7 +1370,7 @@
         <axis xyz="-1 0 0" />
         <parent link="left_gripper" />
         <child link="left_tip_right" />
-        <limit effort="1" velocity="1" lower="0" upper="0.039574" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
         <mimic joint="left_joint7" multiplier="1" offset="0" />
     </joint>
 
@@ -2697,7 +2697,7 @@
         <axis xyz="1 0 0" />
         <parent link="right_gripper" />
         <child link="right_tip_left" />
-        <limit effort="1" velocity="1" lower="0" upper="0.039574" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
     </joint>
 
     <joint name="right_joint8" type="prismatic">
@@ -2705,7 +2705,7 @@
         <axis xyz="-1 0 0" />
         <parent link="right_gripper" />
         <child link="right_tip_right" />
-        <limit effort="1" velocity="1" lower="0" upper="0.039574" />
+        <limit effort="1" velocity="1" lower="0" upper="0.0475" />
         <mimic joint="right_joint7" multiplier="1" offset="0" />
     </joint>
 
