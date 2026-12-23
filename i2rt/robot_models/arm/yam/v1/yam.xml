@@ -101,7 +101,7 @@
       <geom pos="0.037496 0.046401 0.1875" quat="2.5973434669646147e-06 0.70710807985470336 2.5973530075574148e-06 -0.70710548250646599" type="mesh" mesh="base_9" contype="1" conaffinity="1" group="3"/>
       <body name="link1" pos="0 0 0.068" quat="2.5973434669646147e-06 0.70710807985470336 2.5973530075574148e-06 -0.70710548250646599">
         <inertial pos="-0.0233636 -0.00172503 -0.00727828" quat="-0.64524361769733818 -0.21204348917963081 0.19681281961670494 0.70708057995669871" mass="0.101218" diaginertia="4.7181498384517786e-05 0.00010625072855078136 0.0001349130730647009"/>
-        <joint name="joint1" pos="0 0 0" axis="-1 0 0" type="hinge" range="-2.61799 3.14159" actuatorfrcrange="-23.5 23.5"/>
+        <joint name="joint1" pos="0 0 0" axis="-1 0 0" type="hinge" range="-2.61799 3.14159" actuatorfrcrange="-28 28"/>
         <geom pos="-0.119501 -0.0464 -0.0374968" quat="1 0 0 0" type="mesh" rgba="0.72549 0.45098 0.317647 1" mesh="link1" contype="0" conaffinity="0" group="1"/>
         <geom pos="-0.119501 -0.0464 -0.0374968" quat="1 0 0 0" type="mesh" mesh="link1_0" contype="1" conaffinity="1" group="3"/>
         <geom pos="-0.119501 -0.0464 -0.0374968" quat="1 0 0 0" type="mesh" mesh="link1_1" contype="1" conaffinity="1" group="3"/>
@@ -121,7 +121,7 @@
         <geom pos="-0.119501 -0.0464 -0.0374968" quat="1 0 0 0" type="mesh" mesh="link1_15" contype="1" conaffinity="1" group="3"/>
         <body name="link2" pos="-0.0455 -0.0339 -0.02" quat="-1.3267948966775328e-06 0 0 0.99999999999911982">
           <inertial pos="0.000134495 -0.0331253 0.129165" quat="-2.3368140745090923e-05 0.70711781940433782 -0.00013679930974081877 0.70709572917726882" mass="1.46908" diaginertia="0.00080008827848097137 0.014599000706208605 0.014668600015310418"/>
-          <joint name="joint2" pos="0 0 0" axis="0 1 0" type="hinge" range="-8.88178e-16 3.66519" actuatorfrcrange="-23.5 23.5"/>
+          <joint name="joint2" pos="0 0 0" axis="0 1 0" type="hinge" range="-8.88178e-16 3.66519" actuatorfrcrange="-28 28"/>
           <geom pos="-0.0740001 -0.08025 -0.0174977" quat="1 0 0 0" type="mesh" rgba="0 0.4 0.6 1" mesh="link2" contype="0" conaffinity="0" group="1"/>
           <geom pos="-0.0740001 -0.08025 -0.0174977" quat="1 0 0 0" type="mesh" mesh="link2_0" contype="1" conaffinity="1" group="3"/>
           <geom pos="-0.0740001 -0.08025 -0.0174977" quat="1 0 0 0" type="mesh" mesh="link2_1" contype="1" conaffinity="1" group="3"/>
@@ -135,7 +135,7 @@
           <geom pos="-0.0740001 -0.08025 -0.0174977" quat="1 0 0 0" type="mesh" mesh="link2_9" contype="1" conaffinity="1" group="3"/>
           <body name="link3" pos="0 -0.0688 0.264" quat="-1.3267948966775328e-06 0 0 0.99999999999911982">
             <inertial pos="-0.0556042 -0.0340514 -0.135083" quat="0.6673095083601458 -0.084819836562637627 0.73417432797379689 0.092150265989044328" mass="0.982553" diaginertia="0.00087644191886574482 0.0076296046064632606 0.0076519794746709975"/>
-            <joint name="joint3" pos="0 0 0" axis="0 1 0" type="hinge" range="0 3.14159" actuatorfrcrange="-23.5 23.5"/>
+            <joint name="joint3" pos="0 0 0" axis="0 1 0" type="hinge" range="0 3.14159" actuatorfrcrange="-28 28"/>
             <geom pos="-0.0740003 -0.0813 -0.281499" quat="1 0 0 0" type="mesh" rgba="0.552941 0.580392 0.203922 1" mesh="link3" contype="0" conaffinity="0" group="1"/>
             <geom pos="-0.0740003 -0.0813 -0.281499" quat="1 0 0 0" type="mesh" mesh="link3_0" contype="1" conaffinity="1" group="3"/>
             <geom pos="-0.0740003 -0.0813 -0.281499" quat="1 0 0 0" type="mesh" mesh="link3_1" contype="1" conaffinity="1" group="3"/>

@@ -7,7 +7,9 @@ in scope, generated or hand-kept, and the README tables, against the params file
 import dataclasses
 import os
 import re
+import runpy
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import pytest
 
@@ -83,6 +85,18 @@ def test_mjcf_torque_range_is_the_urdf_effort(model: str) -> None:
     # an arm MJCF leaves the fingers, last in its URDF, to the gripper's
     for limits, effort in zip(ranges, efforts, strict=False):
         assert [float(v) for v in limits.split()] == pytest.approx([-effort, effort])
+
+
+@pytest.mark.parametrize("skill_root", [".agents", ".claude"])
+def test_mjcf_generator_refuses_placeholder_effort(tmp_path: Path, skill_root: str) -> None:
+    """The generator turns effort into the torque range, so an effort="1" URDF must not come out as ±1 N·m."""
+    script = os.path.join(MODELS_DIR, "../..", skill_root, "skills/align-urdf-mjcf/scripts/urdf_to_arm_mjcf.py")
+    with open(os.path.join(MODELS_DIR, "arm/yam/v1/yam.urdf")) as f:
+        placeholder = re.sub(r'effort="[^"]*"', 'effort="1"', f.read())
+    urdf = tmp_path / "yam.urdf"
+    urdf.write_text(placeholder)
+    with pytest.raises(ValueError, match="joint1, joint2, joint3, joint4, joint5, joint6 have no real"):
+        runpy.run_path(script)["generate"](str(urdf), "yam")
 
 
 @pytest.mark.parametrize("model", MODELS)

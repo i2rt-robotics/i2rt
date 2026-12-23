@@ -984,7 +984,7 @@
         <axis xyz="-1 0 0" />
         <parent link="base" />
         <child link="link1" />
-        <limit effort="23.5" velocity="4.503" lower="-2.61799" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="-2.61799" upper="3.14159" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint2" type="revolute">
@@ -992,7 +992,7 @@
         <axis xyz="0 1 0" />
         <parent link="link1" />
         <child link="link2" />
-        <limit effort="23.5" velocity="4.503" lower="-8.88178e-16" upper="3.66519" />
+        <limit effort="28" velocity="4.503" lower="-8.88178e-16" upper="3.66519" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint3" type="revolute">
@@ -1000,7 +1000,7 @@
         <axis xyz="0 1 0" />
         <parent link="link2" />
         <child link="link3" />
-        <limit effort="23.5" velocity="4.503" lower="0" upper="3.14159" />
+        <limit effort="28" velocity="4.503" lower="0" upper="3.14159" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint4" type="revolute">

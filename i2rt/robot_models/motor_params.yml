@@ -3,11 +3,14 @@
 # tables come from it, and i2rt/robots/tests/test_joint_dynamics.py holds them to it.
 #
 # Provenance: one bench-measured unit per motor type, bare motor (no arm, no load), output side, 2026-11-04.
-# effort is the datasheet peak torque and velocity the datasheet rated speed. The driver's TMAX/VMAX registers are
-# the MIT encoding ranges, not joint limits. URDF has no armature field, so armature is documented in the READMEs only.
+# effort is the datasheet peak torque. velocity is the datasheet rated speed, as the requirements ask; it is not the
+# motor's maximum, and a real joint can briefly go faster. The driver's TMAX/VMAX registers are the MIT encoding ranges,
+# not joint limits. URDF has no armature field, so armature is documented in the READMEs only.
+# Datasheets: https://doc.i2rt.com/products/motor-gf43x40-10 (GF4340_10: 28 N·m, 43 RPM) and
+# https://doc.i2rt.com/products/motor-gf43x10-10 (GF4310_10: 7 N·m, 172 RPM).
 motors:
   GF4340_10:  # MotorType.DM4340 in the driver, gear ratio 40
-    effort: 23.5  # N·m
+    effort: 28.0  # N·m
     velocity: 4.503  # rad/s
     damping: 0.0316  # N·m·s/rad
     friction: 0.673  # N·m
