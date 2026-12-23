@@ -134,7 +134,7 @@ def test_fingertip_pads_follow_the_visual_mesh(stem: str) -> None:
     for finger, other in [p for pair in pairs for p in (pair, pair[::-1])]:
         surface = trimesh.sample.sample_surface_even(trimesh.util.concatenate(meshes(finger, 1)), 20000, seed=SEED)[0]
         facing = trimesh.sample.sample_surface(trimesh.util.concatenate(meshes(other, 1)), 400000, seed=SEED)[0]
-        pad = surface[cKDTree(facing).query(surface)[0] < PAD_GAP]
+        pad = surface[cKDTree(facing).query(surface, distance_upper_bound=PAD_GAP)[0] < PAD_GAP]
         assert len(pad) > 100, f"{model.body(finger).name} does not meet {model.body(other).name} when closed"
         deviation_ = np.abs(hull_distance(pad, meshes(finger, hull_group)))
         assert np.percentile(deviation_, 95) <= MAX_PAD_P95, model.body(finger).name

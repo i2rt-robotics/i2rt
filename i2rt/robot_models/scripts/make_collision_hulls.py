@@ -148,7 +148,12 @@ def hull_distance(points: np.ndarray, hulls: list[trimesh.Trimesh]) -> np.ndarra
     for k, hull in enumerate(hulls):
         todo = ~inside & (planes[:, k] < distance)  # only hulls whose lower bound can beat the best so far
         if todo.any():
-            distance[todo] = np.minimum(distance[todo], trimesh.proximity.closest_point_naive(hull, points[todo])[1])
+            # every point against every face, in mm: in metres closest_point's absolute tolerance takes the wrong
+            # region of a small triangle
+            query = np.repeat(points[todo] * 1000, len(hull.faces), axis=0)
+            near = trimesh.triangles.closest_point(np.tile(hull.triangles * 1000, (todo.sum(), 1, 1)), query)
+            nearest = np.linalg.norm(near - query, axis=1).reshape(-1, len(hull.faces)).min(axis=1) / 1000
+            distance[todo] = np.minimum(distance[todo], nearest)
     return np.where(inside, planes.min(axis=1), distance)  # inside: minus the depth in the deepest hull
 
 
