@@ -45,4 +45,4 @@ grippers:
   crank_4310:
     motor: GF4310_10
     transmission: crank
-    crank_angle: 1.5707963267948966  # rad, mid-stroke (90°); n rises to about 400 rad/m at the closed end
+    crank_angle: 1.5707963267948966  # rad, mid-stroke (90°); n rises to about 299 rad/m at the closed end

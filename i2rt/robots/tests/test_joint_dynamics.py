@@ -43,9 +43,9 @@ def _expected(model: str) -> dict[str, JointDynamics]:
 @pytest.mark.parametrize(
     ("gripper", "n", "values"),
     [
-        ("linear_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
-        ("flexible_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
-        ("crank_4310", 55.64, (389.5, 0.3237, 9.53, 3.66, 5.20)),
+        ("linear_4310", 138.3, (968.2, 0.1302, 58.92, 9.09, 32.14)),
+        ("flexible_4310", 138.3, (968.2, 0.1302, 58.92, 9.09, 32.14)),
+        ("crank_4310", 41.58, (291.1, 0.4331, 5.33, 2.73, 2.90)),
     ],
 )
 def test_gripper_values_reflect_the_motor(gripper: str, n: float, values: tuple[float, ...]) -> None:

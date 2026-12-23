@@ -1032,15 +1032,15 @@
         <axis xyz="0 1 0" />
         <parent link="gripper" />
         <child link="tip_left" />
-        <limit effort="958.125" velocity="0.131579909" lower="-0.04695" upper="4.60927e-15" />
-        <dynamics damping="57.7030781" friction="8.9926875" />
+        <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="4.60927e-15" />
+        <dynamics damping="58.9242735" friction="9.08734737" />
     </joint>
     <joint name="joint8" type="prismatic">
         <origin xyz="-0.0445119 0.0239931 0.0566829" rpy="-3.141592653589784 0 1.5707963267949003" />
         <axis xyz="0 -1 0" />
         <parent link="gripper" />
         <child link="tip_right" />
-        <limit effort="958.125" velocity="0.131579909" lower="-0.04695" upper="0" />
+        <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="0" />
         <dynamics damping="0" friction="0" />
         <mimic joint="joint7" multiplier="1" offset="0" />
     </joint>

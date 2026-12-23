@@ -84,8 +84,8 @@ it. The joint ranges are unchanged. URDF has no armature field, so armature is l
 | `{side}_joint4` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
 | `{side}_joint5` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
 | `{side}_joint6` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
-| `{side}_joint7` | GF4310_10, n = 136.9 rad/m | 958.1 N | 0.1316 m/s | 57.7 N·s/m | 8.993 N | 31.47 kg |
-| `{side}_joint8` | follows `{side}_joint7` | 958.1 N | 0.1316 m/s | 0 N·s/m | 0 N | 0 kg |
+| `{side}_joint7` | GF4310_10, n = 138.3 rad/m | 968.2 N | 0.1302 m/s | 58.92 N·s/m | 9.087 N | 32.14 kg |
+| `{side}_joint8` | follows `{side}_joint7` | 968.2 N | 0.1302 m/s | 0 N·s/m | 0 N | 0 kg |
 
 Source and limits:
 
