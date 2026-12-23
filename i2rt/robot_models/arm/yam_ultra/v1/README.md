@@ -187,4 +187,5 @@ Source and limits:
 - The fingers are `linear_4310`'s. The leader takes the gripper motor's values through n = d(motor angle)/d(finger
   displacement), as in [its README](../../../gripper/linear_4310/README.md); the follower moves through the coupling, so
   the leader carries all of the dynamics.
-- At runtime `get_yam_robot`'s `limit_gripper_force` caps grip force at 50 N.
+- At runtime `get_yam_robot`'s `limit_gripper_force` caps the grip at 50 N per finger, which is 100 N of leader effort
+  in the table above.

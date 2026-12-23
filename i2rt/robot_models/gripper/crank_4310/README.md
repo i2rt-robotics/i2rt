@@ -22,4 +22,5 @@ Source and limits:
 - `crank_4310`'s transmission is a crank: finger x = r (cos θc − cos θ), with
   r = gripper_stroke / (2 (cos θc − cos θo)) from the limiter block of `i2rt/robots/config/crank_4310.yml`, so
   n = 1 / (r sin θ). The values are for mid-stroke (θ = 90°); n rises to about 400 rad/m at the closed end.
-- At runtime `get_yam_robot`'s `limit_gripper_force` caps grip force at 50 N.
+- At runtime `get_yam_robot`'s `limit_gripper_force` caps the grip at 25 N per finger, which is 50 N of leader effort
+  in the table above.
