@@ -109,3 +109,33 @@ its optical axis.
 The wrist camera hangs off `joint6`'s output by a single fixed joint, so this transform holds at
 every arm configuration. Because both arms carry the same mount and the same base orientation, it is
 also side-independent.
+
+## Joint limits and dynamics
+
+Effort and velocity of each `<limit>` and the `<dynamics>` in `yambox_linear_4310_d405_mf118.urdf`, from
+[`motor_params.yml`](../../motor_params.yml) (sim-ready model requirements); `test_joint_dynamics.py` holds the URDF and this table to
+it. The joint ranges are unchanged. URDF has no armature field, so armature is listed here only. Both arms carry the same values; `{side}` is `left` or `right`.
+
+| Joint | Motor | Effort | Velocity | Damping | Friction | Armature |
+|---|---|---|---|---|---|---|
+| `{side}_joint1` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `{side}_joint2` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `{side}_joint3` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `{side}_joint4` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
+| `{side}_joint5` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
+| `{side}_joint6` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
+| `{side}_joint7` | GF4310_10, n = 136.9 rad/m | 958.1 N | 0.1316 m/s | 57.7 N·s/m | 8.993 N | 31.47 kg |
+| `{side}_joint8` | follows `{side}_joint7` | 958.1 N | 0.1316 m/s | 0 N·s/m | 0 N | 0 kg |
+
+Source and limits:
+
+- One unit per motor type, measured 2026-11-04 as a bare motor at the output side.
+- Effort is the datasheet peak torque and velocity the datasheet rated speed. The driver's TMAX/VMAX registers are
+  encoding ranges, not joint limits.
+- `GF4340_10` is the driver's `DM4340` (gear ratio 40), `GF4310_10` its `DM4310` (ratio 10).
+- The leader finger takes the gripper motor's values through n = d(motor angle)/d(finger displacement): effort·n,
+  velocity/n, friction·n, damping·n², armature·n². This assumes a lossless transmission and leaves out the mechanism's
+  own friction. The follower finger moves through the coupling, so the leader carries all of the dynamics.
+- `linear_4310`'s transmission is linear: n = motor_stroke / (gripper_stroke / 2), from the limiter block of
+  `i2rt/robots/config/linear_4310.yml`.
+- At runtime `get_yam_robot`'s `limit_gripper_force` caps grip force at 50 N.

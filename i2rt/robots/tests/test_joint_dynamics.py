@@ -1,0 +1,84 @@
+"""Joint limits and dynamics of the sim-ready URDFs against i2rt/robot_models/motor_params.yml.
+
+Generated gripper URDFs are held to the generator by test_gripper_urdf_mjcf_alignment.py; these tests check every URDF
+in scope, generated or hand-kept, and the README tables, against the params file.
+"""
+
+import dataclasses
+import os
+import re
+import xml.etree.ElementTree as ET
+
+import pytest
+
+from i2rt.robot_models.motor_params import JointDynamics, arm_joint, gripper_finger, transmission_ratio
+
+MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "robot_models")
+FINGERS = ("joint7", "joint8")
+SIDES = ("left_", "right_")
+# URDF -> (gripper its fingers are, whether it has the yam v1 arm joints, joint-name prefixes, (leader, follower))
+MODELS = {
+    "arm/yam/v1/yam.urdf": ("linear_4310", True, ("",), FINGERS),
+    "gripper/linear_4310/linear_4310.urdf": ("linear_4310", False, ("",), FINGERS),
+    "gripper/crank_4310/crank_4310.urdf": ("crank_4310", False, ("",), FINGERS),
+    "gripper/flexible_4310/flexible_4310.urdf": ("flexible_4310", False, ("",), ("tip1", "tip2")),
+    "station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf": ("linear_4310", True, SIDES, FINGERS),
+    "station/yam_station_crank_4310_d405/yam_station_crank_4310_d405.urdf": ("crank_4310", True, SIDES, FINGERS),
+    "station/yambox_linear_4310_d405_mf118/yambox_linear_4310_d405_mf118.urdf": ("linear_4310", True, SIDES, FINGERS),
+}
+
+
+def _expected(model: str) -> dict[str, JointDynamics]:
+    """Every movable joint of ``model``; the follower finger moves through the coupling, so it carries no dynamics."""
+    gripper, has_arm, prefixes, (leader, follower) = MODELS[model]
+    joints = {f"joint{i}": arm_joint(f"joint{i}") for i in range(1, 7)} if has_arm else {}
+    joints[leader] = gripper_finger(gripper)
+    joints[follower] = dataclasses.replace(joints[leader], damping=0.0, friction=0.0, armature=0.0)
+    return {prefix + name: dyn for prefix in prefixes for name, dyn in joints.items()}
+
+
+@pytest.mark.parametrize(
+    ("gripper", "n", "values"),
+    [
+        ("linear_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
+        ("flexible_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
+        ("crank_4310", 55.64, (389.5, 0.3237, 9.53, 3.66, 5.20)),
+    ],
+)
+def test_gripper_values_reflect_the_motor(gripper: str, n: float, values: tuple[float, ...]) -> None:
+    """The reflected finger values, recomputed from the params file and the gripper configs, at 3-4 digits."""
+    assert transmission_ratio(gripper) == pytest.approx(n, rel=1e-3)
+    assert dataclasses.astuple(gripper_finger(gripper)) == pytest.approx(values, rel=2e-3)
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_urdf_limits_and_dynamics_match_the_params(model: str) -> None:
+    path = os.path.join(MODELS_DIR, model)
+    with open(path) as f:
+        text = f.read()
+    assert 'effort="1"' not in text and 'velocity="1"' not in text, "placeholder limit left"
+    movable = [j for j in ET.fromstring(text).iter("joint") if j.get("type") != "fixed"]
+    expected = _expected(model)
+    assert sorted(j.get("name") for j in movable) == sorted(expected)
+    for joint in movable:
+        limit, dynamics, want = joint.find("limit"), joint.find("dynamics"), expected[joint.get("name")]
+        name = joint.get("name")
+        assert float(limit.get("effort")) > 0 and float(limit.get("velocity")) > 0, name
+        assert float(dynamics.get("damping")) >= 0 and float(dynamics.get("friction")) >= 0, name
+        got = [float(el.get(field)) for el, field in ((limit, "effort"), (limit, "velocity"))]
+        got += [float(dynamics.get(field)) for field in ("damping", "friction")]
+        assert got == pytest.approx(dataclasses.astuple(want)[:4], rel=1e-8), name
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_readme_table_matches_the_params(model: str) -> None:
+    """The README's "Joint limits and dynamics" table, one row per joint, at the 4 significant digits it shows."""
+    with open(os.path.join(MODELS_DIR, os.path.dirname(model), "README.md")) as f:
+        section = f.read().split("## Joint limits and dynamics\n", 1)[1].split("\n## ", 1)[0]
+    rows = re.findall(r"^\| `([^`]+)` \|[^|]*\|(.*)\|$", section, re.M)
+    expected = {name: dyn for name, dyn in _expected(model).items() if not name.startswith("right_")}
+    assert sorted(name.replace("{side}_", "left_") for name, _ in rows) == sorted(expected)
+    for name, cells in rows:
+        got = [float(cell.split()[0]) for cell in cells.split("|")]
+        want = dataclasses.astuple(expected[name.replace("{side}_", "left_")])
+        assert got == pytest.approx(want, rel=1e-3), name
