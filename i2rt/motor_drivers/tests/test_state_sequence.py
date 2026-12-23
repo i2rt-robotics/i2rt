@@ -102,6 +102,19 @@ def test_wait_times_out_when_no_round_lands() -> None:
     assert chain.wait_for_new_state(0.01) is False
 
 
+def test_another_reader_does_not_hide_a_round_from_the_waiter() -> None:
+    chain = _chain()
+    frame = [FeedbackFrameInfo(m, "0x1", "", 0.0, 0.0, 0.0, 30.0, 30.0) for m, _ in MOTOR_LIST]
+    chain._feedback_time = np.zeros(len(MOTOR_LIST))
+    chain._publish(frame)
+    chain.read_states()  # the control loop reads round 1
+    chain._publish(frame)  # round 2 lands
+    other = threading.Thread(target=chain.read_states)  # and a gripper sampler reads it first
+    other.start()
+    other.join()
+    assert chain.wait_for_new_state(0.01), "round 2 was read by another thread only; the control loop still owes it"
+
+
 def test_a_frame_keeps_its_arrival_time_while_the_next_round_is_on_the_bus() -> None:
     chain = _chain()
     round_two_started, finish = threading.Event(), threading.Event()

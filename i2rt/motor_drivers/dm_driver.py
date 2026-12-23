@@ -370,10 +370,12 @@ class MotorChain(Protocol):
 
 
 class DMChainCanInterface(MotorChain):
-    # Feedback rounds completed so far, and the round the last read_states() returned. A consumer that
-    # waits for a round newer than the one it read runs once per round and never reads a frame twice.
+    # Feedback rounds completed so far. A consumer that waits for a round newer than the one it read runs
+    # once per round and never reads a frame twice.
     state_seq: int = 0
-    read_seq: int = 0
+    # The round each thread's last read_states() returned. Per thread, so a second reader of the chain (a
+    # gripper sampler, a monitor) cannot mark a round as read for the control loop.
+    _read_seqs: Optional[Dict[int, int]] = None
     # Arrival times that belong to `state`; `_feedback_time` is overwritten while the next round is on the bus.
     _state_time: Optional[np.ndarray] = None
 
@@ -654,8 +656,13 @@ class DMChainCanInterface(MotorChain):
             self.state_seq += 1
             self._new_state.notify_all()
 
+    @property
+    def read_seq(self) -> int:
+        """The round the calling thread's last read_states() returned."""
+        return (self._read_seqs or {}).get(threading.get_ident(), 0)
+
     def wait_for_new_state(self, timeout: float) -> bool:
-        """Block until a feedback round newer than the last one read has landed. False on timeout."""
+        """Block until a round newer than the calling thread's last read has landed. False on timeout."""
         with self._new_state:
             return self._new_state.wait_for(lambda: self.state_seq != self.read_seq, timeout)
 
@@ -746,7 +753,9 @@ class DMChainCanInterface(MotorChain):
         # the age is enormous rather than falsely fresh -- the safe direction.
         with self.state_lock:
             stamps = self._state_time if self._state_time is not None else np.zeros(len(self.motor_list))
-            self.read_seq = self.state_seq
+            if self._read_seqs is None:
+                self._read_seqs = {}
+            self._read_seqs[threading.get_ident()] = self.state_seq
             for idx in range(len(self.motor_list)):
                 state = self.state[idx]
                 motor_infos.append(
