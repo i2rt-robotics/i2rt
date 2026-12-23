@@ -7,7 +7,9 @@ in scope, generated or hand-kept, and the README tables, against the params file
 import dataclasses
 import os
 import re
+import runpy
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import pytest
 
@@ -66,9 +68,9 @@ def _expected(model: str) -> dict[str, JointDynamics]:
 @pytest.mark.parametrize(
     ("gripper", "n", "values"),
     [
-        ("linear_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
-        ("flexible_4310", 136.9, (958.1, 0.1316, 57.70, 8.99, 31.47)),
-        ("crank_4310", 55.64, (389.5, 0.3237, 9.53, 3.66, 5.20)),
+        ("linear_4310", 138.3, (968.2, 0.1302, 58.92, 9.09, 32.14)),
+        ("flexible_4310", 138.3, (968.2, 0.1302, 58.92, 9.09, 32.14)),
+        ("crank_4310", 41.58, (291.1, 0.4331, 5.33, 2.73, 2.90)),
     ],
 )
 def test_gripper_values_reflect_the_motor(gripper: str, n: float, values: tuple[float, ...]) -> None:
@@ -118,6 +120,18 @@ def test_mjcf_torque_range_is_the_urdf_effort(model: str) -> None:
     for joint in limited:
         effort = efforts[joint.get("name")]
         assert [float(v) for v in joint.get("actuatorfrcrange").split()] == pytest.approx([-effort, effort])
+
+
+@pytest.mark.parametrize("skill_root", [".agents", ".claude"])
+def test_mjcf_generator_refuses_placeholder_effort(tmp_path: Path, skill_root: str) -> None:
+    """The generator turns effort into the torque range, so an effort="1" URDF must not come out as ±1 N·m."""
+    script = os.path.join(MODELS_DIR, "../..", skill_root, "skills/align-urdf-mjcf/scripts/urdf_to_arm_mjcf.py")
+    with open(os.path.join(MODELS_DIR, "arm/yam/v1/yam.urdf")) as f:
+        placeholder = re.sub(r'effort="[^"]*"', 'effort="1"', f.read())
+    urdf = tmp_path / "yam.urdf"
+    urdf.write_text(placeholder)
+    with pytest.raises(ValueError, match="joint1, joint2, joint3, joint4, joint5, joint6 have no real"):
+        runpy.run_path(script)["generate"](str(urdf), "yam")
 
 
 @pytest.mark.parametrize("model", [m for m in MODELS if "7dof_left" not in m])  # its README defers to the right's

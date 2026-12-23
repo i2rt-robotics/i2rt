@@ -8,8 +8,8 @@ it. The joint ranges are unchanged. URDF has no armature field, so armature is l
 
 | Joint | Motor | Effort | Velocity | Damping | Friction | Armature |
 |---|---|---|---|---|---|---|
-| `joint7` | GF4310_10, n = 55.64 rad/m | 389.5 N | 0.3237 m/s | 9.534 N·s/m | 3.655 N | 5.2 kg |
-| `joint8` | follows `joint7` | 389.5 N | 0.3237 m/s | 0 N·s/m | 0 N | 0 kg |
+| `joint7` | GF4310_10, n = 41.58 rad/m | 291.1 N | 0.4331 m/s | 5.325 N·s/m | 2.732 N | 2.905 kg |
+| `joint8` | follows `joint7` | 291.1 N | 0.4331 m/s | 0 N·s/m | 0 N | 0 kg |
 
 Source and limits:
 
@@ -21,6 +21,6 @@ Source and limits:
   own friction. The follower finger moves through the coupling, so the leader carries all of the dynamics.
 - `crank_4310`'s transmission is a crank: finger x = r (cos θc − cos θ), with
   r = gripper_stroke / (2 (cos θc − cos θo)) from the limiter block of `i2rt/robots/config/crank_4310.yml`, so
-  n = 1 / (r sin θ). The values are for mid-stroke (θ = 90°); n rises to about 400 rad/m at the closed end.
+  n = 1 / (r sin θ). The values are for mid-stroke (θ = 90°); n rises to about 299 rad/m at the closed end.
 - At runtime `get_yam_robot`'s `limit_gripper_force` caps the grip at 25 N per finger, which is 50 N of leader effort
   in the table above.

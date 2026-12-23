@@ -2402,7 +2402,7 @@
         <parent link="link2" />
         <child link="link3" />
         <axis xyz="0 0 -1" />
-        <limit effort="23.5" velocity="4.503" lower="-1.832596" upper="1.832596" />
+        <limit effort="28" velocity="4.503" lower="-1.832596" upper="1.832596" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint4" type="revolute">
@@ -2410,7 +2410,7 @@
         <parent link="link3" />
         <child link="link4" />
         <axis xyz="0 0 1" />
-        <limit effort="23.5" velocity="4.503" lower="-2.0944" upper="2.0944" />
+        <limit effort="28" velocity="4.503" lower="-2.0944" upper="2.0944" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint5" type="revolute">
@@ -2418,7 +2418,7 @@
         <parent link="link4" />
         <child link="link5" />
         <axis xyz="0 0 -1" />
-        <limit effort="23.5" velocity="4.503" lower="-1.8326" upper="1.8326" />
+        <limit effort="28" velocity="4.503" lower="-1.8326" upper="1.8326" />
         <dynamics damping="0.0316" friction="0.673" />
     </joint>
     <joint name="joint6" type="revolute">
@@ -2442,15 +2442,15 @@
         <parent link="gripper" />
         <child link="tip_left" />
         <axis xyz="0 0 -1" />
-        <limit effort="958.125" velocity="0.131579909" lower="0" upper="0.0475" />
-        <dynamics damping="57.7030781" friction="8.9926875" />
+        <limit effort="968.210526" velocity="0.130209285" lower="0" upper="0.0475" />
+        <dynamics damping="58.9242735" friction="9.08734737" />
     </joint>
     <joint name="joint9" type="prismatic">
         <origin xyz="-0.1255839 -0.0236041 0.0706989" rpy="4.24264237431e-06 0 -1.57079632679" />
         <parent link="gripper" />
         <child link="tip_right" />
         <axis xyz="0 0 -1" />
-        <limit effort="958.125" velocity="0.131579909" lower="0" upper="0.0475" />
+        <limit effort="968.210526" velocity="0.130209285" lower="0" upper="0.0475" />
         <dynamics damping="0" friction="0" />
         <mimic joint="joint8" multiplier="1" offset="0" />
     </joint>

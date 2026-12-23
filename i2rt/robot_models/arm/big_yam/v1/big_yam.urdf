@@ -1005,8 +1005,8 @@
     <parent link="gripper"/>
     <child link="tip_right"/>
     <axis xyz="0 0 1"/>
-    <limit effort="958.125" velocity="0.131579909" lower="-0.0475" upper="0"/>
-    <dynamics damping="57.7030781" friction="8.9926875"/>
+    <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="0"/>
+    <dynamics damping="58.9242735" friction="9.08734737"/>
   </joint>
   <!-- Link tip_left -->
   <link name="tip_left">
@@ -1176,7 +1176,7 @@
     <parent link="gripper"/>
     <child link="tip_left"/>
     <axis xyz="0 0 1"/>
-    <limit effort="958.125" velocity="0.131579909" lower="-0.0475" upper="0"/>
+    <limit effort="968.210526" velocity="0.130209285" lower="-0.0475" upper="0"/>
     <dynamics damping="0" friction="0"/>
     <mimic joint="joint7" multiplier="1" offset="0"/>
   </joint>
@@ -1204,7 +1204,7 @@
     <parent link="link3"/>
     <child link="link4"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="23.5" velocity="4.503" lower="-1.69297" upper="1.5708"/>
+    <limit effort="28" velocity="4.503" lower="-1.69297" upper="1.5708"/>
     <dynamics damping="0.0316" friction="0.673"/>
   </joint>
   <!-- Joint from link2 to link3 -->
@@ -1213,7 +1213,7 @@
     <parent link="link2"/>
     <child link="link3"/>
     <axis xyz="0 0 1"/>
-    <limit effort="23.5" velocity="4.503" lower="0" upper="3.01942"/>
+    <limit effort="28" velocity="4.503" lower="0" upper="3.01942"/>
     <dynamics damping="0.0316" friction="0.673"/>
   </joint>
   <!-- Joint from link1 to link2 -->

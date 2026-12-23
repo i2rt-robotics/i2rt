@@ -264,13 +264,13 @@ it. The joint ranges are unchanged. URDF has no armature field, so armature is l
 |---|---|---|---|---|---|---|
 | `joint1` | GF6248_10 | 95 N·m | 3.979 rad/s | 0.0645 N·m·s/rad | 1.073 N·m | 0.149 kg·m² |
 | `joint2` | GF6248_10 | 95 N·m | 3.979 rad/s | 0.0645 N·m·s/rad | 1.073 N·m | 0.149 kg·m² |
-| `joint3` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
-| `joint4` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
-| `joint5` | GF4340_10 | 23.5 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint3` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint4` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
+| `joint5` | GF4340_10 | 28 N·m | 4.503 rad/s | 0.0316 N·m·s/rad | 0.673 N·m | 0.0272 kg·m² |
 | `joint6` | GF4310_10, n = 1.253 | 8.771 N·m | 14.37 rad/s | 0.004836 N·m·s/rad | 0.08232 N·m | 0.002638 kg·m² |
 | `joint7` | GF4310_10 | 7 N·m | 18.01 rad/s | 0.00308 N·m·s/rad | 0.0657 N·m | 0.00168 kg·m² |
-| `joint8` | GF4310_10, n = 136.9 rad/m | 958.1 N | 0.1316 m/s | 57.7 N·s/m | 8.993 N | 31.47 kg |
-| `joint9` | follows `joint8` | 958.1 N | 0.1316 m/s | 0 N·s/m | 0 N | 0 kg |
+| `joint8` | GF4310_10, n = 138.3 rad/m | 968.2 N | 0.1302 m/s | 58.92 N·s/m | 9.087 N | 32.14 kg |
+| `joint9` | follows `joint8` | 968.2 N | 0.1302 m/s | 0 N·s/m | 0 N | 0 kg |
 
 Source and limits:
 
