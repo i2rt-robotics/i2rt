@@ -60,6 +60,7 @@ def _chain(silent: Optional[List[int]] = None) -> DMChainCanInterface:
     chain.state_lock.__enter__ = MagicMock(return_value=None)
     chain.state_lock.__exit__ = MagicMock(return_value=False)
     chain.channel = "test"
+    chain._new_state = MagicMock()
     chain._feedback_time = None
     return chain
 
@@ -76,7 +77,7 @@ def test_timestamps_come_from_arrival_not_from_the_read() -> None:
     times, and no age ever grew.
     """
     chain = _chain()
-    chain._set_commands(_commands())
+    chain._publish(chain._set_commands(_commands()))
     first = [info.timestamp for info in chain.read_states()]
     second = [info.timestamp for info in chain.read_states()]
     assert first == second, "timestamp advanced without new feedback"
@@ -86,7 +87,7 @@ def test_timestamps_come_from_arrival_not_from_the_read() -> None:
 def test_a_silent_motor_stops_advancing_while_the_others_continue() -> None:
     """The fault the watchdog exists for: one motor quiet, the rest of the chain healthy."""
     chain = _chain()
-    chain._set_commands(_commands())
+    chain._publish(chain._set_commands(_commands()))
     before = [info.timestamp for info in chain.read_states()]
 
     # Motor 3 goes quiet. _set_commands raises when it reaches that motor, so the two ahead of it

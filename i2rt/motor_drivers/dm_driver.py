@@ -370,6 +370,15 @@ class MotorChain(Protocol):
 
 
 class DMChainCanInterface(MotorChain):
+    # Feedback rounds completed so far. A consumer that waits for a round newer than the one it read runs
+    # once per round and never reads a frame twice.
+    state_seq: int = 0
+    # The round each thread's last read_states() returned. Per thread, so a second reader of the chain (a
+    # gripper sampler, a monitor) cannot mark a round as read for the control loop.
+    _read_seqs: Optional[Dict[int, int]] = None
+    # Arrival times that belong to `state`; `_feedback_time` is overwritten while the next round is on the bus.
+    _state_time: Optional[np.ndarray] = None
+
     def __init__(
         self,
         motor_list: List[Tuple[int, str]],
@@ -461,6 +470,7 @@ class DMChainCanInterface(MotorChain):
         self.state = None
         self._feedback_time: Optional[np.ndarray] = None
         self.state_lock = threading.Lock()
+        self._new_state = threading.Condition(self.state_lock)
         self._report_interval = report_interval
         self._rate_recorder = RateRecorder(name=self, report_interval=report_interval)
 
@@ -624,9 +634,7 @@ class DMChainCanInterface(MotorChain):
                             logger.error(f"motor errors: {errors}")
                             raise Exception(f"motor errors detected: {errors}, stopping control loop")
 
-                    with self.state_lock:
-                        self.state = motor_feedback
-                        self._update_absolute_positions(motor_feedback)
+                    self._publish(motor_feedback)
                     if self.same_bus_device_driver is not None:
                         time.sleep(0.001)
                         with self.same_bus_device_lock:
@@ -638,6 +646,25 @@ class DMChainCanInterface(MotorChain):
                     logger.error("DM Error in control loop: %s", e)
                     self.running = False
                     raise e
+
+    def _publish(self, motor_feedback: List[MotorInfo]) -> None:
+        """Swap in a completed round: its frames and their arrival times under one lock."""
+        with self._new_state:
+            self.state = motor_feedback
+            self._state_time = self._feedback_time.copy()
+            self._update_absolute_positions(motor_feedback)
+            self.state_seq += 1
+            self._new_state.notify_all()
+
+    @property
+    def read_seq(self) -> int:
+        """The round the calling thread's last read_states() returned."""
+        return (self._read_seqs or {}).get(threading.get_ident(), 0)
+
+    def wait_for_new_state(self, timeout: float) -> bool:
+        """Block until a round newer than the calling thread's last read has landed. False on timeout."""
+        with self._new_state:
+            return self._new_state.wait_for(lambda: self.state_seq != self.read_seq, timeout)
 
     def _try_recover_motors(self, motor_feedback: Optional[List[MotorInfo]] = None, max_retries: int = 3) -> bool:
         """Attempt to recover motors that report errors.
@@ -674,9 +701,7 @@ class DMChainCanInterface(MotorChain):
                     motor_feedback = self._set_commands(self.commands)
                     if all(fb.error_code == "0x1" for fb in motor_feedback):
                         logger.warning("All motors recovered successfully")
-                        with self.state_lock:
-                            self.state = motor_feedback
-                            self._update_absolute_positions(motor_feedback)
+                        self._publish(motor_feedback)
                         return True
             except RuntimeError:
                 continue
@@ -707,6 +732,9 @@ class DMChainCanInterface(MotorChain):
                 )
             except Exception as e:
                 logger.error(f"{idx}th motor at DMChainCanInterface {self} failed with info {motor_info}")
+                # The round is lost, but a watchdog still has to tell the silent motor from the ones that answered.
+                with self.state_lock:
+                    self._state_time = self._feedback_time.copy()
                 raise e
 
             # Stamp when *this* motor answered, not when the caller later reads the batch. A
@@ -723,8 +751,11 @@ class DMChainCanInterface(MotorChain):
         # actually arrived; a motor that has gone quiet keeps its old stamp and its age grows,
         # which is exactly what a watchdog keys off. Before a first reply the array is zero, so
         # the age is enormous rather than falsely fresh -- the safe direction.
-        stamps = self._feedback_time if self._feedback_time is not None else np.zeros(len(self.motor_list))
         with self.state_lock:
+            stamps = self._state_time if self._state_time is not None else np.zeros(len(self.motor_list))
+            if self._read_seqs is None:
+                self._read_seqs = {}
+            self._read_seqs[threading.get_ident()] = self.state_seq
             for idx in range(len(self.motor_list)):
                 state = self.state[idx]
                 motor_infos.append(

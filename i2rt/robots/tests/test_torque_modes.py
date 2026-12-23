@@ -207,6 +207,24 @@ def test_a_dead_control_loop_releases_the_motors_and_stops_the_chain(die: Any, e
     np.testing.assert_array_equal(chain.released[0], np.full(N_MOTORS, 5.0))
 
 
+def test_a_chain_that_stops_while_the_loop_waits_is_not_updated_again() -> None:
+    """Waiting for the next feedback round must not end in one more update on the dead chain's last frame."""
+    chain = SimpleNamespace(running=True, set_commands=lambda *_args, **_gains: None)
+
+    def stop_instead_of_publishing(_timeout: float) -> bool:
+        chain.running = False
+        return False
+
+    chain.wait_for_new_state = stop_instead_of_publishing
+    robot = _dying_robot(chain)
+    updates = []
+    robot.update = lambda: updates.append(1)
+    with pytest.raises(RuntimeError, match="motor chain is not running"):
+        robot.start_server()
+
+    assert len(updates) == 2, "start_server updates once before the loop and once in it"
+
+
 def test_a_chain_without_a_direct_release_gets_the_frame_while_it_still_runs() -> None:
     """Sim and EtherCAT chains have no ``release_and_stop``: the frame is handed over before the chain stops."""
     sent = []
