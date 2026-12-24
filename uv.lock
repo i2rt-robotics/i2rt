@@ -539,7 +539,7 @@ wheels = [
 
 [[package]]
 name = "i2rt"
-version = "1.1.2"
+version = "1.4.11"
 source = { editable = "." }
 dependencies = [
     { name = "click" },

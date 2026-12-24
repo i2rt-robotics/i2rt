@@ -4,10 +4,11 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "i2rt"
-version = "1.1.2"
+version = "1.4.11"
 readme = "README.md"
 requires-python = ">=3.10"
-dynamic = ["description"]
+description = "A Python client library for interacting with I2RT products — designed for learning-based robotics, teleoperation, and real-world deployment."
+license = { file = "LICENSE" }
 dependencies = [
     "click<8.2.0",
     # crcmod-plus is a maintained fork that installs into the `crcmod` namespace, so code still does `import crcmod`.
