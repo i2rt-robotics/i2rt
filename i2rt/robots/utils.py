@@ -23,6 +23,11 @@ _CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config")
 
 logger = logging.getLogger(__name__)
 
+# Unloaded closing speed of a force-capped gripper, jaw opening in m/s; drive friction makes the real one lower.
+# The jaws carry the rotor's inertia into the object, about 8 kg seen through the transmission, so a torque cap
+# alone still overshoots on contact.
+FORCE_CAPPED_GRIPPER_SPEED = 0.03
+
 
 # ---------------------------------------------------------------------------
 # Per-gripper hardware config — loaded from YAML at runtime.
@@ -713,6 +718,22 @@ class GripperType(enum.Enum):
             lim["sign"],
             fn,
         )
+
+    def get_force_cap(self, arm_type: "ArmType", max_force: float) -> tuple[float, float]:
+        """Motor torque cap (Nm) and damping (Nm s/rad) that keep the grip under ``max_force`` (N).
+
+        The torque is the lossless one, with no friction allowance: drive friction only lowers the grip a given
+        motor torque produces. The damping limits the closing speed to ``FORCE_CAPPED_GRIPPER_SPEED``.
+        """
+        if not (np.isfinite(max_force) and max_force > 0):
+            raise ValueError(f"max_gripper_force must be a positive number of newtons, got {max_force}")
+        lim = _load_gripper_config(self.value, arm_type).limiter_params
+        if lim is None or lim["force_torque_map"] != "linear":
+            # A crank's torque per newton falls toward zero at the closed end, so no single torque caps its force.
+            raise ValueError(f"max_gripper_force needs a linear gripper, not {self.value}")
+        metres_per_rad = lim["gripper_stroke"] / lim["motor_stroke"]
+        max_torque = max_force * metres_per_rad
+        return max_torque, max_torque * metres_per_rad / FORCE_CAPPED_GRIPPER_SPEED
 
 
 # CLI-facing choice types, read off the registry rather than listed by hand: a `--arm` that spelled
