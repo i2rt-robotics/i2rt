@@ -117,6 +117,8 @@ def _get_gripper_only_robot(
     motor_command_callback: Optional[Callable[[MotorCommandSample], None]] = None,
     enable_auto_recovery: bool = False,
     max_gripper_force: Optional[float] = None,
+    gripper_kp: Optional[float] = None,
+    gripper_kd: Optional[float] = None,
 ) -> "Robot":
     """Create a gripper-only robot (no arm).
 
@@ -126,7 +128,9 @@ def _get_gripper_only_robot(
         sim: If True, return a SimRobot instead of connecting to real hardware.
         enable_auto_recovery: If True, the motor chain tries to clean+re-enable errored motors in its
             control loop instead of failing fast. Defaults to False (fail-fast).
-        max_gripper_force: Hard cap on the grip force (N); see :func:`get_yam_robot`.
+        max_gripper_force: Cap on the grip force (N); see :func:`get_yam_robot`.
+        gripper_kp: Optional gripper kp override. Defaults to gripper_type's default.
+        gripper_kd: Optional gripper kd override. Defaults to gripper_type's default.
     """
     if gripper_type == GripperType.NO_GRIPPER:
         raise ValueError("gripper_type cannot be NO_GRIPPER when arm_type is NO_ARM")
@@ -158,9 +162,11 @@ def _get_gripper_only_robot(
 
     # --- Real hardware path ---------------------------------------------------
     motor_type = gripper_type.get_motor_type(nominal_arm)
-    gripper_kp, gripper_kd = gripper_type.get_motor_kp_kd(nominal_arm)
+    default_kp, default_kd = gripper_type.get_motor_kp_kd(nominal_arm)
     if max_gripper_force is not None:
-        _, gripper_kd = gripper_type.get_force_cap(nominal_arm, max_gripper_force)
+        _, default_kd = gripper_type.get_force_cap(nominal_arm, max_gripper_force)
+    gripper_kp = default_kp if gripper_kp is None else gripper_kp
+    gripper_kd = default_kd if gripper_kd is None else gripper_kd
     direction = gripper_type.get_motor_direction(nominal_arm)
 
     motor_list = [[0x07, motor_type]]
@@ -361,11 +367,13 @@ def get_yam_robot(
             tracks the tool pose of the commanded joints and reaches the joints themselves only
             through the nullspace, so from a singular pose -- the hanging home pose is one -- it
             can settle in another IK branch with the tool where it was sent.
-        max_gripper_force: Hard cap on the grip force (N), linear grippers in ``"pd"`` mode only. Caps the
+        max_gripper_force: Cap on the grip force (N), linear grippers in ``"pd"`` mode only. Caps the
             gripper motor's torque on every control cycle, in place of the 50 N limiter that acts only after a
             stall, and replaces the default gripper kd with one that closes at ``FORCE_CAPPED_GRIPPER_SPEED`` at
-            most. An explicit ``gripper_kd`` is kept: a lower one closes faster and overshoots the cap more on
-            contact. ``None`` (default) changes nothing. Ignored in sim mode.
+            most. First contact with a very rigid object can pass the cap for a moment (29 N simulated for a cap
+            of 20 N). An explicit ``gripper_kd`` is kept: a lower one closes faster and overshoots the cap more on
+            contact. The start-up sweep keeps to the same force and speed, and raises if the jaws do not cross
+            their stroke. ``None`` (default) changes nothing. Ignored in sim mode.
         ethercat_bus: this arm's slice of an EtherCAT master shared with other arms, for an
             ``ecat:`` channel; :func:`get_yam_robots` opens it, after this arm's startup checks.
     """
@@ -398,6 +406,8 @@ def get_yam_robot(
             motor_command_callback=motor_command_callback,
             enable_auto_recovery=enable_auto_recovery,
             max_gripper_force=max_gripper_force,
+            gripper_kp=gripper_kp,
+            gripper_kd=gripper_kd,
         )
 
     with_teaching_handle = gripper_type.is_teaching_handle

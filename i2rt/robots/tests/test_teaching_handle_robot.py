@@ -143,9 +143,10 @@ def test_real_motorized_gripper_only_robot_builds_and_takes_commands(monkeypatch
     """
     monkeypatch.setattr(get_robot, "DMChainCanInterface", partial(_FakeChain, joint6_motor=0.0))
     monkeypatch.setattr(motor_chain_robot, "detect_gripper_limits", lambda *_, **__: (0.0, 1.0))
-    robot = get_yam_robot(arm_type=ArmType.NO_ARM, gripper_type=GripperType.LINEAR_4310)
+    robot = get_yam_robot(arm_type=ArmType.NO_ARM, gripper_type=GripperType.LINEAR_4310, gripper_kd=0.2)
     try:
         assert robot.num_dofs() == 1
+        assert robot.get_robot_info()["kd"] == [0.2]
         robot.command_joint_pos(np.array([0.5]))
         assert robot.get_observations()["joint_pos"].shape == (0,)
     finally:

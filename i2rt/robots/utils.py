@@ -735,6 +735,10 @@ class GripperType(enum.Enum):
         max_torque = max_force * metres_per_rad
         return max_torque, max_torque * metres_per_rad / FORCE_CAPPED_GRIPPER_SPEED
 
+    def get_motor_stroke(self, arm_type: "ArmType") -> float:
+        """A linear gripper's nominal motor travel between its two stops (rad)."""
+        return _load_gripper_config(self.value, arm_type).limiter_params["motor_stroke"]
+
 
 # CLI-facing choice types, read off the registry rather than listed by hand: a `--arm` that spelled
 # its own options would silently omit a newly registered arm, which is exactly the half-registration
@@ -998,6 +1002,7 @@ def detect_gripper_limits(
     max_duration: float = 2.0,
     position_threshold: float = 0.01,
     check_interval: float = 0.1,
+    gripper_kd: float = 0.0,
 ) -> Tuple[float, float]:
     """
     Detect gripper limits by applying test torques and monitoring position changes.
@@ -1012,6 +1017,8 @@ def detect_gripper_limits(
         max_duration: Maximum test duration for each direction (s)
         position_threshold: Minimum position change to consider motor still moving (rad)
         check_interval: Time interval between checks (s)
+        gripper_kd: Damping of the gripper motor, which limits the jaws to test_torque / gripper_kd (rad/s). The
+            default leaves them free to speed up until they hit a stop.
 
     Returns:
         List of detected limits [limit1, limit2]
@@ -1039,11 +1046,11 @@ def detect_gripper_limits(
     positions.append(initial_pos)
     logger.info(f"Gripper calibration starting from position: {initial_pos:.4f}")
 
-    # The gripper is the one motor left in pure torque mode, so it can travel to its mechanical stops.
+    # The gripper is the one motor without a position hold, so it can travel to its mechanical stops.
     hold_kp = np.asarray(hold_kp, dtype=float).copy()
     hold_kd = np.asarray(hold_kd, dtype=float).copy()
     hold_kp[gripper_index] = 0.0
-    hold_kd[gripper_index] = 0.0
+    hold_kd[gripper_index] = gripper_kd
 
     # Test both directions
     for direction in [1, -1]:
