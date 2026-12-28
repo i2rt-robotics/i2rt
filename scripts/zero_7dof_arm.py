@@ -10,7 +10,7 @@ Ported from the bench zeroing tool. Run it on the arm's CAN channel with nothing
 - ``dir-test``: push each joint gently toward + for 3 s and bring it back. Watch which way it turns: + is toward
   the joint's upper limit in the model (joint2: the +205 deg end). A joint that turns the other way is fixed in
   the config's ``directions``, never in the motor firmware.
-- ``home``: ease every joint to 0 and release.
+- ``home``: ease the arm to ``HOME`` (joint4 at 90 deg, every other joint at 0) and release.
 
     python scripts/zero_7dof_arm.py --arm yam_7dof_right --channel can0 --mode dir-test
     python scripts/zero_7dof_arm.py --arm yam_7dof_right --channel can0 --mode zero
@@ -40,6 +40,7 @@ ABORT_ERR = 0.6  # rad of tracking error on any motor aborts
 SHORT = np.radians(60.0)  # stalling this far short of the back-off means the joint pushed the wrong way
 OVERTRAVEL = np.radians(70.0)  # this far past the back-off without a stall aborts
 STAGES = [[0, 2, 3, 4, 5, 6], [1]]
+HOME = np.radians([0.0, 0.0, 0.0, 90.0, 0.0, 0.0, 0.0])  # forearm horizontal, off the hanging singularity
 DT = 0.01
 
 
@@ -184,7 +185,7 @@ def main(
                 hold.move({j: start}, 0.1)
                 print(f"joint{j + 1}: moved {np.degrees(pos - start):+.1f} deg" + (" (stalled)" if stalled else ""))
         else:
-            hold.move(dict.fromkeys(range(n_arm), 0.0), 0.3)
+            hold.move(dict(enumerate(HOME)), 0.3)
     finally:
         chain.set_commands(np.zeros(len(motor_list)), get_state=False)  # release
         time.sleep(0.05)
