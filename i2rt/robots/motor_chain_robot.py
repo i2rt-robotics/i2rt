@@ -36,6 +36,10 @@ logger = logging.getLogger(__name__)
 # above its upper one. Kept clear of that dead point, where the ratio already falls toward zero.
 TRANSMISSION_MOTOR_MARGIN = np.radians(3.0)
 
+# Least share of the configured motor_stroke a force-capped start-up sweep must cover. Healthy grippers were measured
+# at 79 to 86 %, depending on the fingertips, and a sweep that stopped part way at 65 %.
+MIN_SWEPT_STROKE = 0.75
+
 
 @dataclass
 class JointStates:
@@ -116,6 +120,9 @@ class MotorChainRobot(Robot):
     # same reason as above: None until the loop dies, never an AttributeError.
     _server_error: Optional[BaseException] = None
 
+    # Cap on the gripper motor's torque (Nm), from max_gripper_force; None leaves it uncapped.
+    _max_gripper_torque: Optional[float] = None
+
     def __init__(
         self,
         motor_chain: MotorChain,
@@ -151,6 +158,7 @@ class MotorChainRobot(Robot):
         motor_command_callback: Optional[Callable[["MotorCommandSample"], None]] = None,
         set_realtime_and_pin_callback: Optional[Callable[[int], None]] = None,
         enable_auto_recovery: Optional[bool] = None,  # None: inherit motor_chain's setting; True/False: override it
+        max_gripper_force: Optional[float] = None,  # cap on the grip force (N); replaces limit_gripper_force
     ) -> None:
         # Set up CPU pinning and real-time scheduling if requested
         if pinned_cpu is not None and set_realtime_and_pin_callback is not None:
@@ -203,6 +211,22 @@ class MotorChainRobot(Robot):
             f"coulomb_friction length {len(self._coulomb_friction)} != motor_chain length {len(motor_chain)}"
         )
 
+        sweep_kd = 0.0
+        if max_gripper_force is not None:
+            if gripper_index is None:
+                raise ValueError("max_gripper_force needs a gripper")
+            self._max_gripper_torque, cap_kd = gripper_type.get_force_cap(arm_type, max_gripper_force)
+            # The stall limiter acts only after a stall and adds a friction allowance on top of its force.
+            limit_gripper_force = -1
+            # The calibration sweep pushes on whatever is between the jaws too, so it gets the same limits: the cap,
+            # and the damping that holds the sweep's own torque to the same speed.
+            test_torque = min(test_torque, self._max_gripper_torque)
+            sweep_kd = cap_kd * test_torque / self._max_gripper_torque
+            # Time to cross the stroke at the lowest speed the sweep does not take for a stop.
+            motor_stroke = gripper_type.get_motor_stroke(arm_type)
+            test_duration = max(test_duration, motor_stroke * check_interval / position_threshold)
+        self._max_gripper_force = max_gripper_force
+
         if gripper_index is not None:
             assert gripper_index == len(motor_chain) - 1, (
                 "Gripper index should be the last one, but got {gripper_index}"
@@ -225,8 +249,18 @@ class MotorChainRobot(Robot):
                     max_duration=test_duration,
                     position_threshold=position_threshold,
                     check_interval=check_interval,
+                    gripper_kd=sweep_kd,
                 )
                 gripper_limits = np.array(detected_limits)
+                if max_gripper_force is not None:
+                    swept = abs(gripper_limits[1] - gripper_limits[0])
+                    if swept < MIN_SWEPT_STROKE * motor_stroke:
+                        motor_chain.close()
+                        raise RuntimeError(
+                            f"the start-up sweep moved the gripper motor {swept:.2f} rad of its {motor_stroke:.2f} rad "
+                            f"stroke. Clear the jaws and restart; if they are clear, max_gripper_force="
+                            f"{max_gripper_force:g} N is too low to overcome the drive friction."
+                        )
                 logger.info(f"Gripper limits auto-detected: {gripper_limits}")
             elif gripper_limits is None:
                 raise ValueError(
@@ -396,6 +430,7 @@ class MotorChainRobot(Robot):
         }
         if self._gripper_index is not None:
             info["limit_gripper_effort"] = self._limit_gripper_force
+            info["max_gripper_force"] = self._max_gripper_force
         return info
 
     def start_server(self) -> None:
@@ -460,6 +495,22 @@ class MotorChainRobot(Robot):
         if not self.motor_chain.running:
             raise RuntimeError(f"{self}: motor_chain_robot's motor chain is not running, exiting the robot server")
 
+    def _cap_gripper_torque(self, motor_torques: np.ndarray, commands: JointCommands) -> None:
+        """Hold the gripper command, in place, to ``_max_gripper_torque``.
+
+        The motor closes its own PD loop, so a torque clip alone leaves kp * position error unbounded. A command
+        over the cap is sent as the cap itself, a plain torque with no stiffness. The motor's damping stays on: it
+        only opposes motion, and it is what limits the closing speed.
+        """
+        idx = self._gripper_index
+        pos = self.remapper.to_robot_joint_pos_space(self._joint_state.pos)[idx]
+        push = motor_torques[idx] + commands.kp[idx] * (commands.pos[idx] - pos) + commands.kd[idx] * commands.vel[idx]
+        if abs(push) <= self._max_gripper_torque:
+            return
+        motor_torques[idx] = np.sign(push) * self._max_gripper_torque
+        commands.kp[idx] = 0.0
+        commands.vel[idx] = 0.0
+
     def update(self) -> None:
         """Update the robot.
 
@@ -481,7 +532,6 @@ class MotorChainRobot(Robot):
             for idx, linkage in self._transmissions.items():
                 motor_torques[idx] *= linkage.ratio(linkage.motor_from_joint(self._joint_state.pos[idx]))
             motor_torques = np.clip(motor_torques, -self._clip_motor_torque, self._clip_motor_torque)
-            self._last_motor_torques = motor_torques.copy()
 
             if self._gripper_index is not None:
                 if self._limit_gripper_force > 0 and self._joint_state is not None:
@@ -509,6 +559,9 @@ class MotorChainRobot(Robot):
                     max(self._gripper_limits),
                 )
                 self._last_gripper_command_qpos = joint_commands.pos[self._gripper_index]
+                if self._max_gripper_torque is not None:
+                    self._cap_gripper_torque(motor_torques, joint_commands)
+            self._last_motor_torques = motor_torques.copy()
             self._update_joint_state(motor_torques, joint_commands)
             # Read under the lock, with the sample's arrays, so the whole sample is one cycle.
             command_timestamp = self._joint_state.timestamp
@@ -732,7 +785,8 @@ class MotorChainRobot(Robot):
         """
         self._raise_if_dead()
         with self._state_lock:
-            return self._joint_state.pos
+            # A copy: the control loop reads this array, the gripper's force cap included.
+            return self._joint_state.pos.copy()
 
     def _raise_if_dead(self) -> None:
         """Once the control loop has died, refuse commands and stale state instead of freezing silently.
@@ -1000,6 +1054,8 @@ class _CliArgs:
     """Record motor feedback and computed required torques to a ROS 2 CDR MCAP file."""
     control_mode: ArmControlMode = "pd"
     """Motor-side PD, or operational-space control (osc / osc_full) on a 7-DOF arm."""
+    max_gripper_force: Optional[float] = None
+    """Cap on the grip force in newtons (linear grippers, pd mode). It also slows the gripper down."""
 
 
 if __name__ == "__main__":
@@ -1016,7 +1072,13 @@ if __name__ == "__main__":
     gripper_type = GripperType.from_string_name(args.gripper)
 
     print(f"Initializing robot with arm_type: {arm_type}, gripper_type: {gripper_type}")
-    robot = get_yam_robot(args.channel, arm_type=arm_type, gripper_type=gripper_type, control_mode=args.control_mode)
+    robot = get_yam_robot(
+        args.channel,
+        arm_type=arm_type,
+        gripper_type=gripper_type,
+        control_mode=args.control_mode,
+        max_gripper_force=args.max_gripper_force,
+    )
 
     try:
         if args.record:

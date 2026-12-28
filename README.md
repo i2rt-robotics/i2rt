@@ -105,6 +105,30 @@ q = robot.get_joint_pos()   # shape: (6,)
 robot.command_joint_pos(np.zeros(6))
 ```
 
+### Limiting the grip force
+
+`max_gripper_force` (newtons) caps the gripper motor's torque on every control cycle and slows the gripper to at most
+30 mm/s of jaw opening. The slow closing is part of the limit: at speed, the motor's inertia presses harder than its
+torque does.
+
+```python
+robot = get_yam_robot(channel="can0", gripper_type=GripperType.LINEAR_4310, max_gripper_force=20.0)
+```
+
+```bash
+python i2rt/robots/motor_chain_robot.py --channel can0 --gripper linear_4310 --operation_mode test_gripper --max_gripper_force 20
+```
+
+- For `linear_3507`, `linear_4310` and `flexible_4310`, in the default `pd` control mode.
+- The force is computed from the motor torque and the transmission ratio, not measured. Check it with a force gauge.
+- First contact with a very rigid object can pass the cap for a moment: 29 N in simulation for a 20 N cap on a
+  100 N/mm object. Set the cap lower if a sensor must never see more.
+- Pass a lower `gripper_kd` to close faster, at the price of a higher force peak on contact.
+- The start-up sweep that finds the gripper's stops keeps to the same force and speed, 4 to 5 s in each direction at
+  20 N.
+- Drive friction takes about 7 N on the 4310 grippers. If the cap is too low to move the jaws across their stroke, or
+  something is between them, start-up stops with an error.
+
 ### Leader-follower teleoperation
 
 ```bash
