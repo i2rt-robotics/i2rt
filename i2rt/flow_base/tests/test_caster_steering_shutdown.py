@@ -482,3 +482,21 @@ def test_a_crashed_control_loop_stops_the_wheels_and_running_reports_it(monkeypa
             vehicle.set_target_velocity(np.array([0.3, 0.0, 0.0]), frame="local")
     finally:
         vehicle.close()
+
+
+# --- real-time scheduling ----------------------------------------------------------------------------
+
+
+def test_the_control_loop_runs_where_real_time_scheduling_does_not_exist(monkeypatch: pytest.MonkeyPatch) -> None:
+    # os.sched_setscheduler is Linux-only. Where it is missing (macOS) the loop used to die on an
+    # AttributeError before its first cycle. Removed here so Linux CI takes the same path.
+    monkeypatch.delattr(fbc.os, "sched_setscheduler", raising=False)
+    vehicle = _vehicle(FakeChain())
+    vehicle.update_state = Mock(wraps=vehicle.update_state)
+    vehicle.start_control()
+    try:
+        time.sleep(0.5)
+        assert vehicle.control_loop_thread.is_alive()
+    finally:
+        vehicle.close()
+    assert vehicle.update_state.call_count > 10
