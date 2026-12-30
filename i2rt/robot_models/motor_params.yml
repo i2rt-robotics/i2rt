@@ -1,0 +1,48 @@
+# Joint limits and dynamics for the sim-ready URDFs (sim-ready model requirements): yam v1, the 4310 grippers and the
+# stations. i2rt/robot_models/motor_params.py reads this file; the URDF <limit>/<dynamics> values and the README
+# tables come from it, and i2rt/robots/tests/test_joint_dynamics.py holds them to it.
+#
+# Provenance: one bench-measured unit per motor type, bare motor (no arm, no load), output side, 2026-11-04.
+# effort is the datasheet peak torque. velocity is the datasheet rated speed, as the requirements ask; it is not the
+# motor's maximum, and a real joint can briefly go faster. The driver's TMAX/VMAX registers are the MIT encoding ranges,
+# not joint limits. URDF has no armature field, so armature is documented in the READMEs only.
+# Datasheets: https://doc.i2rt.com/products/motor-gf43x40-10 (GF4340_10: 28 N·m, 43 RPM) and
+# https://doc.i2rt.com/products/motor-gf43x10-10 (GF4310_10: 7 N·m, 172 RPM).
+motors:
+  GF4340_10:  # MotorType.DM4340 in the driver, gear ratio 40
+    effort: 28.0  # N·m
+    velocity: 4.503  # rad/s
+    damping: 0.0316  # N·m·s/rad
+    friction: 0.673  # N·m
+    armature: 0.0272  # kg·m²
+  GF4310_10:  # MotorType.DM4310 in the driver, gear ratio 10
+    effort: 7.0  # N·m
+    velocity: 18.01  # rad/s
+    damping: 0.00308  # N·m·s/rad
+    friction: 0.0657  # N·m
+    armature: 0.00168  # kg·m²
+
+arm:  # yam v1
+  joint1: GF4340_10
+  joint2: GF4340_10
+  joint3: GF4340_10
+  joint4: GF4310_10
+  joint5: GF4310_10
+  joint6: GF4310_10
+
+# Each gripper motor drives the leader finger through n = d(motor angle)/d(finger displacement), in rad/m. The
+# strokes come from the limiter block of i2rt/robots/config/<gripper>.yml.
+#   linear: n = motor_stroke / (gripper_stroke / 2)
+#   crank:  finger x = r (cos θc - cos θ), r = gripper_stroke / (2 (cos θc - cos θo)), so n = 1 / (r sin θ), taken
+#           at crank_angle θ.
+grippers:
+  linear_4310:
+    motor: GF4310_10
+    transmission: linear
+  flexible_4310:
+    motor: GF4310_10
+    transmission: linear
+  crank_4310:
+    motor: GF4310_10
+    transmission: crank
+    crank_angle: 1.5707963267948966  # rad, mid-stroke (90°); n rises to about 299 rad/m at the closed end

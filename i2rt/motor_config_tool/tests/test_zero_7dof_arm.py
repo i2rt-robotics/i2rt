@@ -54,3 +54,23 @@ def test_a_joint_stalling_short_backs_out(script: ModuleType) -> None:
     with pytest.raises(RuntimeError, match="joint2 stalled far short"):
         script.zero_arm(script.Hold(chain, HW.kp, HW.kd), BACKOFF)
     assert abs(chain.pos[1]) < 1e-9
+
+
+def test_a_motor_failing_its_zero_fails_the_run_after_the_rest_are_zeroed(
+    script: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    chain = SimpleNamespace(set_commands=lambda *_, **__: None, close=lambda: None)
+    monkeypatch.setattr(script, "DMChainCanInterface", lambda *_, **__: chain)
+    monkeypatch.setattr(script, "Hold", lambda *_: None)
+    monkeypatch.setattr(script, "zero_arm", lambda *_: None)
+    tried = []
+
+    def set_zero(motor_id: int, **_: Any) -> None:
+        tried.append(motor_id)
+        if motor_id == 3:
+            raise AssertionError("motor 3 did not respond")
+
+    monkeypatch.setattr(script.set_zero, "main", set_zero)
+    with pytest.raises(RuntimeError, match=r"motor ids \[3\]"):
+        script.main(arm="yam_7dof_right", channel="can0", mode="zero", gripper="no_gripper")
+    assert tried == list(range(1, 8)), "every motor is still tried"

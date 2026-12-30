@@ -15,9 +15,11 @@ Mapping:
 - slide / hinge joint -> prismatic / revolute, with the axis in the child frame as in MJCF
 - `<equality><joint>` (joint1 = c0 + c1 * joint2) -> `<mimic>` on joint2
 - site -> a fixed child link with the site's name
-- mesh geom -> `<visual>`, plus `<collision>` when the geom collides in MJCF
-URDF has no contact exclusions, so `<contact>` is dropped. URDF requires effort and velocity limits, and the
-MJCFs carry none, so both are 1, as in the arm URDFs.
+- mesh geom -> `<collision>` when the geom collides in MJCF (the collision hulls), otherwise `<visual>`
+- `<contact><exclude>` -> the `.srdf` written beside the URDF, `Adjacent` for a parent and its child, else `Default`
+Effort, velocity, damping and friction come from i2rt/robot_models/motor_params.yml for the grippers it covers; the
+follower finger (the one with a `<mimic>`) gets damping and friction 0, since it moves through the coupling. Any
+other gripper keeps effort and velocity 1: URDF requires them and the MJCFs carry none.
 """
 
 import os
@@ -25,6 +27,9 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 import tyro
+
+from i2rt.robot_models.motor_params import gripper_finger
+from i2rt.robot_models.scripts.make_collision_hulls import srdf
 
 _JOINT_TYPES = {"slide": "prismatic", "hinge": "revolute"}
 
@@ -92,6 +97,7 @@ def convert(mjcf_path: str) -> str:
         mimics[eq.get("joint2")] = (eq.get("joint1"), 1 / c1, -c0 / c1)
 
     robot = ET.Element("robot", name=mjcf.get("model"))
+    finger = gripper_finger(mjcf.get("model"))
 
     def add_link(body: ET.Element, link: str, pose: np.ndarray) -> None:
         """Add ``body`` as ``link``; ``pose`` is the body's frame in the link's frame."""
@@ -118,14 +124,13 @@ def convert(mjcf_path: str) -> str:
         for geom in body.findall("geom"):
             assert geom.get("type") == "mesh", f"{link}: only mesh geoms are supported"
             collides = geom.get("contype", "1") != "0" or geom.get("conaffinity", "1") != "0"
-            for tag in ("visual", "collision") if collides else ("visual",):
-                el = ET.SubElement(link_el, tag)
-                _origin(el, pose @ _local(geom))
-                ET.SubElement(ET.SubElement(el, "geometry"), "mesh", filename=mesh_files[geom.get("mesh")])
-                if tag == "visual":
-                    rgba = geom.get("rgba", "0.5 0.5 0.5 1")
-                    material = ET.SubElement(el, "material", name="rgba_" + rgba.replace(" ", "_"))
-                    ET.SubElement(material, "color", rgba=rgba)
+            el = ET.SubElement(link_el, "collision" if collides else "visual")
+            _origin(el, pose @ _local(geom))
+            ET.SubElement(ET.SubElement(el, "geometry"), "mesh", filename=mesh_files[geom.get("mesh")])
+            if not collides:
+                rgba = geom.get("rgba", "0.5 0.5 0.5 1")
+                material = ET.SubElement(el, "material", name="rgba_" + rgba.replace(" ", "_"))
+                ET.SubElement(material, "color", rgba=rgba)
 
         for site in body.findall("site"):
             ET.SubElement(robot, "link", name=site.get("name"))
@@ -149,7 +154,14 @@ def convert(mjcf_path: str) -> str:
                 ET.SubElement(joint_el, "child", link=child.get("name"))
                 ET.SubElement(joint_el, "axis", xyz=_fmt(_vec(joint.get("axis"), "0 0 1")))
                 lower, upper = _vec(joint.get("range"), "")
-                ET.SubElement(joint_el, "limit", effort="1", velocity="1", lower=_fmt([lower]), upper=_fmt([upper]))
+                effort, velocity = ("1", "1") if finger is None else (_fmt([finger.effort]), _fmt([finger.velocity]))
+                ET.SubElement(
+                    joint_el, "limit", effort=effort, velocity=velocity, lower=_fmt([lower]), upper=_fmt([upper])
+                )
+                if finger is not None:
+                    follower = joint.get("name") in mimics
+                    damping, friction = ("0", "0") if follower else (_fmt([finger.damping]), _fmt([finger.friction]))
+                    ET.SubElement(joint_el, "dynamics", damping=damping, friction=friction)
                 if joint.get("name") in mimics:
                     other, multiplier, offset = mimics[joint.get("name")]
                     ET.SubElement(joint_el, "mimic", joint=other, multiplier=_fmt([multiplier]), offset=_fmt([offset]))
@@ -167,13 +179,25 @@ def convert(mjcf_path: str) -> str:
     return '<?xml version="1.0"?>\n' + header + ET.tostring(robot, encoding="unicode") + "\n"
 
 
+def convert_srdf(mjcf_path: str) -> str:
+    """The SRDF text for the gripper MJCF at ``mjcf_path``: its contact excludes."""
+    mjcf = ET.parse(mjcf_path).getroot()
+    parent = {child.get("name"): body.get("name") for body in mjcf.iter("body") for child in body.findall("body")}
+    pairs = {}
+    for exclude in mjcf.iterfind("contact/exclude"):
+        a, b = sorted((exclude.get("body1"), exclude.get("body2")))
+        pairs[(a, b)] = "Adjacent" if a == parent.get(b) or b == parent.get(a) else "Default"
+    source = f"i2rt/robot_models/scripts/mjcf_to_urdf.py from {os.path.basename(mjcf_path)}"
+    return srdf(mjcf.get("model"), dict(sorted(pairs.items())), source)
+
+
 def main(mjcf: tyro.conf.Positional[list[str]]) -> None:
-    """Write a URDF next to each gripper MJCF in ``mjcf``."""
+    """Write a URDF and an SRDF next to each gripper MJCF in ``mjcf``."""
     for mjcf_path in mjcf:
-        urdf_path = os.path.splitext(mjcf_path)[0] + ".urdf"
-        with open(urdf_path, "w") as f:
-            f.write(convert(mjcf_path))
-        print(f"wrote {urdf_path}")
+        for ext, text in ((".urdf", convert(mjcf_path)), (".srdf", convert_srdf(mjcf_path))):
+            with open(os.path.splitext(mjcf_path)[0] + ext, "w") as f:
+                f.write(text)
+            print(f"wrote {os.path.splitext(mjcf_path)[0] + ext}")
 
 
 if __name__ == "__main__":

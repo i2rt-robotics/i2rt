@@ -301,5 +301,6 @@
         <child link="tip_right" />
         <axis xyz="0 0 -1" />
         <limit effort="10" velocity="10" lower="0" upper="0.0475" />
+        <mimic joint="joint8" multiplier="1" offset="0" />
     </joint>
 </robot>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Self-collision exclusions for yam_station_crank_4310_d405, written by i2rt/robot_models/scripts/make_collision_hulls.py. The MJCF's <contact> excludes are the same
+     pairs. Adjacent: parent and child. Default: built into each other at the initial pose. -->
+<robot name="yam_station_crank_4310_d405">
+  <disable_collisions link1="left_base" link2="left_link1" reason="Adjacent"/>
+  <disable_collisions link1="left_base" link2="right_base" reason="Adjacent"/>
+  <disable_collisions link1="left_base" link2="top_camera" reason="Adjacent"/>
+  <disable_collisions link1="left_camera" link2="left_gripper" reason="Adjacent"/>
+  <disable_collisions link1="left_gripper" link2="left_link5" reason="Adjacent"/>
+  <disable_collisions link1="left_gripper" link2="left_tip_left" reason="Adjacent"/>
+  <disable_collisions link1="left_gripper" link2="left_tip_right" reason="Adjacent"/>
+  <disable_collisions link1="left_link1" link2="left_link2" reason="Adjacent"/>
+  <disable_collisions link1="left_link2" link2="left_link3" reason="Adjacent"/>
+  <disable_collisions link1="left_link3" link2="left_link4" reason="Adjacent"/>
+  <disable_collisions link1="left_link4" link2="left_link5" reason="Adjacent"/>
+  <disable_collisions link1="left_tip_left" link2="left_tip_right" reason="Default"/>
+  <disable_collisions link1="right_base" link2="right_link1" reason="Adjacent"/>
+  <disable_collisions link1="right_camera" link2="right_gripper" reason="Adjacent"/>
+  <disable_collisions link1="right_gripper" link2="right_link5" reason="Adjacent"/>
+  <disable_collisions link1="right_gripper" link2="right_tip_left" reason="Adjacent"/>
+  <disable_collisions link1="right_gripper" link2="right_tip_right" reason="Adjacent"/>
+  <disable_collisions link1="right_link1" link2="right_link2" reason="Adjacent"/>
+  <disable_collisions link1="right_link2" link2="right_link3" reason="Adjacent"/>
+  <disable_collisions link1="right_link3" link2="right_link4" reason="Adjacent"/>
+  <disable_collisions link1="right_link4" link2="right_link5" reason="Adjacent"/>
+  <disable_collisions link1="right_tip_left" link2="right_tip_right" reason="Default"/>
+</robot>

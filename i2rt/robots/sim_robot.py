@@ -65,7 +65,7 @@ class SimRobot(Robot):
         # Build mapping from [0, 1] command space to actual MuJoCo joint range
         # for the gripper joint.  This is needed because the command convention
         # is 0 = closed, 1 = open, but the underlying MuJoCo joint range may
-        # differ (e.g. [-0.048, 0] for flexible grippers).
+        # differ (e.g. [-0.0475, 0] for flexible grippers).
         self._gripper_qpos_range = None
         if gripper_index is not None and gripper_index < self._model.njnt:
             jnt_lo, jnt_hi = self._model.jnt_range[gripper_index]

@@ -821,8 +821,8 @@ def run_viser(args: Args) -> None:
     local_verts: Dict[int, np.ndarray] = {}
     local_faces: Dict[int, np.ndarray] = {}
     for gid in range(chain.model.ngeom):
-        if chain.model.geom_type[gid] != mujoco.mjtGeom.mjGEOM_MESH:
-            continue
+        if chain.model.geom_type[gid] != mujoco.mjtGeom.mjGEOM_MESH or chain.model.geom_group[gid] == 3:
+            continue  # group 3: collision hulls, not drawn
         mid = chain.model.geom_dataid[gid]
         v0, vn = chain.model.mesh_vertadr[mid], chain.model.mesh_vertnum[mid]
         f0, fn = chain.model.mesh_faceadr[mid], chain.model.mesh_facenum[mid]

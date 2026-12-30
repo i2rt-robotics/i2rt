@@ -190,8 +190,15 @@ def main(
         time.sleep(0.05)
         chain.close()
     if zeroed:
+        failed = []
         for motor_id, motor_type in motor_list:
-            set_zero.main(motor_id=motor_id, channel=channel, motor_type=motor_type)
+            try:
+                set_zero.main(motor_id=motor_id, channel=channel, motor_type=motor_type)
+            except Exception as e:  # zero the rest anyway, then fail on the lot
+                print(f"motor {motor_id} error: {e}")
+                failed.append(motor_id)
+        if failed:
+            raise RuntimeError(f"zeroing failed on motor ids {failed}; the arm is only partly zeroed")
 
 
 if __name__ == "__main__":
