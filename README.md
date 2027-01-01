@@ -266,6 +266,15 @@ with Yumi(can_channel="can0", tracker_serial="LHR-XXXXXXXX", camera_serial="MF15
 | Drive Flow Base from Viser | `examples/drive_flow_base_viser/` |
 | Plot Flow Base telemetry in Rerun | `examples/plot_flow_base_rerun/` |
 
+### Reading bimanual YAM recordings
+
+[![RoboColosseum, 585 recorded bimanual YAM trials](https://img.shields.io/badge/Bimanual%20YAM-585%20recorded%20trials-245CB1)](https://physicalysis.com/tools/robocolosseum?arm=yam#heading "View the results on Physicalysis")
+
+In RoboColosseum’s [YAM configuration](https://github.com/RoboColosseum/robocolosseum-finetune-yam/blob/ed7733fc5392801f83e30432e63182769d177e44/configs/lingbot/robot_configs/yam.yaml), each six-joint arm contributes seven values to the 14-element state vector.
+With zero-based indexing, `state[0:6]` and `state[7:13]` are the joint positions. The grippers are at `state[6]` and `state[13]`.
+
+The same configuration maps `top` to the overhead camera and `left` and `right` to the wrist cameras. This layout is specific to the [benchmark](https://arxiv.org/html/2611.02497v1#S4.T2).
+
 ## Advanced: Motor Configuration
 
 ### Safety timeout
